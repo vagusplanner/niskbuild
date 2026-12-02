@@ -3,7 +3,9 @@
  * App Store Review Guidelines 5.1.1(i) / 5.1.2(i): disclose what is sent, who
  * receives it, and obtain permission BEFORE any data is sent.
  *
- * Stored per signed-in user on this device (localStorage). Fails closed: if the
+ * Stored on the account (UserSettings.preferences.gdpr_consents.ai_data_sharing_accepted,
+ * no DB migration needed) with a per-device localStorage copy. Withdrawing clears both.
+ * Fails closed: if the
  * consent dialog is not mounted, or the user declines, no AI request is sent.
  */
 
@@ -86,8 +88,36 @@ export function setAiConsent(userId, value) {
   }
 }
 
+/** Best-effort: record the choice on the account (UserSettings.preferences.gdpr_consents). */
+async function saveAiConsentToAccount(accepted) {
+  try {
+    const { saveGdprConsents } = await import('./gdpr-consent');
+    await saveGdprConsents({
+      ai_data_sharing_accepted: accepted,
+      ai_data_sharing_updated_at: new Date().toISOString(),
+    });
+  } catch {
+    // The device copy still applies; the account copy is retried on the next change.
+  }
+}
+
+/** True when the signed-in account has already granted AI data sharing (any device). */
+async function readAiConsentFromAccount() {
+  try {
+    const { base44 } = await import('@/api/base44Client');
+    const { parseConsentsFromSettings } = await import('./gdpr-consent');
+    const me = await base44.auth.me();
+    if (!me?.id) return false;
+    const rows = await base44.entities.UserSettings.filter({ user_id: me.id });
+    return parseConsentsFromSettings(rows?.[0]).ai_data_sharing_accepted === true;
+  } catch {
+    return false;
+  }
+}
+
 export function withdrawAiConsent(userId) {
   setAiConsent(userId, null);
+  void saveAiConsentToAccount(false);
 }
 
 let hostPrompt = null;
@@ -108,6 +138,11 @@ export function registerAiConsentHost(promptFn) {
 export async function ensureAiDataConsent(userId) {
   if (!userId) return; // not signed in: the server will reject the request anyway
   if (readAiConsent(userId) === 'granted') return;
+  // New device or reinstall: honour a permission already given on this account.
+  if (await readAiConsentFromAccount()) {
+    setAiConsent(userId, 'granted');
+    return;
+  }
   if (!hostPrompt) throw new AiConsentDeclinedError();
   if (!inFlight) {
     inFlight = hostPrompt()
@@ -119,6 +154,7 @@ export async function ensureAiDataConsent(userId) {
   const allowed = await inFlight;
   if (allowed) {
     setAiConsent(userId, 'granted');
+    void saveAiConsentToAccount(true);
     return;
   }
   setAiConsent(userId, 'declined');
