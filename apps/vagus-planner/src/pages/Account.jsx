@@ -40,6 +40,7 @@ import NotificationPreferencesPanel from '@/components/notifications/Notificatio
 import JournalReminderSettings from '@/components/settings/JournalReminderSettings';
 import PersonalPreferencesPanel from '@/components/profile/PersonalPreferencesPanel';
 import AccountDeletionDialog from '@/components/profile/AccountDeletionDialog';
+import AiDataSharingSetting from '@/components/profile/AiDataSharingSetting';
 import ConsentPreferencesPanel from '@/components/legal/ConsentPreferencesPanel';
 import { useIslamicEdition, persistIslamicEditionSticky } from '@/hooks/useIslamicEdition';
 import { useBillingStatus } from '@/hooks/useBillingStatus';
@@ -674,6 +675,7 @@ export default function Account() {
               {activeSection === 'privacy' && (
                 <div className="space-y-4">
                   <ConsentPreferencesPanel userEmail={user?.email} />
+                  <AiDataSharingSetting userId={user?.id} />
                   <Card className="border-red-200 dark:border-red-900">
                     <CardHeader className="pb-2">
                       <CardTitle className="text-red-700 dark:text-red-400 flex items-center gap-2 text-base">

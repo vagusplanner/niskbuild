@@ -21,6 +21,7 @@ import ZakatCalculator from './pages/ZakatCalculator';
 import HajjUmrahDashboard from './pages/HajjUmrahDashboard';
 import IslamicEditionGate from '@/components/auth/IslamicEditionGate';
 import PrivacyPolicy from './pages/PrivacyPolicy';
+import AiDataConsentDialog from '@/components/legal/AiDataConsentDialog';
 import TermsOfService from './pages/TermsOfService';
 import Contact from './pages/Contact';
 import Finance from './pages/Finance';
@@ -245,6 +246,7 @@ function App() {
           <Router>
             <NavigationTracker />
             <AuthenticatedApp />
+            <AiDataConsentDialog />
           </Router>
           <Toaster />
         </AuthProvider>

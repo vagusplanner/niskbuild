@@ -8,6 +8,7 @@ import { createClient } from '@supabase/supabase-js'
 import { redirectToVpLogin, redirectToVpSignup } from './static-bundle'
 import { mapSupabaseUserToVpUser } from './vp-auth-user'
 import { isUnavailableAiFunction } from './vp-registered-functions'
+import { aiFunctionNeedsConsent, ensureAiDataConsent } from './ai-data-consent'
 import { buildWhatsAppConnectURL } from './whatsapp'
 import { localDateString, toDateOnlyString as toLocalDateOnlyString } from './local-date'
 import { notifyVpEntityChange } from './vp-query-keys'
@@ -2199,6 +2200,10 @@ export const base44 = {
       if (isUnavailableAiFunction(name)) {
         throw new Error('VP_AI_UNAVAILABLE: This AI feature is not available yet.')
       }
+      if (aiFunctionNeedsConsent(name)) {
+        const { data: { user: consentUser } } = await supabase.auth.getUser()
+        await ensureAiDataConsent(consentUser?.id)
+      }
       console.log(`📡 Invoke function: ${name}`, payload)
       try {
         const apiBase = getVpApiBaseUrl()
@@ -2237,6 +2242,10 @@ export const base44 = {
   integrations: {
     Core: {
       InvokeLLM: async (params) => {
+        {
+          const { data: { user: consentUser } } = await supabase.auth.getUser()
+          await ensureAiDataConsent(consentUser?.id)
+        }
         const normalized =
           typeof params === 'string'
             ? { prompt: params }
