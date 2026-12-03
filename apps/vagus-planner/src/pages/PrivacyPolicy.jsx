@@ -218,6 +218,31 @@ export default function PrivacyPolicyPage() {
                 (location lookups and finding nearby mosques or halal-friendly places); Vercel
                 (hosting our servers and website).
               </p>
+              <div className="mt-4">
+                <h3 className="text-base font-semibold text-white mb-2">
+                  AI features: what we send, to whom, and why
+                </h3>
+                <p className="text-white/65 text-sm leading-relaxed">
+                  When you use an AI feature (for example the AI assistant, task and goal planning,
+                  scheduling suggestions, trip planning, translation, or voice transcription), the
+                  app sends the content of that request to a third-party AI service. We collect this
+                  content directly from you when you type, dictate or submit it in the app, together
+                  with the details needed to answer it, such as the task, goal, event, journal entry
+                  or trip you ask about. Voice recordings are sent for transcription.
+                </p>
+                <p className="text-white/65 text-sm mt-3 leading-relaxed">
+                  The data is sent to Groq, our AI provider. For general requests that are not
+                  religious or health related, our backup providers, Together AI and Anthropic, may
+                  be used if Groq is unavailable. We use this data only to produce the response you
+                  asked for, and we send a provider only what is needed for that request.
+                </p>
+                <p className="text-white/65 text-sm mt-3 leading-relaxed">
+                  We ask for your permission, in a pop-up that names the data and the provider,
+                  before any AI feature sends your data for the first time. If you choose Don&apos;t
+                  allow, nothing is sent and AI features do not run. You can withdraw permission at
+                  any time in Account, then Privacy &amp; Data, then AI data sharing.
+                </p>
+              </div>
               <p className="text-white/65 text-sm mt-3">
                 We do not sell your personal data to anyone, and we do not use your data for
                 third-party advertising.
