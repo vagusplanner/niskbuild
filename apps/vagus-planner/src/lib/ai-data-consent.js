@@ -45,6 +45,7 @@ export const AI_CONSENT_REQUIRED_FUNCTIONS = new Set([
   'generateSmartPackingList',
   'generatePackingList',
   'hadithSRSChallenge',
+  'detectConflicts',
 ]);
 
 export class AiConsentDeclinedError extends Error {
