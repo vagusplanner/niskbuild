@@ -26,7 +26,7 @@ type Stats = {
   paid: number;
 };
 
-const TIERS = ['all', 'free', 'basic', 'pro', 'agency', 'scale', 'white_label', 'team_enterprise', 'sovereign'];
+const TIERS = ['all', 'free', 'starter', 'basic', 'pro', 'agency', 'scale', 'white_label', 'team_enterprise', 'sovereign'];
 const STATUSES = ['all', 'active', 'inactive'];
 
 export default function AdminTenantsClient() {
