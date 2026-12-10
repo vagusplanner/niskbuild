@@ -27,7 +27,7 @@ export type RevenueDashboardData = {
   stripeConnected: boolean;
 };
 
-const PAID_TIERS = ['basic', 'pro', 'agency', 'scale', 'white_label', 'team_enterprise', 'sovereign'];
+const PAID_TIERS = ['starter', 'basic', 'pro', 'agency', 'scale', 'white_label', 'team_enterprise', 'sovereign'];
 
 const FEATURE_LABELS: Record<string, string> = {
   byoc: 'BYOC (Ollama)',

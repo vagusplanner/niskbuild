@@ -11,6 +11,7 @@ function env(...keys: string[]): string | undefined {
 }
 
 type TierPrefix =
+  | 'STARTER'
   | 'BASIC'
   | 'PRO'
   | 'AGENCY'
@@ -21,6 +22,7 @@ type TierPrefix =
 
 /** Maps tier slugs in code to STRIPE_PRICE_IDS key prefixes */
 const TIER_KEY_PREFIX: Record<string, TierPrefix> = {
+  starter: 'STARTER',
   basic: 'BASIC',
   pro: 'PRO',
   agency: 'AGENCY',
@@ -34,6 +36,7 @@ export type PriceInterval = 'month' | 'year';
 
 export const STRIPE_PRICE_IDS = {
   // Monthly — reads actual .env keys (WL/ENT/SOV) with spec-name fallbacks
+  STARTER_MONTHLY: env('NEXT_PUBLIC_STRIPE_STARTER_MONTHLY'),
   BASIC_MONTHLY: env('NEXT_PUBLIC_STRIPE_BASIC_MONTHLY'),
   PRO_MONTHLY: env(
     'NEXT_PUBLIC_STRIPE_PRO_MONTHLY',
@@ -55,6 +58,7 @@ export const STRIPE_PRICE_IDS = {
   ),
 
   // Annual
+  STARTER_ANNUAL: env('NEXT_PUBLIC_STRIPE_STARTER_ANNUAL'),
   BASIC_ANNUAL: env('NEXT_PUBLIC_STRIPE_BASIC_ANNUAL'),
   PRO_ANNUAL: env('NEXT_PUBLIC_STRIPE_PRO_ANNUAL'),
   AGENCY_ANNUAL: env('NEXT_PUBLIC_STRIPE_AGENCY_ANNUAL'),

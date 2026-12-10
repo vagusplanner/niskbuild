@@ -6,6 +6,7 @@ export { PAID_TIERS, TIER_ORDER, tierAtLeast };
 /** Monthly cloud credit allowance per tier (reset on checkout / renewal webhook) */
 export const CLOUD_CREDITS_BY_TIER: Record<string, number> = {
   free: 5,
+  starter: 60,
   basic: 150,
   pro: 600,
   agency: 2500,
@@ -15,8 +16,9 @@ export const CLOUD_CREDITS_BY_TIER: Record<string, number> = {
   sovereign: 50000,
 };
 
-/** BYOC (bring your own API keys) — Pro Worker and above */
+/** BYOC (bring your own API keys) — Starter and Pro Worker and above */
 export const BYOC_TIERS = [
+  'starter',
   'pro',
   'agency',
   'scale',
@@ -26,7 +28,7 @@ export const BYOC_TIERS = [
 ] as const;
 
 /** Local Ollama engine in builder — Pro Worker and above */
-export const LOCAL_OLLAMA_TIERS = BYOC_TIERS;
+export const LOCAL_OLLAMA_TIERS = BYOC_TIERS.filter((t) => t !== 'starter');
 
 export const LOCAL_OLLAMA_LOCKED_MESSAGE =
   'Local AI engine is available on Pro Worker plan and above. Upgrade to connect your own Ollama.';
@@ -41,6 +43,7 @@ export const LOCAL_OLLAMA_PRO_BANNER =
 export const SESSION_LIMITS: Record<string, number> = {
   free: 1,
   sandbox: 1,
+  starter: 1,
   basic: 2,
   pro: 5,
   agency: 10,
@@ -53,6 +56,7 @@ export const SESSION_LIMITS: Record<string, number> = {
 /** Team seats included per tier (0 = not available). Owner counts toward the cap. */
 export const TEAM_SEATS_BY_TIER: Record<string, number> = {
   free: 0,
+  starter: 0,
   basic: 0,
   pro: 0,
   agency: 3,
@@ -142,7 +146,8 @@ export function canExportCleanZip(
   tier: string | null | undefined,
   status: string | null | undefined
 ): boolean {
-  return isPaidAndActive(tier, status);
+  // Starter exports carry the "Built with NiskBuild" badge (watermark path).
+  return isPaidAndActive(tier, status) && tierAtLeast(tier, 'basic');
 }
 
 /** PWA export — Basic plan and above */
@@ -331,6 +336,7 @@ export function canViewStripeRevenue(
 export function tierDisplayName(tier: string): string {
   const names: Record<string, string> = {
     free: 'Sandbox',
+    starter: 'Starter',
     basic: 'Basic',
     pro: 'Pro Worker',
     agency: 'Agency Studio',

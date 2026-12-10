@@ -20,6 +20,7 @@ type AdminUser = {
 };
 
 const COMPED_TIERS = [
+  'starter',
   'basic',
   'pro',
   'agency',
@@ -159,6 +160,7 @@ export default function AdminUsersPage() {
   const getTierBadgeColor = (tier: string) => {
     switch (tier) {
       case 'free': return 'bg-gray-500/20 text-gray-400';
+      case 'starter': return 'bg-emerald-500/20 text-emerald-300';
       case 'basic': return 'bg-slate-500/20 text-slate-300';
       case 'pro': return 'bg-blue-500/20 text-blue-400';
       case 'agency': return 'bg-purple-500/20 text-purple-400';

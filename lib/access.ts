@@ -97,6 +97,7 @@ export const AUTH_PATH_PREFIXES = ['/dashboard', '/docs', '/nps'];
 export const PAID_PATH_PREFIXES = ['/marketplace', '/admin'];
 
 export const PAID_TIERS = [
+  'starter',
   'basic',
   'pro',
   'agency',
