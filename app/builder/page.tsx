@@ -233,6 +233,17 @@ function BuilderContent() {
   const [subscriptionTier, setSubscriptionTier] = useState('free');
   const [subscriptionStatus, setSubscriptionStatus] = useState('inactive');
   const [platformOwnerBypass, setPlatformOwnerBypass] = useState(false);
+
+  // The builder workspace is a dark IDE-style shell: keep it dark even when the
+  // rest of the app is in off-white mode (the saved choice is restored on leave).
+  useEffect(() => {
+    const root = document.documentElement;
+    const was = root.getAttribute('data-appearance');
+    if (was) root.removeAttribute('data-appearance');
+    return () => {
+      if (was) root.setAttribute('data-appearance', was);
+    };
+  }, []);
   const [useLocalOllama, setUseLocalOllama] = useState(false);
   const [generationModelId, setGenerationModelId] = useState<GenerationModelId>(
     DEFAULT_GENERATION_MODEL_ID

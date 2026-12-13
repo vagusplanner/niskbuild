@@ -419,7 +419,7 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
               )}
             </>
           )}
-          <ThemeToggle compact />
+          {!isBuilder && <ThemeToggle compact />}
           {variant === 'marketing' && !user && (
             <Link href="/login" className="nav-ghost hidden sm:inline-flex text-sm px-3 py-2">
               Sign In
