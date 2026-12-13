@@ -42,7 +42,7 @@ export const NISKBUILD_SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'youtube',
     label: 'YouTube',
-    href: null,
+    href: 'https://www.youtube.com/@NiskBuild',
   },
 ];
 
