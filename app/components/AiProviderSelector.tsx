@@ -16,6 +16,8 @@ type AiProviderSelectorProps = {
   useLocalOllama: boolean;
   onUseLocalOllamaChange: (enabled: boolean) => void;
   onUpgrade: () => void;
+  /** Platform owner: never treated as sandbox, cloud is always available. */
+  platformOwnerBypass?: boolean;
 };
 
 export default function AiProviderSelector({
@@ -24,12 +26,13 @@ export default function AiProviderSelector({
   useLocalOllama,
   onUseLocalOllamaChange,
   onUpgrade,
+  platformOwnerBypass = false,
 }: AiProviderSelectorProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const sandbox = isSandboxTier(tier);
-  const paid = isPaidAndActive(tier, status);
-  const canLocal = canUseLocalOllama(tier);
+  const sandbox = !platformOwnerBypass && isSandboxTier(tier);
+  const paid = platformOwnerBypass || isPaidAndActive(tier, status);
+  const canLocal = platformOwnerBypass || canUseLocalOllama(tier);
 
   const active: AiProviderChoice =
     sandbox || (useLocalOllama && canLocal) ? 'local' : 'cloud';

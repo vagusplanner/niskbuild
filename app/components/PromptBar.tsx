@@ -210,6 +210,7 @@ export default function PromptBar({
           useLocalOllama={useLocalOllama}
           onUseLocalOllamaChange={onUseLocalOllamaChange}
           onUpgrade={onProviderUpgrade}
+          platformOwnerBypass={platformOwnerBypass}
         />
       )}
       {onPlanModeChange && (

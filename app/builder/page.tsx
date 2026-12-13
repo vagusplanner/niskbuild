@@ -332,7 +332,11 @@ function BuilderContent() {
         if (data?.tier) {
           setSubscriptionTier(data.tier);
           setSubscriptionStatus(data.status ?? 'inactive');
-          setProjectLimit(data.projectLimit ?? getProjectLimit(data.tier));
+          setProjectLimit(
+            data.platformOwnerBypass === true
+              ? 9999
+              : (data.projectLimit ?? getProjectLimit(data.tier))
+          );
           if (typeof data.platformOwnerBypass === 'boolean') {
             setPlatformOwnerBypass(data.platformOwnerBypass);
           }
