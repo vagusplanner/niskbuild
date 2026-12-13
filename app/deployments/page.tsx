@@ -18,11 +18,11 @@ function DeploymentsContent() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold text-[var(--foreground)] mb-2">Deployments</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-[var(--foreground)] mb-2">Deployments</h1>
       <p className="text-nisk-muted text-sm mb-8">
         Live preview links for your projects. Deploy from the Builder via Menu → Deploy live preview.
       </p>
-      <div className="bg-nisk-card border border-nisk rounded-2xl p-6">
+      <div className="bg-nisk-card border border-[var(--copper-primary)]/20 rounded-2xl p-6 shadow-sm">
         <PreviewLinksStatus />
       </div>
       <p className="mt-6 text-sm text-nisk-muted">

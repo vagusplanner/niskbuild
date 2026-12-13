@@ -271,7 +271,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     showSocialProof && canUseSocialProof
-                      ? 'bg-pink-600 text-white'
+                      ? 'bg-[var(--copper-primary)] text-white'
                       : 'bg-nisk border border-nisk text-nisk-muted'
                   }`}
                 >
@@ -515,8 +515,8 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                   )}
 
                   {hasSocialProof && selectedBusiness.socialProof && (
-                    <div className="p-4 rounded-xl border border-pink-500/30 bg-pink-500/10">
-                      <h3 className="font-semibold text-pink-300 text-sm mb-2">
+                    <div className="p-4 rounded-xl border border-[var(--copper-primary)]/30 bg-[var(--copper-primary)]/10">
+                      <h3 className="font-semibold text-[var(--copper-melt)] text-sm mb-2">
                         📱 Social Proof Wall
                       </h3>
                       <p className="text-xs text-gray-300 mb-2">
@@ -525,7 +525,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                           href={selectedBusiness.socialProof.instagramProfileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-pink-300 hover:underline"
+                          className="text-[var(--copper-melt)] hover:underline"
                         >
                           {selectedBusiness.socialProof.instagramHandle}
                         </a>
@@ -541,7 +541,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                           {selectedBusiness.socialProof.counters.map((c) => (
                             <span
                               key={c.label}
-                              className="px-2 py-1 rounded-lg text-[10px] border border-pink-500/30 bg-pink-500/5 text-white"
+                              className="px-2 py-1 rounded-lg text-[10px] border border-[var(--copper-primary)]/30 bg-[var(--copper-primary)]/5 text-white"
                             >
                               {c.label}: <strong>{c.value}</strong>
                             </span>
@@ -565,7 +565,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                           {selectedBusiness.socialProof.wallPosts.slice(0, 6).map((post, i) => (
                             <div
                               key={`${post.caption}-${i}`}
-                              className="rounded-lg border border-pink-500/20 overflow-hidden bg-nisk-surface"
+                              className="rounded-lg border border-[var(--copper-primary)]/20 overflow-hidden bg-nisk-surface"
                             >
                               {post.imageUrl && (
                                 // eslint-disable-next-line @next/next/no-img-element

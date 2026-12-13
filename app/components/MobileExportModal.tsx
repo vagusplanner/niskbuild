@@ -89,7 +89,7 @@ export default function MobileExportModal({
                   </p>
                 )}
               </div>
-              <span className="text-[10px] uppercase tracking-wider text-purple-400 shrink-0">
+              <span className="text-[10px] uppercase tracking-wider text-[var(--copper-melt)] shrink-0">
                 {exporting === 'native' ? '…' : 'Agency+'}
               </span>
             </div>
