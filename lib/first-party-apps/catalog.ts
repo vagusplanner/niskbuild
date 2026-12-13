@@ -8,6 +8,13 @@
 
 export type FirstPartyAppStatus = 'live' | 'in_development' | 'internal';
 
+/**
+ * Release gate for changes to an app:
+ * - frozen: nothing may be changed or deployed (e.g. while Apple reviews it)
+ * - approval: changes go to a preview first and need the owner's explicit OK
+ */
+export type FirstPartyReleaseGate = 'frozen' | 'approval';
+
 export type FirstPartyAppAction = {
   id: string;
   label: string;
@@ -39,7 +46,16 @@ export type FirstPartyApp = {
    * not customer projects. Use archive/deactivate only if a product-level flag exists.
    */
   supportsDelete: false;
+  /** Where this app's source lives inside the repo. */
+  repoPath: string;
+  releaseGate: FirstPartyReleaseGate;
+  /** Shown on the card when the gate is frozen. */
+  gateNote?: string;
 };
+
+export function releaseGateLabel(gate: FirstPartyReleaseGate): string {
+  return gate === 'frozen' ? 'Frozen' : 'Approval needed';
+}
 
 export const FIRST_PARTY_APPS: FirstPartyApp[] = [
   {
@@ -67,6 +83,9 @@ export const FIRST_PARTY_APPS: FirstPartyApp[] = [
       },
     ],
     supportsDelete: false,
+    repoPath: 'apps/vagus-planner',
+    releaseGate: 'frozen',
+    gateNote: 'Frozen while the Apple App Store review is open. Do not change or deploy.',
   },
   {
     id: 'shift-ai',
@@ -93,6 +112,8 @@ export const FIRST_PARTY_APPS: FirstPartyApp[] = [
       },
     ],
     supportsDelete: false,
+    repoPath: 'apps/shift-ai',
+    releaseGate: 'approval',
   },
 ];
 

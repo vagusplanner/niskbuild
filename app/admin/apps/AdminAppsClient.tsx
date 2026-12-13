@@ -6,6 +6,7 @@ import AdminPlatformShell from '@/app/components/admin/AdminPlatformShell';
 import {
   FIRST_PARTY_APPS,
   firstPartyStatusLabel,
+  releaseGateLabel,
   type FirstPartyApp,
   type FirstPartyAppStatus,
 } from '@/lib/first-party-apps/catalog';
@@ -65,6 +66,24 @@ function FirstPartyProductCard({ app }: { app: FirstPartyApp }) {
           <p className="text-sm text-nisk-muted leading-relaxed">{app.shortDescription}</p>
         </div>
       </div>
+
+      <dl className="grid grid-cols-2 gap-2 text-xs">
+        <div className="rounded-lg bg-[var(--surface-elevated)] px-3 py-2">
+          <dt className="text-nisk-muted">Source</dt>
+          <dd className="font-mono text-[var(--foreground)]">{app.repoPath}</dd>
+        </div>
+        <div
+          className={`rounded-lg px-3 py-2 ${
+            app.releaseGate === 'frozen'
+              ? 'bg-[var(--error)]/10 text-[var(--error)]'
+              : 'bg-[var(--copper-primary)]/10 text-[var(--copper-melt)]'
+          }`}
+        >
+          <dt className="opacity-80">Release gate</dt>
+          <dd className="font-semibold">{releaseGateLabel(app.releaseGate)}</dd>
+        </div>
+      </dl>
+      {app.gateNote && <p className="text-xs text-[var(--error)]">{app.gateNote}</p>}
 
       <div className="flex flex-wrap gap-2 mt-auto pt-1">
         <Link

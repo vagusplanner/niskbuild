@@ -421,7 +421,7 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
           )}
           <ThemeToggle compact />
           {variant === 'marketing' && !user && (
-            <Link href="/login" className="btn-ghost hidden sm:inline-flex text-sm">
+            <Link href="/login" className="nav-ghost hidden sm:inline-flex text-sm px-3 py-2">
               Sign In
             </Link>
           )}
@@ -435,11 +435,11 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
               restricted={navRestricted}
             />
           ) : variant === 'marketing' ? (
-            <Link href="/login" className="btn-primary text-sm px-4 py-2">
+            <Link href="/login" className="nav-cta text-sm px-4 py-2">
               Get Started
             </Link>
           ) : (
-            <Link href="/login" className="btn-primary text-sm px-4 py-2">
+            <Link href="/login" className="nav-cta text-sm px-4 py-2">
               Sign In
             </Link>
           )}

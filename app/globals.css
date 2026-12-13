@@ -771,3 +771,28 @@ pre, code {
 @media (prefers-reduced-motion: reduce) {
   .forge-card, .forge-card:hover { transition: none; transform: none; }
 }
+
+/* Calm nav buttons inside the dark pill: tinted copper, no glossy gradient. */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #f4dfc0 !important;
+  background: rgba(184, 115, 51, 0.22);
+  border: 1px solid rgba(212, 154, 92, 0.45);
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-cta:hover {
+  background: rgba(184, 115, 51, 0.38);
+  border-color: rgba(235, 182, 119, 0.7);
+}
+.nav-ghost {
+  border-radius: 0.75rem;
+  color: #d8c8ae;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-ghost:hover {
+  color: #f4ead8;
+  background: rgba(255, 255, 255, 0.07);
+}
