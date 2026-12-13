@@ -54,19 +54,19 @@ const PROOF_CARDS = [
   {
     prompt: 'medical/dental clinic',
     label: 'Clinical',
-    src: '/images/proof/medical-clinic.png',
+    src: '/images/proof/dental-clinic.jpg',
     accent: '#2d6a5a',
   },
   {
     prompt: 'a vintage/retro shop',
     label: 'Retail',
-    src: '/images/proof/vintage-shop.png',
+    src: '/images/proof/vintage-shop.jpg',
     accent: '#964B00',
   },
   {
     prompt: 'SaaS analytics dashboard',
     label: 'Product',
-    src: '/images/proof/saas-dashboard.png',
+    src: '/images/proof/analytics-dashboard.jpg',
     accent: '#2F80ED',
   },
 ] as const;

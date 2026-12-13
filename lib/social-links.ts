@@ -3,7 +3,7 @@
  * Only include clickable URLs that are live — never placeholder/broken links.
  */
 
-export type SocialNetwork = 'instagram' | 'facebook' | 'linkedin' | 'x';
+export type SocialNetwork = 'instagram' | 'facebook' | 'linkedin' | 'x' | 'tiktok' | 'youtube';
 
 export type SocialLink = {
   id: SocialNetwork;
@@ -28,10 +28,20 @@ export const NISKBUILD_SOCIAL_LINKS: SocialLink[] = [
     label: 'LinkedIn',
     href: 'https://www.linkedin.com/company/niskbuild/',
   },
-  // Enable when the X handle is ready — keep out of the UI while href is null.
+  // Enable each of these by setting href to the live profile URL — they stay hidden while null.
   {
     id: 'x',
     label: 'X',
+    href: null,
+  },
+  {
+    id: 'tiktok',
+    label: 'TikTok',
+    href: null,
+  },
+  {
+    id: 'youtube',
+    label: 'YouTube',
     href: null,
   },
 ];
