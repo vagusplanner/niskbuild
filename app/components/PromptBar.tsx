@@ -184,7 +184,16 @@ export default function PromptBar({
           onUpgrade={onProviderUpgrade}
         />
       )}
+      {isCursor && platformOwnerBypass && (
+        <span
+          className="text-[10px] px-1.5 py-0.5 rounded-md border border-[var(--copper-primary)]/40 bg-[var(--copper-primary)]/10 text-[var(--copper-melt)]"
+          title="Platform owner: no credit limit"
+        >
+          Unlimited
+        </span>
+      )}
       {isCursor &&
+        !platformOwnerBypass &&
         typeof cloudCreditsRemaining === 'number' &&
         (cloudCreditsRemaining > 0 || cloudCreditsAllowance > 0) && (
           <span
