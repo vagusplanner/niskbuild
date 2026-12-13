@@ -315,7 +315,7 @@ function BuilderContent() {
               setPlatformOwnerBypass(data.platformOwnerBypass);
             }
             const savedLocal = localStorage.getItem('niskbuild_use_local_ollama') === 'true';
-            const sandbox = isSandboxTier(data.tier);
+            const sandbox = data.platformOwnerBypass !== true && isSandboxTier(data.tier);
             setUseLocalOllama(
               sandbox || (savedLocal && canUseLocalOllama(data.tier))
             );
@@ -1477,7 +1477,7 @@ function BuilderContent() {
     let lastProgressSource: LiveProgressSource = 'none';
 
     const session = await getSafeSession();
-    const sandbox = isSandboxTier(subscriptionTier);
+    const sandbox = !platformOwnerBypass && isSandboxTier(subscriptionTier);
     const onProductionHost =
       typeof window !== 'undefined' &&
       !['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -2159,7 +2159,7 @@ function BuilderContent() {
       return;
     }
 
-    const sandbox = isSandboxTier(subscriptionTier);
+    const sandbox = !platformOwnerBypass && isSandboxTier(subscriptionTier);
     const limit = projectLimit || getProjectLimit(subscriptionTier);
     if (sandbox && savedProjects.length >= limit) {
       const upgrade = confirm(
@@ -2437,7 +2437,7 @@ function BuilderContent() {
         />
 
         <div className="flex-1 min-w-0 flex flex-col min-h-0 relative">
-        {isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit && (
+        {!platformOwnerBypass && isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit && (
           <div className="shrink-0 bg-[var(--copper-primary)]/10 border-b border-[var(--copper-primary)]/30 p-3 text-center">
             <p className="text-[var(--copper-melt)] text-sm">
               Free tier limit: {savedProjects.length}/{projectLimit} project.{' '}
@@ -2608,7 +2608,7 @@ function BuilderContent() {
             if (subscriptionTier === 'pro') setShowProOllamaBanner(true);
             else router.push('/pricing');
           }}
-          isSandboxAtLimit={isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit}
+          isSandboxAtLimit={!platformOwnerBypass && isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit}
           canImportGooglePlaces={canGooglePlaces}
           canUseCompetitorIntel={canCompetitorIntel}
           canUseSocialProof={canSocialProof}
