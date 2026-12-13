@@ -168,7 +168,7 @@ export default function AdminUsersPage() {
       case 'agency': return 'bg-purple-500/20 text-purple-400';
       case 'scale': return 'bg-emerald-500/20 text-emerald-400';
       case 'white_label': return 'bg-yellow-500/20 text-yellow-400';
-      case 'team_enterprise': return 'bg-orange-500/20 text-orange-400';
+      case 'team_enterprise': return 'bg-[var(--copper-primary)]/20 text-[var(--copper-melt)]';
       case 'sovereign': return 'bg-rose-500/20 text-rose-400';
       default: return 'bg-gray-500/20 text-gray-400';
     }
@@ -290,7 +290,7 @@ export default function AdminUsersPage() {
                           Grant comped access (no Stripe). Refused if subscription_id is set.
                         </p>
                         {hasStripeSub && (
-                          <p className="text-[10px] text-amber-400">
+                          <p className="text-[10px] text-[var(--copper-melt)]">
                             Has Stripe sub — clear it before granting
                           </p>
                         )}
@@ -400,7 +400,7 @@ export default function AdminUsersPage() {
                         <button
                           onClick={() => updateUserTier(user.id, 'team_enterprise')}
                           disabled={updating === user.id}
-                          className="px-3 py-1 text-xs rounded-lg bg-orange-600 hover:bg-orange-500 text-white transition-colors disabled:opacity-50"
+                          className="px-3 py-1 text-xs rounded-lg bg-[var(--copper-primary)] hover:bg-[var(--copper-light)] text-white transition-colors disabled:opacity-50"
                         >
                           Team ($1,999)
                         </button>

@@ -256,7 +256,7 @@ function AppExportContent() {
           </p>
 
           {!canExport && (
-            <div className="mt-6 p-4 border-2 border-amber-500/40 bg-amber-500/10 text-sm rounded-xl">
+            <div className="mt-6 p-4 border-2 border-[var(--copper-primary)]/40 bg-[var(--copper-primary)]/10 text-sm rounded-xl">
               App Store export requires an active Agency plan or above.{' '}
               <Link href="/pricing" className="underline text-[var(--copper-melt)]">
                 View plans

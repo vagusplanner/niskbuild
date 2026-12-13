@@ -86,7 +86,7 @@ const TABS: { id: TabId; label: string; icon: string }[] = [
 
 function creditBarColor(percent: number): string {
   if (percent > 50) return 'bg-[var(--success)]';
-  if (percent > 20) return 'bg-amber-400';
+  if (percent > 20) return 'bg-[var(--copper-light)]';
   return 'bg-[var(--error)]';
 }
 
@@ -763,7 +763,7 @@ export default function SettingsWorkspace() {
                     <p className="text-2xl font-bold text-white">{billing.tierLabel}</p>
                     <p className="text-sm text-nisk-muted capitalize">Status: {billing.status}</p>
                     {billing.isCancelled && billing.cancelAt && (
-                      <p className="text-sm text-amber-400 mt-1">
+                      <p className="text-sm text-[var(--copper-melt)] mt-1">
                         Cancelled — access until {new Date(billing.cancelAt).toLocaleDateString()}
                       </p>
                     )}
@@ -810,7 +810,7 @@ export default function SettingsWorkspace() {
                   </div>
                 )}
                 {billing.reloadCreditsExpiresAt && (
-                  <p className="text-xs text-amber-400/90 mt-3">
+                  <p className="text-xs text-[var(--copper-melt)] mt-3">
                     Reload credits expire: {new Date(billing.reloadCreditsExpiresAt).toLocaleDateString()}
                   </p>
                 )}
@@ -960,8 +960,8 @@ export default function SettingsWorkspace() {
                 )}
 
                 {!orgDeleteLoading && orgDeleteBlockers.length > 0 && (
-                  <div className="space-y-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
-                    <p className="text-sm text-amber-100 font-medium">
+                  <div className="space-y-4 rounded-xl border border-[var(--copper-primary)]/40 bg-[var(--copper-primary)]/10 p-4">
+                    <p className="text-sm text-[var(--copper-melt)] font-medium">
                       You own {orgDeleteBlockers.length === 1 ? 'an organization' : 'organizations'}{' '}
                       with other members. Choose one path before account deletion can proceed:
                     </p>
@@ -1039,11 +1039,11 @@ export default function SettingsWorkspace() {
                       </div>
                     ))}
 
-                    <div className="space-y-3 border-t border-amber-500/30 pt-4">
+                    <div className="space-y-3 border-t border-[var(--copper-primary)]/30 pt-4">
                       <p className="text-xs font-medium text-red-200">
                         3. Delete account and entire organization(s)
                       </p>
-                      <p className="text-[11px] text-amber-100/90 leading-relaxed">
+                      <p className="text-[11px] text-[var(--copper-melt)] leading-relaxed">
                         This permanently deletes your owned organization
                         {orgDeleteBlockers.length === 1 ? '' : 's'} and all members&apos; org-scoped
                         projects (prompts and code in those orgs). Members lose team access. This is

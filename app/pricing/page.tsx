@@ -130,7 +130,7 @@ function PricingContent() {
         )}
 
         {canceled && (
-          <div className="mb-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm text-center">
+          <div className="mb-8 p-4 rounded-xl bg-[var(--copper-primary)]/10 border border-[var(--copper-primary)]/30 text-[var(--copper-melt)] text-sm text-center">
             Checkout was canceled. Pick a plan below when you&apos;re ready.
           </div>
         )}

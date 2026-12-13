@@ -36,7 +36,7 @@ function counterColor(len: number, good: number, max: number): string {
   if (len === 0) return 'text-nisk-muted';
   if (len > max) return 'text-[var(--error)]';
   if (len >= good) return 'text-[var(--success)]';
-  return 'text-amber-400';
+  return 'text-[var(--copper-melt)]';
 }
 
 function FieldLabel({ children, hint }: { children: React.ReactNode; hint?: string }) {
@@ -70,7 +70,7 @@ export default function SeoPanel({
     scoreColor === 'green'
       ? 'text-[var(--success)] border-[var(--success)]/40'
       : scoreColor === 'amber'
-        ? 'text-amber-400 border-amber-400/40'
+        ? 'text-[var(--copper-melt)] border-[var(--copper-primary)]/40'
         : 'text-[var(--error)] border-[var(--error)]/40';
 
   const patch = (partial: Partial<ProjectSeoSettings>) => {
@@ -130,7 +130,7 @@ export default function SeoPanel({
       </div>
 
       {!canSave && (
-        <p className="text-[10px] text-amber-400/90">Upgrade to Pro to save SEO settings.</p>
+        <p className="text-[10px] text-[var(--copper-melt)]">Upgrade to Pro to save SEO settings.</p>
       )}
       {!activeProjectId && (
         <p className="text-[10px] text-nisk-muted">Save your project first to persist SEO.</p>
@@ -242,7 +242,7 @@ export default function SeoPanel({
       <section className="space-y-3">
         <h4 className="text-xs font-semibold text-white">C — Schema markup</h4>
         {!canSchema && (
-          <p className="text-[10px] text-amber-400/90">Agency plan required for schema markup.</p>
+          <p className="text-[10px] text-[var(--copper-melt)]">Agency plan required for schema markup.</p>
         )}
         <select
           value={settings.schemaType}

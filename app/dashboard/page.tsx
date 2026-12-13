@@ -230,7 +230,7 @@ function DashboardContent() {
               checkoutBanner.kind === 'success'
                 ? 'text-[var(--success)] bg-[var(--success)]/10 border-[var(--success)]/30'
                 : checkoutBanner.kind === 'pending'
-                  ? 'text-amber-200 bg-amber-500/10 border-amber-500/30'
+                  ? 'text-[var(--copper-melt)] bg-[var(--copper-primary)]/10 border-[var(--copper-primary)]/30'
                   : 'text-nisk-muted bg-[var(--surface)] border-[var(--border)]'
             }`}
           >
@@ -243,7 +243,7 @@ function DashboardContent() {
               ssoBanner.kind === 'success'
                 ? 'text-[var(--success)] bg-[var(--success)]/10 border-[var(--success)]/30'
                 : ssoBanner.kind === 'warn'
-                  ? 'text-amber-200 bg-amber-500/10 border-amber-500/30'
+                  ? 'text-[var(--copper-melt)] bg-[var(--copper-primary)]/10 border-[var(--copper-primary)]/30'
                   : 'text-nisk-muted bg-[var(--surface)] border-[var(--border)]'
             }`}
           >

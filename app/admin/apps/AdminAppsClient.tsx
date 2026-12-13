@@ -37,7 +37,7 @@ function productStatusClass(status: FirstPartyAppStatus): string {
     case 'live':
       return 'bg-emerald-500/15 text-emerald-400';
     case 'in_development':
-      return 'bg-amber-500/15 text-amber-400';
+      return 'bg-[var(--copper-primary)]/15 text-[var(--copper-melt)]';
     case 'internal':
       return 'bg-blue-500/15 text-blue-400';
     default:
@@ -159,7 +159,7 @@ export default function AdminAppsClient() {
   const statusBadge = (value: string) => {
     const colors: Record<string, string> = {
       active: 'bg-emerald-500/15 text-emerald-400',
-      draft: 'bg-amber-500/15 text-amber-400',
+      draft: 'bg-[var(--copper-primary)]/15 text-[var(--copper-melt)]',
       inactive: 'bg-red-500/15 text-red-400',
       archived: 'bg-gray-500/15 text-gray-400',
     };

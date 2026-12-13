@@ -17,7 +17,7 @@ export function passwordStrengthLabel(score: number): string {
 
 export function passwordStrengthColor(score: number): string {
   if (score <= 1) return 'bg-[var(--error)]';
-  if (score === 2) return 'bg-amber-400';
+  if (score === 2) return 'bg-[var(--copper-light)]';
   if (score === 3) return 'bg-[var(--accent-cyan)]';
   return 'bg-[var(--success)]';
 }

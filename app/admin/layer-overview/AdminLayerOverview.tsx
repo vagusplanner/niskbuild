@@ -19,7 +19,7 @@ function LayerCard({
   const accentBorder = {
     blue: 'border-l-blue-500',
     purple: 'border-l-purple-500',
-    orange: 'border-l-orange-500',
+    orange: 'border-l-[var(--copper-primary)]',
   }[accent];
 
   return (
@@ -149,7 +149,7 @@ export default async function AdminLayerOverview() {
               value={stats.marketplace.exportJobsPending.toLocaleString()}
               valueClass={
                 stats.marketplace.exportJobsPending > 0
-                  ? 'text-orange-400 font-semibold'
+                  ? 'text-[var(--copper-melt)] font-semibold'
                   : 'text-[var(--foreground)] font-medium'
               }
             />

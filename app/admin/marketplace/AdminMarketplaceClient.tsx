@@ -309,7 +309,7 @@ export default function AdminMarketplaceClient() {
                         {listing.description || listing.listing_type}
                       </p>
                       {listing.featured && (
-                        <span className="inline-block mt-1 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400">
+                        <span className="inline-block mt-1 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--copper-primary)]/15 text-[var(--copper-melt)]">
                           Featured
                         </span>
                       )}
@@ -321,7 +321,7 @@ export default function AdminMarketplaceClient() {
                         className={`px-2 py-0.5 rounded-full text-xs ${
                           listing.is_active
                             ? 'bg-emerald-500/15 text-emerald-400'
-                            : 'bg-amber-500/15 text-amber-400'
+                            : 'bg-[var(--copper-primary)]/15 text-[var(--copper-melt)]'
                         }`}
                       >
                         {listing.is_active ? 'Active' : 'Pending'}

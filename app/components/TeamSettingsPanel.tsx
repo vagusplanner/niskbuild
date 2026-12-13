@@ -167,7 +167,7 @@ export default function TeamSettingsPanel() {
             </div>
 
             {!org.teamsEligible && (
-              <p className="text-sm rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-amber-100">
+              <p className="text-sm rounded-lg border border-[var(--copper-primary)]/30 bg-[var(--copper-primary)]/10 px-3 py-2 text-[var(--copper-melt)]">
                 {isOwner
                   ? 'Your plan no longer includes multi-seat teams. Members have read-only access to team projects until you restore Agency Studio or higher under Billing.'
                   : 'This team’s plan no longer includes multi-seat access. You can view team projects, but generation is paused. Contact the organization owner — only they can manage the team subscription.'}
@@ -175,7 +175,7 @@ export default function TeamSettingsPanel() {
             )}
 
             {org.seats.overCapacity && (
-              <p className="text-sm rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-amber-100">
+              <p className="text-sm rounded-lg border border-[var(--copper-primary)]/30 bg-[var(--copper-primary)]/10 px-3 py-2 text-[var(--copper-melt)]">
                 {isOwner
                   ? `Seat overage: ${org.seats.members} members on a plan capped at ${org.seats.limit}. Existing members keep access; new invites are blocked until you remove seats or upgrade.`
                   : `This team is over its seat cap (${org.seats.members}/${org.seats.limit}). New invites are paused until the owner reduces seats or upgrades.`}
@@ -378,7 +378,7 @@ export default function TeamSettingsPanel() {
                 </h3>
                 <p className="text-xs text-nisk-muted">{org.seats.label}</p>
                 {org.seats.atCapacity || org.seats.overCapacity ? (
-                  <p className="text-xs text-amber-200">
+                  <p className="text-xs text-[var(--copper-melt)]">
                     {org.seats.overCapacity
                       ? `Seat overage (${org.seats.label}). Remove members or upgrade before inviting.`
                       : `Seat limit reached (${org.seats.label}). Remove a member or revoke a pending invite before inviting someone else.`}{' '}

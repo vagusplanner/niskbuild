@@ -79,7 +79,7 @@ export default function BuilderSidebar({
         title="Projects"
         className={`relative w-11 h-11 flex items-center justify-center rounded-xl text-lg transition-all ${
           projectsOpen
-            ? 'bg-amber-500/12 text-amber-600 ring-1 ring-amber-500/25'
+            ? 'bg-[var(--copper-primary)]/12 text-[var(--copper-melt)] ring-1 ring-[var(--copper-primary)]/25'
             : 'text-nisk-muted hover:text-[var(--foreground)] hover:bg-slate-100'
         }`}
       >

@@ -86,7 +86,7 @@ export default function AdminAppImportClient() {
   const statusClass = (status: string) => {
     if (status === 'completed') return 'bg-emerald-500/15 text-emerald-400';
     if (status === 'failed') return 'bg-red-500/15 text-red-400';
-    return 'bg-amber-500/15 text-amber-400';
+    return 'bg-[var(--copper-primary)]/15 text-[var(--copper-melt)]';
   };
 
   return (

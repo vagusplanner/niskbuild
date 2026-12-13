@@ -198,7 +198,7 @@ export default function ContactSalesModal({ tier, onClose }: ContactSalesModalPr
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white font-medium text-sm transition-colors"
+              className="w-full py-2.5 rounded-lg bg-[var(--copper-primary)] hover:bg-[var(--copper-light)] disabled:opacity-50 text-white font-medium text-sm transition-colors"
             >
               {submitting ? 'Sending...' : 'Send inquiry'}
             </button>

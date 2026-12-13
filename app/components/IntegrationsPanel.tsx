@@ -154,7 +154,7 @@ export default function IntegrationsPanel({
           One-click payment and service integrations for your app.
         </p>
         {!projectId && (
-          <p className="text-[10px] text-amber-400/90 mt-2">
+          <p className="text-[10px] text-[var(--copper-melt)] mt-2">
             Save your project first to connect integrations.
           </p>
         )}

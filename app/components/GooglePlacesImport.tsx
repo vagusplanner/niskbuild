@@ -240,7 +240,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     showCompetitors && canUseCompetitorIntel
-                      ? 'bg-orange-600 text-white'
+                      ? 'bg-[var(--copper-primary)] text-white'
                       : 'bg-nisk border border-nisk text-nisk-muted'
                   }`}
                 >
@@ -457,8 +457,8 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                   )}
 
                   {hasCompetitorIntel && selectedBusiness.competitorIntel && (
-                    <div className="p-4 rounded-xl border border-orange-500/30 bg-orange-500/10">
-                      <h3 className="font-semibold text-orange-300 text-sm mb-2">
+                    <div className="p-4 rounded-xl border border-[var(--copper-primary)]/30 bg-[var(--copper-primary)]/10">
+                      <h3 className="font-semibold text-[var(--copper-melt)] text-sm mb-2">
                         🏆 Competitor Intel
                       </h3>
                       <p className="text-xs text-gray-300 mb-2">
@@ -471,7 +471,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                       {selectedBusiness.competitorIntel.competitors.map((c) => (
                         <div
                           key={c.name}
-                          className="text-xs text-gray-300 py-1.5 border-t border-orange-500/20 first:border-0"
+                          className="text-xs text-gray-300 py-1.5 border-t border-[var(--copper-primary)]/20 first:border-0"
                         >
                           <span className="text-white font-medium">{c.name}</span>
                           {c.rating != null && (
@@ -497,7 +497,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                             </thead>
                             <tbody>
                               {selectedBusiness.competitorIntel.comparisonTable.map((row) => (
-                                <tr key={row.feature} className="border-t border-orange-500/10">
+                                <tr key={row.feature} className="border-t border-[var(--copper-primary)]/10">
                                   <td className="py-1 pr-2 text-nisk-muted">{row.feature}</td>
                                   <td className="py-1 pr-2 text-white">{row.client}</td>
                                   {row.competitors.map((val, i) => (

@@ -182,7 +182,7 @@ export function exportStatusLabel(status: string): string {
 export function exportStatusClass(status: string): string {
   switch (status) {
     case 'in_progress':
-      return 'bg-amber-500/15 text-amber-400 border-amber-500/30';
+      return 'bg-[var(--copper-primary)]/15 text-[var(--copper-melt)] border-[var(--copper-primary)]/30';
     case 'requested':
       return 'bg-blue-500/15 text-blue-400 border-blue-500/30';
     case 'submitted':
