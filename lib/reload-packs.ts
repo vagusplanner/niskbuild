@@ -1,6 +1,6 @@
 /**
  * Per-credit cost must exceed subscription rate to drive upgrades.
- * Basic sub: ~$0.460/cr · Pro Worker: ~$0.215/cr · Agency: ~$0.120/cr
+ * Basic sub: ~$0.345/cr · Pro Worker: ~$0.215/cr · Agency: ~$0.120/cr
  */
 export const RELOAD_PACKS = [
   {

@@ -54,7 +54,7 @@ function CompareContent() {
   };
 
   return (
-    <Layout>
+    <Layout theme="parchment">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex justify-center mb-8">
           <NiskBuildLogo href="/landing-v2" variant="lockup" size="md" />
@@ -136,7 +136,7 @@ export default function PricingComparePage() {
   return (
     <Suspense
       fallback={
-        <Layout>
+        <Layout theme="parchment">
           <div className="flex items-center justify-center min-h-[40vh]">
             <div className="w-8 h-8 border-4 border-[var(--copper-primary)] border-t-transparent rounded-full animate-spin" />
           </div>

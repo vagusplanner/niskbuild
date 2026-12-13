@@ -9,6 +9,7 @@ import NiskBuildLogo from '@/app/components/NiskBuildLogo';
 import PricingCards from '@/app/components/PricingCards';
 import ReloadPacks from '@/app/components/ReloadPacks';
 import { PRICING_FAQ, type BillingInterval } from '@/lib/pricing-tiers';
+import { LAUNCH_PROMO, isLaunchPromoOpen } from '@/lib/launch-promo';
 import { redirectToStripe } from '@/lib/checkout-redirect';
 
 function PricingContent() {
@@ -69,7 +70,7 @@ function PricingContent() {
   };
 
   return (
-    <Layout>
+    <Layout theme="parchment">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-center mb-8">
           <NiskBuildLogo href="/landing-v2" variant="lockup" size="md" />
@@ -91,6 +92,18 @@ function PricingContent() {
             Start free. Scale when your client work grows. No hidden fees — cancel anytime.
           </p>
         </div>
+
+        {process.env.NEXT_PUBLIC_LAUNCH_PROMO_ACTIVE === '1' && isLaunchPromoOpen() && (
+          <div className="mb-6 p-4 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/40 text-sm text-center">
+            <p className="text-[var(--foreground)] font-semibold mb-1">
+              Launch offer: {LAUNCH_PROMO.percentOff}% off your first {LAUNCH_PROMO.months} months
+            </p>
+            <p className="text-nisk-muted">
+              Starter, Creator and Basic on monthly billing. Ends {LAUNCH_PROMO.endLabel} or when the first{' '}
+              {LAUNCH_PROMO.maxRedemptions} offers are taken. Applied automatically at checkout for new customers.
+            </p>
+          </div>
+        )}
 
         {(needsUpgrade || isWelcome) && (
           <div className="mb-6 p-4 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-sm text-center">
@@ -207,7 +220,7 @@ function PricingContent() {
 export default function PricingPage() {
   return (
     <Suspense fallback={
-      <Layout>
+      <Layout theme="parchment">
         <div className="flex items-center justify-center min-h-[40vh]">
           <div className="w-8 h-8 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin" />
         </div>

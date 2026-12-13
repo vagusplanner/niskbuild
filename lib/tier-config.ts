@@ -7,7 +7,8 @@ export { PAID_TIERS, TIER_ORDER, tierAtLeast };
 export const CLOUD_CREDITS_BY_TIER: Record<string, number> = {
   free: 5,
   starter: 60,
-  basic: 150,
+  creator: 120,
+  basic: 200,
   pro: 600,
   agency: 2500,
   scale: 10000,
@@ -44,6 +45,7 @@ export const SESSION_LIMITS: Record<string, number> = {
   free: 1,
   sandbox: 1,
   starter: 1,
+  creator: 1,
   basic: 2,
   pro: 5,
   agency: 10,
@@ -57,6 +59,7 @@ export const SESSION_LIMITS: Record<string, number> = {
 export const TEAM_SEATS_BY_TIER: Record<string, number> = {
   free: 0,
   starter: 0,
+  creator: 0,
   basic: 0,
   pro: 0,
   agency: 3,
@@ -146,8 +149,8 @@ export function canExportCleanZip(
   tier: string | null | undefined,
   status: string | null | undefined
 ): boolean {
-  // Starter exports carry the "Built with NiskBuild" badge (watermark path).
-  return isPaidAndActive(tier, status) && tierAtLeast(tier, 'basic');
+  // Starter exports carry the "Built with NiskBuild" badge (watermark path); Creator and above are clean.
+  return isPaidAndActive(tier, status) && tierAtLeast(tier, 'creator');
 }
 
 /** PWA export — Basic plan and above */
@@ -155,7 +158,7 @@ export function canExportPwa(
   tier: string | null | undefined,
   status: string | null | undefined
 ): boolean {
-  return isPaidAndActive(tier, status);
+  return isPaidAndActive(tier, status) && tierAtLeast(tier, 'basic');
 }
 
 /** Google Places business import — Pro Worker and above (not Basic) */
@@ -337,6 +340,7 @@ export function tierDisplayName(tier: string): string {
   const names: Record<string, string> = {
     free: 'Sandbox',
     starter: 'Starter',
+    creator: 'Creator',
     basic: 'Basic',
     pro: 'Pro Worker',
     agency: 'Agency Studio',

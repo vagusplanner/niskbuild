@@ -4,6 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 
 export const TIER_MRR_USD: Record<string, number> = {
   starter: 19.99,
+  creator: 45,
   basic: 69,
   pro: 129,
   agency: 299,

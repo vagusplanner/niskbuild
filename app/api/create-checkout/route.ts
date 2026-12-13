@@ -16,6 +16,7 @@ import {
   type ReloadBoost,
 } from '@/lib/stripe-price-ids';
 import { PACK_ID_TO_BOOST } from '@/lib/reload-packs';
+import { launchPromoApplies } from '@/lib/launch-promo';
 
 const BOOST_TO_PACK_ID: Record<ReloadBoost, string> = {
   light: 'boost_100',
@@ -201,6 +202,31 @@ export async function POST(request: NextRequest) {
     };
 
     const discountPercent = profile?.admin_discount_percent ?? 0;
+
+    // Launch offer: Stripe coupon (30% off, 3 months, max 200 uses, redeem-by 31 Jan 2027).
+    // Never stacks with an admin support discount, never on annual, first-time customers only.
+    const launchCouponId = process.env.LAUNCH_PROMO_COUPON_ID?.trim();
+    if (
+      launchCouponId &&
+      launchPromoApplies({
+        tier,
+        interval,
+        hasPriorCustomer: Boolean(profile?.stripe_customer_id?.trim()),
+        hasAdminDiscount: discountPercent > 0,
+      })
+    ) {
+      sessionParams.discounts = [{ coupon: launchCouponId }];
+    }
+
+    // VAT: switch on only after Stripe Tax is set up and prices are tax-exclusive.
+    if (process.env.STRIPE_AUTOMATIC_TAX === '1') {
+      sessionParams.automatic_tax = { enabled: true };
+      sessionParams.billing_address_collection = 'required';
+      if (sessionParams.customer) {
+        sessionParams.customer_update = { address: 'auto', name: 'auto' };
+      }
+    }
+
     if (discountPercent > 0 && discountPercent <= 100) {
       const coupon = await stripe.coupons.create({
         percent_off: discountPercent,

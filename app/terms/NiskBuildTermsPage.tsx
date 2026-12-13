@@ -45,7 +45,10 @@ export default function NiskBuildTermsPage() {
             <h2 className="text-2xl font-semibold text-white mb-4">4. Subscription and Payments</h2>
             <ul className="list-disc pl-6 space-y-2">
               <li>Sandbox ($0/month): 1 project, preview-only exports</li>
-              <li>Basic ($69/month): Solo freelancers — clean ZIP + PWA, no BYOC</li>
+              <li>Starter ($19.99/month): Beginners — 60 cloud credits, bring your own API key, exports include a &quot;Built with NiskBuild&quot; badge</li>
+              <li>Creator ($45/month): Side projects — 120 cloud credits, clean ZIP export, no PWA or BYOC</li>
+              <li>Basic ($69/month): Solo freelancers — 200 cloud credits, clean ZIP + PWA, no BYOC</li>
+              <li>Launch offer: 30% off the first 3 months of monthly Starter, Creator or Basic for new customers, until 31 January 2027 or the first 200 uses. Prices exclude VAT and other applicable taxes, which are added at checkout where required.</li>
               <li>Pro Worker ($129/month): Power users — BYOC, Google Places AI, Phaser.js games</li>
               <li>Agency Studio ($299/month): Studios — preview links, team seats, client workflow</li>
               <li>Scale Team ($799/month): Teams — unlimited projects, priority AI</li>

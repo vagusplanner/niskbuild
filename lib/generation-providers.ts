@@ -40,6 +40,12 @@ function getDeepSeekClient(apiKey?: string | null): OpenAI | null {
   return new OpenAI({ apiKey: key, baseURL: 'https://api.deepseek.com' });
 }
 
+function getXaiClient(apiKey?: string | null): OpenAI | null {
+  const key = apiKey?.trim() || process.env.XAI_API_KEY?.trim();
+  if (!key) return null;
+  return new OpenAI({ apiKey: key, baseURL: 'https://api.x.ai/v1' });
+}
+
 function getOpenAIClient(apiKey?: string | null): OpenAI | null {
   const key = apiKey?.trim() || process.env.OPENAI_API_KEY?.trim();
   if (!key) return null;
@@ -368,7 +374,7 @@ export type StreamGenerationOptions = {
   maxTokens?: number;
 };
 
-export async function streamSelectedGenerationModel(
+async function streamSelectedGenerationModelInner(
   prompt: string,
   model: GenerationModel,
   onDelta: (text: string) => void,
@@ -413,6 +419,18 @@ export async function streamSelectedGenerationModel(
     });
   }
 
+  if (model.provider === 'xai') {
+    const client = getXaiClient(preferKey);
+    if (!client) return { ok: false, error: 'xAI API key not configured (XAI_API_KEY)' };
+    return streamOpenAICompatible(prompt, {
+      client,
+      model: model.apiModelId,
+      onDelta,
+      useMaxCompletionTokens: true,
+      systemPrompt,
+    });
+  }
+
   if (model.provider === 'anthropic') {
     const key = preferKey || process.env.ANTHROPIC_API_KEY?.trim();
     if (!key) return { ok: false, error: 'Anthropic API key not configured' };
@@ -430,7 +448,7 @@ export async function streamSelectedGenerationModel(
  * Truncation continue on the same selected model when possible.
  * Falls back to Groq for Google / missing DeepSeek keys (emergency path).
  */
-export async function continueSelectedGenerationModel(
+async function continueSelectedGenerationModelInner(
   originalPrompt: string,
   partialCode: string,
   model: GenerationModel,
@@ -487,6 +505,20 @@ export async function continueSelectedGenerationModel(
     return cont;
   }
 
+  if (model.provider === 'xai') {
+    const client = getXaiClient(preferKey);
+    if (!client) return { ok: false, error: 'xAI API key not configured (XAI_API_KEY)' };
+    return streamOpenAICompatibleContinue(originalPrompt, partialCode, {
+      client,
+      model: model.apiModelId,
+      onDelta,
+      maxTokens,
+      useMaxCompletionTokens: true,
+      systemPrompt,
+      continueUserMessage,
+    });
+  }
+
   if (model.provider === 'openai') {
     const client = getOpenAIClient(preferKey);
     if (!client) return { ok: false, error: 'OpenAI API key not configured (OPENAI_API_KEY)' };
@@ -506,4 +538,63 @@ export async function continueSelectedGenerationModel(
     onDelta,
     systemPrompt
   );
+}
+
+
+/**
+ * Cost measurement: one structured log line per generation (no DB, no PII). Token counts are
+ * estimated as chars/4. Read these in Vercel runtime logs (search "[gen-usage]") to compare real
+ * cost per credit with the pricing model.
+ */
+function logGenerationUsage(
+  kind: 'generate' | 'continue',
+  model: GenerationModel,
+  inputChars: number,
+  result: StreamGenResult,
+  ms: number,
+  byok: boolean
+) {
+  try {
+    console.log(
+      '[gen-usage]',
+      JSON.stringify({
+        kind,
+        model: model.id,
+        provider: model.provider,
+        credits: model.creditCost,
+        byok,
+        inTok: Math.round(inputChars / 4),
+        outTok: result.ok ? Math.round(result.code.length / 4) : 0,
+        ok: result.ok,
+        ms,
+      })
+    );
+  } catch {
+    /* logging must never break generation */
+  }
+}
+
+export async function streamSelectedGenerationModel(
+  prompt: string,
+  model: GenerationModel,
+  onDelta: (text: string) => void,
+  options?: StreamGenerationOptions
+): Promise<StreamGenResult> {
+  const t0 = Date.now();
+  const result = await streamSelectedGenerationModelInner(prompt, model, onDelta, options);
+  logGenerationUsage('generate', model, prompt.length + (options?.systemPrompt?.length ?? 0), result, Date.now() - t0, !!options?.useOwnKeys);
+  return result;
+}
+
+export async function continueSelectedGenerationModel(
+  originalPrompt: string,
+  partialCode: string,
+  model: GenerationModel,
+  onDelta: (text: string) => void,
+  options?: StreamGenerationOptions
+): Promise<StreamGenResult> {
+  const t0 = Date.now();
+  const result = await continueSelectedGenerationModelInner(originalPrompt, partialCode, model, onDelta, options);
+  logGenerationUsage('continue', model, originalPrompt.length + partialCode.length + (options?.systemPrompt?.length ?? 0), result, Date.now() - t0, !!options?.useOwnKeys);
+  return result;
 }

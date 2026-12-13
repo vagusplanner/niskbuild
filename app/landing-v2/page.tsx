@@ -146,7 +146,7 @@ export default function LandingV2Page() {
   ).filter((t): t is (typeof PRICING_TIERS)[number] => !!t);
 
   return (
-    <div className="min-h-screen bg-nisk text-[var(--foreground)]">
+    <div className="theme-parchment min-h-screen bg-nisk text-[var(--foreground)]">
       <AppTopNav variant="marketing" />
 
       {/* 1. HERO */}

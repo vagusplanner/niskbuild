@@ -1,6 +1,7 @@
 export const PROJECT_LIMITS: Record<string, number> = {
   free: 1,
   starter: 3,
+  creator: 4,
   basic: 5,
   pro: 15,
   agency: 25,

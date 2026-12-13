@@ -217,7 +217,7 @@ export default function AdminDashboardClient({ data }: Props) {
             </div>
             <div>
               <div className="flex justify-between mb-1">
-                <span className="text-nisk-muted">Scale ($549) / White-Label</span>
+                <span className="text-nisk-muted">Scale ($799) / White-Label</span>
                 <span className="text-emerald-400">
                   {data.scaleUsers + data.whiteLabelUsers} users
                 </span>

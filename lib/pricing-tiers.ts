@@ -60,6 +60,25 @@ export const PRICING_TIERS: PricingTier[] = [
     tier: 'starter',
   },
   {
+    name: 'Creator',
+    price: '$45',
+    period: '/month',
+    annualPrice: '$450',
+    annualPeriod: '/year',
+    description: 'Best for: Side projects and first clients',
+    features: [
+      '4 projects',
+      '120 cloud credits',
+      'Clean ZIP export — no badge',
+      'Spend credits on any model (speed or premium)',
+      '❌ No PWA mobile export',
+      '❌ No bring-your-own API key',
+    ],
+    buttonText: 'Choose Creator',
+    highlighted: false,
+    tier: 'creator',
+  },
+  {
     name: 'Basic',
     price: '$69',
     period: '/month',
@@ -69,7 +88,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       '5 projects',
       '2 sessions',
-      '150 cloud credits',
+      '200 cloud credits',
       'Spend credits on any model (speed or premium)',
       'Clean ZIP export',
       'PWA mobile export',
@@ -213,8 +232,12 @@ export const PRICING_FAQ = [
     a: 'Basic ($69) unlocks clean exports and PWA for solo freelancers. Pro Worker ($129) adds BYOC, Google Places AI, Phaser.js games, and 4× the cloud credits.',
   },
   {
-    q: 'Why is BYOC on Pro Worker and above?',
-    a: 'Bring-your-own API keys let power users run unlimited local/cloud builds with their own providers. Basic stays on NiskBuild cloud credits only.',
+    q: 'How does the launch offer work?',
+    a: '30% off your first 3 months on Starter, Creator and Basic with monthly billing, for new customers only. It ends 31 January 2027 or when the first 200 offers are taken, whichever comes first. Annual plans already include 2 free months, so the offer does not apply to them. After 3 months the normal price applies; cancel anytime.',
+  },
+  {
+    q: 'Which plans let me bring my own API key?',
+    a: 'Starter and Pro Worker and above. Bring-your-own API keys let you run builds with your own providers. Creator and Basic use NiskBuild cloud credits only.',
   },
   {
     q: 'How do cloud AI credits work with the model picker?',

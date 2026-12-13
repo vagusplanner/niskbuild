@@ -70,6 +70,42 @@
   --brick-pattern-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'%3E%3Crect width='30' height='11' x='1' y='1' rx='1' fill='%239a6530'/%3E%3Crect width='30' height='11' x='33' y='1' rx='1' fill='%238a5528'/%3E%3Crect width='30' height='2' x='1' y='1' fill='%23d49a5c' opacity='.38'/%3E%3Crect width='30' height='2' x='33' y='1' fill='%23d49a5c' opacity='.28'/%3E%3Crect width='64' height='2' x='0' y='12' fill='%2312100e' opacity='.52'/%3E%3Crect width='30' height='11' x='17' y='15' rx='1' fill='%239a6530'/%3E%3Crect width='30' height='11' x='49' y='15' rx='1' fill='%238a5528'/%3E%3Crect width='14' height='11' x='-15' y='15' rx='1' fill='%238a5528'/%3E%3Crect width='30' height='2' x='17' y='15' fill='%23d49a5c' opacity='.32'/%3E%3C/svg%3E");
 }
 
+/* Parchment: warm off-white public-page theme (landing, pricing). Copper brand accents kept.
+   Apply by adding class "theme-parchment" to a page wrapper; builder and dashboard stay dark. */
+.theme-parchment {
+  --background: #f7f2ea;
+  --background-gradient: linear-gradient(160deg, #fbf8f2 0%, #f7f2ea 50%, #f1e9dc 100%);
+  --foreground: #2b2118;
+  --nisk-color: #2b2118;
+  --primary: #9a5a1e;
+  --primary-hover: #7e4817;
+  --secondary: #efe6d8;
+  --secondary-hover: #e6dac7;
+  --tagline-color: #9a5a1e;
+  --tagline: #9a5a1e;
+  --border: rgba(143, 90, 40, 0.24);
+  --card-bg: #fffdf9;
+  --surface: #fffdf9;
+  --surface-elevated: #ffffff;
+  --glass-bg: rgba(255, 253, 249, 0.92);
+  --nav-bg: rgba(251, 248, 242, 0.96);
+  --overlay: rgba(43, 33, 24, 0.45);
+  --muted: #6f6253;
+  --placeholder: #8a7d6e;
+  --dot-grid: rgba(143, 90, 40, 0.07);
+  --scrollbar-track: #efe6d8;
+  --scrollbar-thumb: #cdbba3;
+  --selection-fg: #2b2118;
+  --iron-dark: #eadfce;
+  --iron-mid: #f6efe3;
+  --iron-light: #efe6d8;
+  --iron-surface: #e6dac7;
+  --copper-melt: #9a5a1e;
+  --copper-light: #9a5a1e;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
 body {
   background-color: var(--background);
   background-image:
