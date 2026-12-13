@@ -84,7 +84,7 @@ export default function MobileExportModal({
                   Capacitor bundle — requires Xcode or Android Studio
                 </p>
                 {!canNative && (
-                  <p className="text-xs text-yellow-400/90 mt-2">
+                  <p className="text-xs text-[var(--copper-melt)] mt-2">
                     Upgrade to Agency+ to unlock native App Store builds.
                   </p>
                 )}

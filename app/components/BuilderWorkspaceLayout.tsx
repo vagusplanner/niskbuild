@@ -736,7 +736,7 @@ function ChatPanelContent({
       </div>
 
       {isSandboxAtLimit && (
-        <p className="shrink-0 px-3 py-1.5 text-[10px] text-yellow-400 border-b border-nisk/50">
+        <p className="shrink-0 px-3 py-1.5 text-[10px] text-[var(--copper-melt)] border-b border-nisk/50">
           Limit {savedProjectsCount}/{projectLimit}.{' '}
           <Link href="/pricing" className="underline">Upgrade</Link>
         </p>

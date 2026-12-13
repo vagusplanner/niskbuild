@@ -303,7 +303,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                       <p className="font-medium text-white text-sm">{place.name}</p>
                       <p className="text-xs text-nisk-muted mt-0.5">{place.address}</p>
                       {place.rating != null && (
-                        <p className="text-[10px] text-yellow-400/90 mt-1">
+                        <p className="text-[10px] text-[var(--copper-melt)] mt-1">
                           ★ {place.rating.toFixed(1)}
                           {place.userRatingsTotal != null && ` (${place.userRatingsTotal} reviews)`}
                           {place.businessType && ` · ${place.businessType}`}
@@ -329,7 +329,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                       </p>
                     )}
                     {selectedBusiness.rating != null && (
-                      <p className="text-xs text-yellow-400 mt-1">
+                      <p className="text-xs text-[var(--copper-melt)] mt-1">
                         ★ {selectedBusiness.rating} ({selectedBusiness.reviewCount ?? 0} reviews)
                       </p>
                     )}
@@ -406,7 +406,7 @@ const GooglePlacesImport = forwardRef<GooglePlacesImportHandle, GooglePlacesImpo
                           {selectedBusiness.topComplaints &&
                             selectedBusiness.topComplaints.length > 0 && (
                               <div className="mb-2">
-                                <p className="text-[10px] text-yellow-400 font-medium">
+                                <p className="text-[10px] text-[var(--copper-melt)] font-medium">
                                   ⚠️ What customers mention
                                 </p>
                                 <ul className="text-xs text-gray-300 ml-4 mt-1 list-disc">

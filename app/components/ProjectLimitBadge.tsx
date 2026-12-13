@@ -40,7 +40,7 @@ export default function ProjectLimitBadge({ userId, currentCount }: ProjectLimit
   return (
     <span
       className={`text-xs ${
-        atLimit ? 'text-[var(--error)]' : isNearLimit ? 'text-yellow-500' : 'text-nisk-muted'
+        atLimit ? 'text-[var(--error)]' : isNearLimit ? 'text-[var(--copper-melt)]' : 'text-nisk-muted'
       }`}
     >
       {currentCount}/{limit} projects · {tier} tier

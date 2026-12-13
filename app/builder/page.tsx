@@ -2438,8 +2438,8 @@ function BuilderContent() {
 
         <div className="flex-1 min-w-0 flex flex-col min-h-0 relative">
         {isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit && (
-          <div className="shrink-0 bg-yellow-500/10 border-b border-yellow-500/30 p-3 text-center">
-            <p className="text-yellow-400 text-sm">
+          <div className="shrink-0 bg-[var(--copper-primary)]/10 border-b border-[var(--copper-primary)]/30 p-3 text-center">
+            <p className="text-[var(--copper-melt)] text-sm">
               Free tier limit: {savedProjects.length}/{projectLimit} project.{' '}
               <a href="/pricing" className="text-[var(--primary)] hover:underline ml-1">
                 Upgrade to Pro →
