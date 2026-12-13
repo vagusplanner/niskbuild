@@ -1,7 +1,13 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { THEME_STORAGE_KEY, type ThemePreference } from '@/lib/theme';
+import { usePathname } from 'next/navigation';
+import {
+  APPEARANCE_STORAGE_KEY,
+  THEME_STORAGE_KEY,
+  appearanceForPath,
+  type ThemePreference,
+} from '@/lib/theme';
 import { safeLocalStorageSet } from '@/lib/safe-storage';
 
 type ThemeContextValue = {
@@ -20,6 +26,20 @@ function applyLightTheme() {
 /** Brand uses forged iron & melted copper palette — single theme across the app. */
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>('light');
+  const pathname = usePathname();
+
+  // Off-white by default on app pages (not the builder, not public dark pages).
+  useEffect(() => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(APPEARANCE_STORAGE_KEY);
+    } catch {
+      /* storage blocked */
+    }
+    const next = appearanceForPath(pathname || '/', stored);
+    if (next) document.documentElement.setAttribute('data-appearance', next);
+    else document.documentElement.removeAttribute('data-appearance');
+  }, [pathname]);
 
   useEffect(() => {
     applyLightTheme();

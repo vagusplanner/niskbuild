@@ -1,16 +1,21 @@
 "use client";
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { isParchmentPath } from '@/lib/theme';
 
 const KEY = 'nb:appearance';
 
 /** Switches the app between the dark forge look and the off-white (parchment) look. */
 export default function ThemeToggle({ compact = false }: { compact?: boolean }) {
   const [parchment, setParchment] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setParchment(document.documentElement.getAttribute('data-appearance') === 'parchment');
-  }, []);
+  }, [pathname]);
+
+  if (!isParchmentPath(pathname || '/')) return null;
 
   const toggle = () => {
     const next = !parchment;

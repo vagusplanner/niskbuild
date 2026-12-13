@@ -811,3 +811,27 @@ html[data-appearance="parchment"] .theme-forge {
   /* keep the dark glass pill and dark bands exactly like the landing page */
   color-scheme: dark;
 }
+
+/* Builder two-tone: dark rail/header/chat, off-white preview column (same tokens as pricing). */
+[data-builder-shell] .builder-preview-panel.theme-parchment {
+  --background: #f7f2ea;
+  --background-gradient: linear-gradient(160deg, #fbf8f2 0%, #f7f2ea 50%, #f1e9dc 100%);
+  --foreground: #2b2118;
+  --card-bg: #fffdf9;
+  --surface: #fffdf9;
+  --surface-elevated: #ffffff;
+  --glass-bg: rgba(255, 253, 249, 0.92);
+  --border: rgba(143, 90, 40, 0.24);
+  --muted: #6f6253;
+  --copper-melt: #9a5a1e;
+  --copper-light: #9a5a1e;
+  --iron-surface: #ece2d2;
+}
+[data-builder-shell] .builder-preview-panel.theme-parchment .builder-preview-canvas {
+  background-color: #efe6d8;
+  background-image: radial-gradient(circle at 1px 1px, rgba(143, 90, 40, 0.14) 1px, transparent 0);
+}
+[data-builder-shell] .builder-preview-panel.theme-parchment .builder-canvas-header {
+  background: linear-gradient(180deg, #fffdf9 0%, #f6efe3 100%);
+  box-shadow: 0 1px 0 rgba(143, 90, 40, 0.18);
+}

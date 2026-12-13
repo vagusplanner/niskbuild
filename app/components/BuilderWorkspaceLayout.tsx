@@ -1369,7 +1369,7 @@ export default function BuilderWorkspaceLayout(props: BuilderWorkspaceLayoutProp
         )}
 
         {mobileTab === 'preview' && (
-          <main className="builder-preview-panel flex-1 min-h-0">
+          <main className="builder-preview-panel theme-parchment flex-1 min-h-0">
             <CanvasHeader
               canAct={canAct}
               isExporting={isExporting}
@@ -1529,7 +1529,7 @@ export default function BuilderWorkspaceLayout(props: BuilderWorkspaceLayoutProp
           )}
         </aside>
 
-        <main className="builder-preview-panel">
+        <main className="builder-preview-panel theme-parchment">
           <CanvasHeader
             canAct={canAct}
             isExporting={isExporting}
