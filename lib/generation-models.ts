@@ -9,7 +9,7 @@ export type GenerationProvider = 'deepseek' | 'google' | 'anthropic' | 'openai' 
 
 export type GenerationModelId =
   | 'deepseek-flash'
-  | 'grok-build'
+  | 'grok-4.3'
   | 'gemini-3-flash'
   | 'claude-haiku-4.5'
   | 'claude-sonnet-5'
@@ -50,14 +50,14 @@ export const GENERATION_MODELS: GenerationModel[] = [
     blurb: 'Default — fast coding baseline',
   },
   {
-    id: 'grok-build',
-    label: 'Grok Build 0.1',
-    shortLabel: 'Grok Build',
+    id: 'grok-4.3',
+    label: 'Grok 4.3',
+    shortLabel: 'Grok 4.3',
     provider: 'xai',
-    apiModelId: 'grok-build-0.1',
+    apiModelId: 'grok-4.3',
     creditCost: 2,
     minTier: null,
-    blurb: 'xAI fast coding model',
+    blurb: 'xAI value reasoning model',
   },
   {
     id: 'gemini-3-flash',
