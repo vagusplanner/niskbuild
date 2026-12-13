@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { getSafeSession } from '@/lib/supabaseSession';
 import Layout from '@/app/components/Layout';
-import NiskBuildLogo from '@/app/components/NiskBuildLogo';
 import PricingCards from '@/app/components/PricingCards';
 import ReloadPacks from '@/app/components/ReloadPacks';
 import { PRICING_FAQ, type BillingInterval } from '@/lib/pricing-tiers';
@@ -74,9 +73,6 @@ function PricingContent() {
   return (
     <Layout theme="parchment">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-center mb-8">
-          <NiskBuildLogo href="/landing-v2" variant="lockup" size="md" />
-        </div>
 
         {/* Hero */}
         <div className="text-center mb-14 relative">
