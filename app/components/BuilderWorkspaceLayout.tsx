@@ -730,7 +730,7 @@ function ChatPanelContent({
         </div>
         {userId && (
           <div className="mt-1.5">
-            <ProjectLimitBadge userId={userId} currentCount={savedProjectsCount} />
+            <ProjectLimitBadge userId={userId} currentCount={savedProjectsCount} platformOwnerBypass={platformOwnerBypass} />
           </div>
         )}
       </div>
