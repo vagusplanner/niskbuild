@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback, Suspense } from 'react';
 import dynamic from 'next/dynamic';
+import { pickAutoModel, getAutoModelEnabled } from '@/lib/auto-model';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { hasCompletedOnboarding, markOnboardingComplete } from '@/lib/auth';
 import { getSafeSession } from '@/lib/supabaseSession';
@@ -1369,6 +1370,19 @@ function BuilderContent() {
       return;
     }
 
+    // Auto mode: choose the model from the prompt, plan and remaining credits.
+    let effectiveModelId = generationModelId;
+    if (getAutoModelEnabled() && !useLocalOllama) {
+      const pick = pickAutoModel(basePrompt, {
+        fullApp: outputMode === 'full-app',
+        tier: subscriptionTier,
+        bypass: platformOwnerBypass,
+        creditsRemaining: cloudCreditsRemaining,
+      });
+      effectiveModelId = pick.id;
+      setActivityLog((prev) => [...prev.slice(-48), pick.reason]);
+    }
+
     const placesContext = buildGooglePlacesPrompt(projectContext?.business);
     // User-visible / persisted prompt only — never the AI multi-page wrapper.
     const userFacingPrompt = extractUserPromptFromScoped(
@@ -1631,7 +1645,7 @@ function BuilderContent() {
         },
         {
           narrationContext,
-          modelId: generationModelId,
+          modelId: effectiveModelId,
           outputMode: isFullAppGen ? 'full-app' : 'simple',
         }
       );
@@ -1656,7 +1670,7 @@ function BuilderContent() {
       setStreamingNarration('');
       setStreamingSteps([]);
 
-      const selectedModelMeta = getGenerationModel(generationModelId);
+      const selectedModelMeta = getGenerationModel(effectiveModelId);
 
       if (error) {
         if (!code.trim()) {
@@ -1771,8 +1785,8 @@ function BuilderContent() {
         prompt: userFacingPrompt,
         outcome: 'failed',
         outcome_detail: 'Network error',
-        model_id: generationModelId,
-        model_label: getGenerationModel(generationModelId).shortLabel,
+        model_id: effectiveModelId,
+        model_label: getGenerationModel(effectiveModelId).shortLabel,
         credits_used: 0,
       });
     } finally {
