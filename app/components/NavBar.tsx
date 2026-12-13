@@ -269,9 +269,9 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
       className={
         floating
           ? 'fixed top-3 inset-x-0 z-50 px-3 sm:px-4 pointer-events-none'
-          : `z-50 shrink-0 glass-nav forge-plate brick-header-strip ${
-              isBuilder ? 'relative h-12' : 'fixed top-0 left-0 right-0 h-16'
-            }`
+          : isBuilder
+            ? 'z-50 shrink-0 relative h-12 border-b border-[var(--copper-primary)]/25 bg-[linear-gradient(180deg,#1d1710,#15100b)] shadow-[0_1px_0_rgba(212,154,92,0.08)]'
+            : `z-50 shrink-0 glass-nav forge-plate brick-header-strip fixed top-0 left-0 right-0 h-16`
       }
     >
       <div
@@ -348,10 +348,13 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
 
         {isBuilder && (
           <div className="hidden md:flex items-center gap-2 text-xs text-nisk-muted">
-            <span className="px-2.5 py-1 rounded-full bg-[var(--surface)] border border-nisk font-medium text-[var(--foreground)]">
+            <span className="px-2.5 py-1 rounded-full bg-[var(--copper-primary)]/15 border border-[var(--copper-primary)]/35 font-semibold text-[#e8c9a0]">
               Builder
             </span>
-            <span className="text-nisk-muted">⌘S save · ⌘B inspector · F fullscreen</span>
+            {user && !navRestricted && (
+              <NavMoreMenu items={overflowNav} isNavActive={isNavActive} />
+            )}
+            <span className="hidden xl:inline text-[#a89880]">⌘S save · ⌘B inspector · F fullscreen</span>
           </div>
         )}
 

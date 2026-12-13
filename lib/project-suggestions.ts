@@ -211,6 +211,15 @@ export function buildContextualSuggestions(ctx: SuggestionContext, max = 4): str
   suggestions.push(
     `Improve the ${label} page — keep the same design system and navigation`
   );
+  suggestions.push(
+    `Make the ${label} page mobile-first: larger tap targets, readable type, no horizontal scroll`
+  );
+  suggestions.push(
+    'Add SEO basics: page titles, meta descriptions, Open Graph image and a sitemap'
+  );
+  suggestions.push(
+    'Add trust signals: testimonials, logos, guarantees and a clear call-to-action above the fold'
+  );
 
   if (subjectName && siteKind) {
     suggestions.push(
