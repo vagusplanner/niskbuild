@@ -9,7 +9,7 @@ import { openCommandPalette } from '@/lib/command-palette-events';
 import { openDocsPanel } from '@/lib/docs-panel-events';
 import { modKey } from '@/lib/keyboard';
 import NiskBuildLogo from './NiskBuildLogo';
-import LogoNavMenu from './LogoNavMenu';
+import NavMoreMenu from './NavMoreMenu';
 import UserAccountMenu from './UserAccountMenu';
 import ThemeToggle from './ThemeToggle';
 import { PRIMARY_NAV, type NavItem } from '@/lib/nav-config';
@@ -262,8 +262,7 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
 
   const isBuilder = variant === 'builder';
   /** Public pages get the floating glass pill; signed-in app pages keep the classic bar. */
-  const floating =
-    !isBuilder && (variant === 'marketing' || (pathname ?? '').startsWith('/pricing'));
+  const floating = !isBuilder;
 
   return (
     <header
@@ -282,15 +281,11 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
             : 'h-full max-w-[1800px] mx-auto px-4 flex items-center justify-between gap-4'
         }
       >
-        {user ? (
-          <LogoNavMenu
-            href={homeHref}
-            overflowNav={overflowNav}
-            isNavActive={isNavActive}
-          />
-        ) : (
-          <NiskBuildLogo href="/landing-v2" variant="lockup" size="sm" />
-        )}
+        <NiskBuildLogo
+          href={user ? homeHref : '/landing-v2'}
+          variant="lockup"
+          size="sm"
+        />
 
         {!isBuilder && (
           <nav
@@ -302,6 +297,10 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
                 {item.label}
               </Link>
             ))}
+
+            {user && variant !== 'marketing' && (
+              <NavMoreMenu items={overflowNav} isNavActive={isNavActive} />
+            )}
 
             {isPlatformOwnerNav && variant !== 'marketing' && (
               <div className="relative ml-1 z-[60]">
