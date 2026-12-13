@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
 import { MAIN_NAV } from '@/lib/nav-config';
 
 interface BuilderSidebarProps {
@@ -17,56 +16,38 @@ export default function BuilderSidebar({
   projectsOpen,
 }: BuilderSidebarProps) {
   const pathname = usePathname();
-  const [avatarUrl, setAvatarUrl] = useState('');
-  const [initials, setInitials] = useState('U');
-
-  useEffect(() => {
-    fetch('/api/settings/profile', { credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (!data?.profile) return;
-        setAvatarUrl(data.profile.avatar_url || '');
-        const name = data.profile.full_name || data.profile.email || 'U';
-        setInitials(name.charAt(0).toUpperCase());
-      })
-      .catch(() => {});
-  }, []);
-
   const items = MAIN_NAV.filter(
-    (n) => n.href !== '/dashboard' && n.href !== '/dashboard/settings'
+    (n) =>
+      n.href !== '/dashboard' && n.href !== '/dashboard/settings' && n.href !== '/projects'
   );
 
+  const itemClass = (active: boolean) =>
+    `w-[58px] py-1.5 flex flex-col items-center justify-center gap-0.5 rounded-xl transition-all ${
+      active
+        ? 'bg-[var(--copper-primary)]/15 text-[var(--copper-melt)] ring-1 ring-[var(--copper-primary)]/35'
+        : 'text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
+    }`;
+
   return (
-    <aside className="w-[60px] shrink-0 flex flex-col items-center py-3 gap-1 border-r border-nisk bg-nisk-card shadow-[2px_0_16px_rgba(15,23,42,0.06)]">
+    <aside
+      aria-label="Workspace navigation"
+      className="w-[68px] shrink-0 flex flex-col items-center py-3 gap-1 border-r border-[var(--copper-primary)]/20 bg-nisk-card"
+    >
       {items.map((item) => {
-        if (item.href === '/builder') {
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              title={item.label}
-              className={`w-11 h-11 flex items-center justify-center rounded-xl text-lg transition-all ${
-                pathname === '/builder'
-                  ? 'bg-[var(--primary)]/12 text-[var(--primary)] ring-1 ring-[var(--primary)]/25 shadow-sm'
-                  : 'text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
-              }`}
-            >
-              {item.icon}
-            </Link>
-          );
-        }
+        const active =
+          item.href === '/builder' ? pathname === '/builder' : pathname.startsWith(item.href);
         return (
           <Link
             key={item.href}
             href={item.href}
             title={item.label}
-            className={`w-11 h-11 flex items-center justify-center rounded-xl text-lg transition-all ${
-              pathname.startsWith(item.href)
-                ? 'bg-[var(--secondary)]/10 text-[var(--secondary)] ring-1 ring-[var(--secondary)]/20'
-                : 'text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)]'
-            }`}
+            aria-current={active ? 'page' : undefined}
+            className={itemClass(active)}
           >
-            {item.icon}
+            <span className="text-lg leading-none" aria-hidden>
+              {item.icon}
+            </span>
+            <span className="text-[10px] leading-tight font-medium">{item.label}</span>
           </Link>
         );
       })}
@@ -77,15 +58,15 @@ export default function BuilderSidebar({
         type="button"
         onClick={onProjectsClick}
         title="Projects"
-        className={`relative w-11 h-11 flex items-center justify-center rounded-xl text-lg transition-all ${
-          projectsOpen
-            ? 'bg-[var(--copper-primary)]/12 text-[var(--copper-melt)] ring-1 ring-[var(--copper-primary)]/25'
-            : 'text-nisk-muted hover:text-[var(--foreground)] hover:bg-slate-100'
-        }`}
+        aria-pressed={projectsOpen}
+        className={`relative ${itemClass(projectsOpen)}`}
       >
-        📁
+        <span className="text-lg leading-none" aria-hidden>
+          📁
+        </span>
+        <span className="text-[10px] leading-tight font-medium">Projects</span>
         {projectCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[var(--primary)] text-white text-[9px] font-bold flex items-center justify-center">
+          <span className="absolute top-0 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[var(--copper-primary)] text-[#fff7ea] text-[9px] font-bold flex items-center justify-center">
             {projectCount > 9 ? '9+' : projectCount}
           </span>
         )}
@@ -96,23 +77,13 @@ export default function BuilderSidebar({
       <Link
         href="/dashboard/settings"
         title="Settings"
-        className="w-11 h-11 flex items-center justify-center rounded-xl text-lg text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)] transition-all"
+        aria-current={pathname.startsWith('/dashboard/settings') ? 'page' : undefined}
+        className={itemClass(pathname.startsWith('/dashboard/settings'))}
       >
-        ⚙️
-      </Link>
-
-      <Link
-        href="/dashboard"
-        title="Account / Dashboard"
-        className="w-11 h-11 rounded-xl overflow-hidden ring-1 ring-nisk hover:ring-[var(--primary)]/40 transition-all mb-1"
-      >
-        {avatarUrl ? (
-          <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
-        ) : (
-          <span className="w-full h-full flex items-center justify-center bg-gradient-brand text-white text-sm font-bold">
-            {initials}
-          </span>
-        )}
+        <span className="text-lg leading-none" aria-hidden>
+          ⚙️
+        </span>
+        <span className="text-[10px] leading-tight font-medium">Settings</span>
       </Link>
     </aside>
   );
