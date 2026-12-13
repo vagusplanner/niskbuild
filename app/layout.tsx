@@ -149,7 +149,7 @@ export default function RootLayout({
             NiskBuild /favicon.ico here — it overrides SuperEduc8 on shared hosts. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.setAttribute('data-theme','light');document.documentElement.style.colorScheme='light';localStorage.setItem(${JSON.stringify(THEME_STORAGE_KEY)},'light');}catch(e){}})();`,
+            __html: `(function(){try{document.documentElement.setAttribute('data-theme','light');document.documentElement.style.colorScheme='light';localStorage.setItem(${JSON.stringify(THEME_STORAGE_KEY)},'light');if(localStorage.getItem('nb:appearance')==='parchment'){document.documentElement.setAttribute('data-appearance','parchment');}}catch(e){}})();`,
           }}
         />
       </head>

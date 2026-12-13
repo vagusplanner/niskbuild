@@ -72,7 +72,8 @@
 
 /* Parchment: warm off-white public-page theme (landing, pricing). Copper brand accents kept.
    Apply by adding class "theme-parchment" to a page wrapper; builder and dashboard stay dark. */
-.theme-parchment {
+.theme-parchment,
+html[data-appearance="parchment"] {
   --background: #f7f2ea;
   --background-gradient: linear-gradient(160deg, #fbf8f2 0%, #f7f2ea 50%, #f1e9dc 100%);
   --foreground: #2b2118;
@@ -104,6 +105,9 @@
   --copper-light: #9a5a1e;
   background-color: var(--background);
   color: var(--foreground);
+  --code-bg: #f3ebdd;
+  --bg-base: #f7f2ea;
+  --foreground: #2b2118;
 }
 
 body {
@@ -795,4 +799,15 @@ pre, code {
 .nav-ghost:hover {
   color: #f4ead8;
   background: rgba(255, 255, 255, 0.07);
+}
+
+/* Off-white app mode: same tokens as the pricing page. */
+html[data-appearance="parchment"] body {
+  background-color: #f7f2ea;
+  color: #2b2118;
+}
+html[data-appearance="parchment"] .nav-pill,
+html[data-appearance="parchment"] .theme-forge {
+  /* keep the dark glass pill and dark bands exactly like the landing page */
+  color-scheme: dark;
 }
