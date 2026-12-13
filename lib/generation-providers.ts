@@ -21,6 +21,9 @@ export type StreamGenResult =
 
 const CODE_MAX_TOKENS = 8192;
 
+/** xAI Grok reasons before answering; reasoning tokens share the completion budget. */
+const XAI_CODE_MAX_TOKENS = 32768;
+
 /** DeepSeek chat/flash documents max output at 8k; keep primary gen at that ceiling. */
 export const GENERATION_CODE_MAX_TOKENS = CODE_MAX_TOKENS;
 
@@ -130,7 +133,15 @@ export async function streamOpenAICompatible(
         options.onDelta(text);
       }
     }
-    if (!code.trim()) return { ok: false, error: 'Model returned empty code' };
+    if (!code.trim()) {
+      return {
+        ok: false,
+        error:
+          finish === 'length'
+            ? 'Model ran out of output budget while reasoning (empty code)'
+            : 'Model returned empty code',
+      };
+    }
     return { ok: true, code, streamed: true, stopReason: finish };
   } catch (error: unknown) {
     const msg = error instanceof Error ? error.message : 'OpenAI-compatible stream failed';
@@ -426,6 +437,9 @@ async function streamSelectedGenerationModelInner(
       client,
       model: model.apiModelId,
       onDelta,
+      // Grok is a reasoning model: hidden reasoning tokens count against the
+      // completion budget, so 8k left nothing for the HTML (empty content).
+      maxTokens: XAI_CODE_MAX_TOKENS,
       useMaxCompletionTokens: true,
       systemPrompt,
     });
