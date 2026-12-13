@@ -670,3 +670,101 @@ pre, code {
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ==========================================================================
+   Public-site "forge" design layer (landing, pricing nav).
+   Keeps the copper/iron brand palette; adds dark contrast bands, a floating
+   glass nav pill and glow accents. Builder and dashboard are not affected.
+   ========================================================================== */
+
+/* Dark band inside a light (parchment) page: re-applies the iron palette. */
+.theme-forge {
+  --background: #14100c;
+  --foreground: #f1e7d3;
+  --nisk-color: #f4ead8;
+  --muted: #b3a590;
+  --primary: #e0a766;
+  --primary-hover: #c98d4c;
+  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary-hover: rgba(255, 255, 255, 0.13);
+  --border: rgba(212, 154, 92, 0.24);
+  --card-bg: rgba(255, 255, 255, 0.045);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-elevated: rgba(255, 255, 255, 0.1);
+  --iron-dark: #1a1511;
+  --iron-mid: #231c16;
+  --iron-light: #2c241c;
+  --iron-surface: #352b22;
+  --copper-melt: #e6b06e;
+  --copper-light: #f0c288;
+  --copper-glow: rgba(212, 140, 60, 0.22);
+  --placeholder: #8f8068;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(196, 122, 52, 0.28), transparent 60%),
+    linear-gradient(180deg, #17120d 0%, #110d09 100%);
+  color: var(--foreground);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Fine engineering grid, faded toward the edges. */
+.forge-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(212, 154, 92, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 154, 92, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 25%, transparent 78%);
+}
+
+.text-gradient-forge {
+  background: linear-gradient(95deg, #ffd9a0 0%, #e8a458 40%, #ffcf8f 75%, #f0b574 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Floating glass navigation pill (public pages). Always dark for contrast. */
+.nav-pill {
+  --nisk-color: #f4ead8;
+  --foreground: #f4ead8;
+  --muted: #c2b49f;
+  --border: rgba(212, 154, 92, 0.26);
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-elevated: rgba(255, 255, 255, 0.12);
+  --card-bg: #1e1914;
+  --copper-melt: #ebb677;
+  --primary: #ebb677;
+  background: linear-gradient(180deg, rgba(38, 31, 24, 0.84), rgba(22, 17, 13, 0.82));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(212, 154, 92, 0.3);
+  box-shadow:
+    0 14px 44px -14px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #f4ead8;
+}
+
+/* Glow card used on dark bands. */
+.forge-card {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(212, 154, 92, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.forge-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 176, 110, 0.55);
+  box-shadow: 0 30px 70px -26px rgba(196, 122, 52, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-card, .forge-card:hover { transition: none; transform: none; }
+}

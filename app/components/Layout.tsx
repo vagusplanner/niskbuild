@@ -37,7 +37,7 @@ export default function Layout({
   return (
     <div className={`min-h-screen bg-nisk flex flex-col${theme === 'parchment' ? ' theme-parchment' : ''}`}>
       <NavBar variant={navVariant} />
-      <main className="flex-1 pt-14 px-4 pb-8 max-w-[1600px] w-full mx-auto">
+      <main className={`flex-1 ${theme === 'parchment' ? 'pt-24' : 'pt-14'} px-4 pb-8 max-w-[1600px] w-full mx-auto`}>
         {children}
       </main>
       {showFooter && variant !== 'marketing' && <Footer />}

@@ -235,6 +235,13 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
   };
 
   const linkClass = (href: string) => {
+    if (floating) {
+      const flBase =
+        'px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors text-[var(--muted)] hover:text-white hover:bg-white/10';
+      return mounted && !href.includes('#') && isNavActive(href)
+        ? 'px-3.5 py-1.5 text-sm font-medium rounded-full bg-white/12 text-white'
+        : flBase;
+    }
     const base =
       'px-3 py-2 text-sm font-semibold transition-all border-2 border-transparent text-nisk-muted hover:text-[var(--copper-melt)] hover:border-[var(--copper-primary)]/40 hover:bg-[var(--surface)]';
     if (!mounted) return base;
@@ -254,14 +261,27 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
   };
 
   const isBuilder = variant === 'builder';
+  /** Public pages get the floating glass pill; signed-in app pages keep the classic bar. */
+  const floating =
+    !isBuilder && (variant === 'marketing' || (pathname ?? '').startsWith('/pricing'));
 
   return (
     <header
-      className={`z-50 shrink-0 glass-nav forge-plate brick-header-strip ${
-        isBuilder ? 'relative h-12' : 'fixed top-0 left-0 right-0 h-16'
-      }`}
+      className={
+        floating
+          ? 'fixed top-3 inset-x-0 z-50 px-3 sm:px-4 pointer-events-none'
+          : `z-50 shrink-0 glass-nav forge-plate brick-header-strip ${
+              isBuilder ? 'relative h-12' : 'fixed top-0 left-0 right-0 h-16'
+            }`
+      }
     >
-      <div className="h-full max-w-[1800px] mx-auto px-4 flex items-center justify-between gap-4">
+      <div
+        className={
+          floating
+            ? 'pointer-events-auto nav-pill mx-auto max-w-6xl h-14 rounded-2xl px-3 sm:px-4 flex items-center justify-between gap-4'
+            : 'h-full max-w-[1800px] mx-auto px-4 flex items-center justify-between gap-4'
+        }
+      >
         {user ? (
           <LogoNavMenu
             href={homeHref}
@@ -436,7 +456,13 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--border)] glass-nav px-4 py-3 flex flex-col gap-0.5">
+        <div
+          className={
+            floating
+              ? 'lg:hidden pointer-events-auto nav-pill mx-auto max-w-6xl mt-2 rounded-2xl px-3 py-3 flex flex-col gap-0.5'
+              : 'lg:hidden border-t border-[var(--border)] glass-nav px-4 py-3 flex flex-col gap-0.5'
+          }
+        >
           {navRestricted && user && variant !== 'marketing' && (
             <p className="px-3 py-2 mb-2 text-xs text-nisk-muted border-b border-[var(--border)]">
               Verify your phone or complete checkout to unlock the full app.
