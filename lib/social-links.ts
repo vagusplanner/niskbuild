@@ -32,7 +32,7 @@ export const NISKBUILD_SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'x',
     label: 'X',
-    href: null,
+    href: 'https://x.com/niskbuildai',
   },
   {
     id: 'tiktok',
