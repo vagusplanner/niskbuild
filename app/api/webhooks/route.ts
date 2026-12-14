@@ -355,7 +355,9 @@ async function processStripeEvent(
         throw new WebhookProcessingError('SE8 checkout missing subscription id');
       }
 
-      const customerEmail = session.customer_email;
+      // customer_email is empty when checkout reused an existing Stripe customer
+      // (existing subscribers), so fall back to the customer details on the session.
+      const customerEmail = session.customer_email || session.customer_details?.email || null;
       const tier = session.metadata?.tier || 'pro';
       const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
       const subscriptionId =
