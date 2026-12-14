@@ -94,8 +94,8 @@ export default function IntegrationsPanel({
 
       if (!res.ok) {
         if (data.upgrade) {
-          const upgrade = confirm(`${data.error}\n\nOpen Pricing?`);
-          if (upgrade) window.location.href = '/pricing';
+          setPanelMessage(`${data.error} See Pricing to upgrade.`);
+          setShowStripeModal(false);
         } else {
           setPanelMessage(data.error || 'Stripe injection failed');
         }
@@ -117,10 +117,9 @@ export default function IntegrationsPanel({
 
   const handleNotifyMe = async (integrationName: string) => {
     if (!canNotify) {
-      const upgrade = confirm(
-        'Coming-soon integration alerts are available on Agency plan and above.\n\nOpen Pricing?'
+      setPanelMessage(
+        'Coming-soon integration alerts are available on Agency plans and above. See Pricing to upgrade.'
       );
-      if (upgrade) window.location.href = '/pricing';
       return;
     }
 
