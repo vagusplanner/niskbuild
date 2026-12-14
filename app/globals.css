@@ -586,6 +586,10 @@ pre, code {
 .hover\:text-white:hover {
   color: var(--foreground) !important;
 }
+.text-gray-100,
+.text-gray-200 {
+  color: var(--foreground) !important;
+}
 .text-gray-300,
 .text-gray-400 {
   color: var(--muted) !important;
@@ -813,7 +817,8 @@ html[data-appearance="parchment"] .theme-forge {
 }
 
 /* Builder two-tone: dark rail/header/chat, off-white preview column (same tokens as pricing). */
-[data-builder-shell] .builder-preview-panel.theme-parchment {
+[data-builder-shell] .builder-preview-panel.theme-parchment,
+[data-builder-shell] .builder-chat-panel.theme-parchment {
   --background: #f7f2ea;
   --background-gradient: linear-gradient(160deg, #fbf8f2 0%, #f7f2ea 50%, #f1e9dc 100%);
   --foreground: #2b2118;
@@ -834,4 +839,18 @@ html[data-appearance="parchment"] .theme-forge {
 [data-builder-shell] .builder-preview-panel.theme-parchment .builder-canvas-header {
   background: linear-gradient(180deg, #fffdf9 0%, #f6efe3 100%);
   box-shadow: 0 1px 0 rgba(143, 90, 40, 0.18);
+}
+
+/* Chat column: off-white card with a soft warm dock so the dark frame stays only on the bars/rail. */
+[data-builder-shell] .builder-chat-panel.theme-parchment {
+  background-color: #fffdf9;
+  box-shadow: 2px 0 18px rgba(143, 90, 40, 0.1);
+}
+[data-builder-shell] .builder-chat-panel.theme-parchment .builder-prompt-dock {
+  background: linear-gradient(180deg, #fffdf9 0%, #f6efe3 100%);
+  box-shadow: 0 -4px 20px rgba(143, 90, 40, 0.08);
+}
+[data-builder-shell] .builder-chat-panel.theme-parchment textarea {
+  background-color: #ffffff;
+  color: #2b2118;
 }

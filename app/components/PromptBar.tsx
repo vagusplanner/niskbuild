@@ -174,6 +174,43 @@ export default function PromptBar({
   const toolbar = (
     <div className="flex items-center gap-2 flex-wrap px-3 py-2 border-t border-[var(--border)]/60 bg-[var(--surface)]/50 relative z-[1] shrink-0">
       {attachMenu}
+      {onOutputModeChange && (
+        <div
+          className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--code-bg)] p-0.5"
+          role="group"
+          aria-label="Generation mode"
+          title={
+            outputMode === 'full-app'
+              ? 'Full App: multi-file React + Vite with routing and shared state'
+              : 'Simple: single-file or multi-page HTML'
+          }
+        >
+          <button
+            type="button"
+            disabled={isGenerating}
+            onClick={() => onOutputModeChange('simple')}
+            className={`px-2 py-1 text-[11px] font-semibold rounded-md transition-colors disabled:opacity-50 ${
+              outputMode === 'simple'
+                ? 'bg-[var(--copper-primary)]/20 text-[var(--copper-melt)]'
+                : 'text-nisk-muted hover:text-[var(--foreground)]'
+            }`}
+          >
+            Simple
+          </button>
+          <button
+            type="button"
+            disabled={isGenerating}
+            onClick={() => onOutputModeChange('full-app')}
+            className={`px-2 py-1 text-[11px] font-semibold rounded-md transition-colors disabled:opacity-50 ${
+              outputMode === 'full-app'
+                ? 'bg-[var(--copper-primary)]/20 text-[var(--copper-melt)]'
+                : 'text-nisk-muted hover:text-[var(--foreground)]'
+            }`}
+          >
+            Full App
+          </button>
+        </div>
+      )}
       {isCursor && onGenerationModelChange && !useLocalOllama && (
         <GenerationModelPicker
           value={generationModelId}
@@ -224,43 +261,6 @@ export default function PromptBar({
           <span className="text-xs text-nisk-muted">Plan</span>
         </label>
       )}
-      {onOutputModeChange && (
-        <div
-          className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--code-bg)] p-0.5"
-          role="group"
-          aria-label="Generation mode"
-          title={
-            outputMode === 'full-app'
-              ? 'Full App: multi-file React + Vite with routing and shared state'
-              : 'Simple: single-file or multi-page HTML'
-          }
-        >
-          <button
-            type="button"
-            disabled={isGenerating}
-            onClick={() => onOutputModeChange('simple')}
-            className={`px-2 py-1 text-[11px] font-semibold rounded-md transition-colors disabled:opacity-50 ${
-              outputMode === 'simple'
-                ? 'bg-[var(--copper-primary)]/20 text-[var(--copper-melt)]'
-                : 'text-nisk-muted hover:text-[var(--foreground)]'
-            }`}
-          >
-            Simple
-          </button>
-          <button
-            type="button"
-            disabled={isGenerating}
-            onClick={() => onOutputModeChange('full-app')}
-            className={`px-2 py-1 text-[11px] font-semibold rounded-md transition-colors disabled:opacity-50 ${
-              outputMode === 'full-app'
-                ? 'bg-[var(--copper-primary)]/20 text-[var(--copper-melt)]'
-                : 'text-nisk-muted hover:text-[var(--foreground)]'
-            }`}
-          >
-            Full App
-          </button>
-        </div>
-      )}
       {onPromptAutosaveChange && (
         <label
           className="flex items-center gap-1.5 cursor-pointer"
@@ -272,7 +272,7 @@ export default function PromptBar({
             onChange={(e) => onPromptAutosaveChange(e.target.checked)}
             className="rounded border-nisk scale-90 accent-[var(--copper-primary)]"
           />
-          <span className="text-xs text-nisk-muted">Save prompt draft</span>
+          <span className="text-xs text-nisk-muted">Save draft</span>
         </label>
       )}
       <button

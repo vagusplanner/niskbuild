@@ -1363,7 +1363,7 @@ export default function BuilderWorkspaceLayout(props: BuilderWorkspaceLayoutProp
         </div>
 
         {mobileTab === 'chat' && (
-          <aside className="builder-chat-panel w-full flex-1 min-h-0 border-r-0 flex flex-col">
+          <aside className="builder-chat-panel theme-parchment w-full flex-1 min-h-0 border-r-0 flex flex-col">
             {mobileChatPanel}
           </aside>
         )}
@@ -1500,7 +1500,7 @@ export default function BuilderWorkspaceLayout(props: BuilderWorkspaceLayoutProp
       {/* Desktop: three-panel workspace */}
       <div className="hidden md:flex builder-workspace flex-1 min-h-0">
         <aside
-          className={`builder-chat-panel flex flex-col min-h-0 relative transition-[width,min-width] duration-200 ease-out ${
+          className={`builder-chat-panel theme-parchment flex flex-col min-h-0 relative transition-[width,min-width] duration-200 ease-out ${
             sidebarCollapsed ? 'builder-chat-panel--collapsed' : ''
           }`}
         >
