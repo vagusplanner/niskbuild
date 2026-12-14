@@ -61,7 +61,7 @@ export function LocalOllamaLockedCard({ tier }: { tier: string }) {
             href="/pricing"
             className="text-[var(--accent-cyan)] hover:underline font-medium text-sm"
           >
-            Upgrade to Agency →
+            See plans →
           </Link>
         </div>
       </div>
