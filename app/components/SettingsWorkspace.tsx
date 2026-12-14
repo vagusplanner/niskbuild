@@ -194,6 +194,7 @@ export default function SettingsWorkspace() {
 
   useEffect(() => {
     const load = async () => {
+      try {
       const session = await getSafeSession();
       if (!session?.user) {
         setLoading(false);
@@ -207,10 +208,12 @@ export default function SettingsWorkspace() {
         fetch('/api/billing/history', { credentials: 'include' }),
         fetch('/api/settings/privacy', { credentials: 'include' }).then((r) => r.json()),
         fetch('/api/settings/api-keys', { credentials: 'include' }).then((r) => r.json()),
-        supabase
-          .from('projects')
-          .select('*', { count: 'exact', head: true })
-          .eq('user_id', session.user.id),
+        Promise.resolve(
+          supabase
+            .from('projects')
+            .select('*', { count: 'exact', head: true })
+            .eq('user_id', session.user.id)
+        ).catch(() => ({ count: 0 })),
       ]);
 
       const histData = histRes.ok ? await histRes.json() : null;
@@ -245,7 +248,12 @@ export default function SettingsWorkspace() {
       setOpenaiPreview(keysRes.openaiPreview || '');
       setAnthropicPreview(keysRes.anthropicPreview || '');
       setProjectCount(countRes.count ?? 0);
-      setLoading(false);
+      } catch (err) {
+        console.error('[settings] load failed', err);
+        showToast("Couldn't load some settings. Try refreshing the page.", 'error');
+      } finally {
+        setLoading(false);
+      }
     };
     load();
   }, [supabase]);
