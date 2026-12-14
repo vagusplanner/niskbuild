@@ -1,3 +1,4 @@
+import { randomBytes } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { apiErrorResponse } from '@/lib/api-error';
 import { guardApiRequest } from '@/lib/api-auth';
@@ -23,9 +24,36 @@ export async function GET(request: NextRequest) {
       .eq('id', guard.user!.id)
       .single();
 
+    // Profiles created before referral codes existed have none — mint one on first view.
+    let referralCode: string = profile?.referral_code ?? '';
+    if (!referralCode) {
+      for (let attempt = 0; attempt < 3 && !referralCode; attempt++) {
+        const candidate = `nb${randomBytes(5).toString('hex')}`;
+        const { data: updated, error: updateError } = await supabase
+          .from('profiles')
+          .update({ referral_code: candidate })
+          .eq('id', guard.user!.id)
+          .is('referral_code', null)
+          .select('referral_code')
+          .maybeSingle();
+        if (!updateError && updated?.referral_code) referralCode = updated.referral_code;
+        if (updateError) continue;
+        if (!updated) {
+          // Someone else set it in the meantime — read it back.
+          const { data: again } = await supabase
+            .from('profiles')
+            .select('referral_code')
+            .eq('id', guard.user!.id)
+            .single();
+          referralCode = again?.referral_code ?? '';
+          break;
+        }
+      }
+    }
+
     const stats = await getReferralStats(supabase, guard.user!.id);
     return NextResponse.json({
-      referral_code: profile?.referral_code ?? '',
+      referral_code: referralCode,
       ...stats,
       friendsPerReward: REFERRAL_FRIENDS_PER_REWARD,
       holdDays: REFERRAL_HOLD_DAYS,
