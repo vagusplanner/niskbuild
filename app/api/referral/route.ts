@@ -5,6 +5,7 @@ import { guardApiRequest } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase/admin';
 import {
   getReferralStats,
+  getRedeemedMonths,
   isValidReferralCode,
   REFERRAL_CLAIM_WINDOW_DAYS,
   REFERRAL_FRIENDS_PER_REWARD,
@@ -52,9 +53,12 @@ export async function GET(request: NextRequest) {
     }
 
     const stats = await getReferralStats(supabase, guard.user!.id);
+    const redeemed = await getRedeemedMonths(supabase, guard.user!.id);
     return NextResponse.json({
       referral_code: referralCode,
       ...stats,
+      monthsRedeemed: redeemed,
+      monthsAvailable: Math.max(0, stats.monthsEarned - redeemed),
       friendsPerReward: REFERRAL_FRIENDS_PER_REWARD,
       holdDays: REFERRAL_HOLD_DAYS,
     });

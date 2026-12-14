@@ -89,3 +89,16 @@ export async function getReferralStats(
   );
   return { signedUp, inHold, confirmed, monthsEarned };
 }
+
+/** Free months already credited to the referrer (table is created by the referrals migration). */
+export async function getRedeemedMonths(
+  supabase: SupabaseClient,
+  userId: string
+): Promise<number> {
+  const { data, error } = await supabase
+    .from('referral_redemptions')
+    .select('month_number')
+    .eq('user_id', userId);
+  if (error || !data) return 0;
+  return data.length;
+}

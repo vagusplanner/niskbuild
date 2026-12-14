@@ -9,6 +9,8 @@ type Stats = {
   inHold: number;
   confirmed: number;
   monthsEarned: number;
+  monthsAvailable?: number;
+  monthsRedeemed?: number;
   friendsPerReward: number;
   holdDays: number;
 };
@@ -17,6 +19,8 @@ export default function ReferralCard() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [redeeming, setRedeeming] = useState(false);
+  const [redeemMsg, setRedeemMsg] = useState('');
 
   useEffect(() => {
     const load = async () => {
@@ -49,10 +53,31 @@ export default function ReferralCard() {
   const inHold = stats?.inHold ?? 0;
   const signedUp = stats?.signedUp ?? 0;
   const months = stats?.monthsEarned ?? 0;
+  const available = stats?.monthsAvailable ?? 0;
   const progress = confirmed % perReward;
   const progressPercent = (progress / perReward) * 100;
   const referralLink =
     typeof window !== 'undefined' && code ? `${window.location.origin}/?ref=${code}` : '';
+
+  const redeem = async () => {
+    setRedeeming(true);
+    setRedeemMsg('');
+    try {
+      const res = await fetch('/api/referral/redeem', { method: 'POST', credentials: 'include' });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setRedeemMsg('Done — a free month was added as a credit on your next invoice.');
+        const refreshed = await fetch('/api/referral', { credentials: 'include' });
+        if (refreshed.ok) setStats(await refreshed.json());
+      } else {
+        setRedeemMsg(data.error || 'Could not redeem right now.');
+      }
+    } catch {
+      setRedeemMsg('Could not redeem right now.');
+    } finally {
+      setRedeeming(false);
+    }
+  };
 
   const copyToClipboard = () => {
     if (!referralLink) return;
@@ -87,11 +112,16 @@ export default function ReferralCard() {
         <p className="text-xs text-nisk-muted mt-2">
           {signedUp} signed up · {inHold} on Pro in the {holdDays}-day check · {confirmed} confirmed
         </p>
-        {months > 0 && (
-          <p className="text-xs text-nisk-muted mt-1">
-            Contact support to have your free month applied to your next invoice.
-          </p>
+        {available > 0 && (
+          <button
+            onClick={redeem}
+            disabled={redeeming}
+            className="mt-3 px-4 py-2 bg-gradient-brand rounded-lg text-sm font-medium text-white disabled:opacity-50"
+          >
+            {redeeming ? 'Applying…' : `Use a free month (${available} available)`}
+          </button>
         )}
+        {redeemMsg && <p className="text-xs text-nisk-muted mt-2">{redeemMsg}</p>}
       </div>
 
       <div className="flex gap-2">
