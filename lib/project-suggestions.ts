@@ -131,6 +131,8 @@ function mapBusinessTypeToKind(businessType?: string): string | undefined {
 
 function detectSiteKind(text: string): string | undefined {
   const t = text.toLowerCase();
+  // Salon / barber first: their copy (appointments, bookings, services) must not read as medical.
+  if (/barber|salon|hair ?(cut|dresser|stylist)|beauty|nail bar|tattoo/.test(t)) return 'booking';
   if (/medical|clinic|doctor|dental|patient|healthcare|hospital|physician/.test(t)) return 'medical';
   if (/restaurant|menu|cafe|food|dining|bakery/.test(t)) return 'restaurant';
   if (/shop|store|cart|ecommerce|product|checkout|retail/.test(t)) return 'ecommerce';
