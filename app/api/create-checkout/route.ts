@@ -4,7 +4,7 @@ import { captureApiException } from '@/lib/api-error';
 import { guardApiRequest } from '@/lib/api-auth';
 import { getAuthenticatedProfile } from '@/lib/server-profile';
 import { createClient } from '@/lib/supabase/server';
-import { getReloadPack } from '@/lib/reload-packs';
+import { getReloadPack, canBuyPack } from '@/lib/reload-packs';
 import { isPaidAndActive, resolveProductGatingBypass } from '@/lib/tier-access-server';
 import { checkoutBlockedForComplimentaryAccess } from '@/lib/checkout-access-block';
 import {
@@ -23,9 +23,10 @@ const BOOST_TO_PACK_ID: Record<ReloadBoost, string> = {
   mid: 'boost_250',
   sprint: 'boost_500',
   power: 'boost_1000',
+  pro: 'pro_topup',
 };
 
-const VALID_BOOSTS = new Set<ReloadBoost>(['light', 'mid', 'sprint', 'power']);
+const VALID_BOOSTS = new Set<ReloadBoost>(['light', 'mid', 'sprint', 'power', 'pro']);
 
 function resolveBoostType(boostType?: unknown, packId?: unknown): ReloadBoost | null {
   if (typeof packId === 'string' && PACK_ID_TO_BOOST[packId]) {
@@ -123,6 +124,13 @@ export async function POST(request: NextRequest) {
       if (!isPaidAndActive(subProfile?.subscription_tier, subProfile?.subscription_status, ownerBypass)) {
         return NextResponse.json(
           { error: 'Active paid subscription required to purchase reload packs' },
+          { status: 403 }
+        );
+      }
+
+      if (!ownerBypass && !canBuyPack(subProfile?.subscription_tier, pack.id)) {
+        return NextResponse.json(
+          { error: 'This top-up pack is not available on your plan. Upgrade your plan for more credits.' },
           { status: 403 }
         );
       }

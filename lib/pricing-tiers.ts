@@ -245,7 +245,7 @@ export const PRICING_FAQ = [
   },
   {
     q: 'How do reload packs work?',
-    a: 'Top up credits anytime. Packs are priced higher per-credit than your subscription to make upgrading the smarter choice.',
+    a: 'Pro Worker can add a one-off Pro top-up pack to finish a project without upgrading. Agency and above can buy reload packs any time. On Starter, Creator and Basic, the way to get more credits is to move up a plan, which also adds a bigger monthly allowance and more features.',
   },
   {
     q: 'Can I cancel anytime?',

@@ -85,6 +85,7 @@ export const STRIPE_PRICE_IDS = {
   MID_BOOST: env('NEXT_PUBLIC_STRIPE_MID_BOOST'),
   SPRINT_BOOST: env('NEXT_PUBLIC_STRIPE_SPRINT_BOOST'),
   POWER_BOOST: env('NEXT_PUBLIC_STRIPE_POWER_BOOST'),
+  PRO_TOPUP: env('NEXT_PUBLIC_STRIPE_PRO_TOPUP'),
 
   // Sovereign one-time setup
   SOVEREIGN_SETUP: env(
@@ -93,13 +94,14 @@ export const STRIPE_PRICE_IDS = {
   ),
 } as const;
 
-export type ReloadBoost = 'light' | 'mid' | 'sprint' | 'power';
+export type ReloadBoost = 'light' | 'mid' | 'sprint' | 'power' | 'pro';
 
 const BOOST_TO_KEY: Record<ReloadBoost, keyof typeof STRIPE_PRICE_IDS> = {
   light: 'LIGHT_BOOST',
   mid: 'MID_BOOST',
   sprint: 'SPRINT_BOOST',
   power: 'POWER_BOOST',
+  pro: 'PRO_TOPUP',
 };
 
 export function normalizePriceInterval(value: unknown): PriceInterval {

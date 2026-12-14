@@ -3,7 +3,7 @@ import Stripe from 'stripe';
 import { apiErrorResponse } from '@/lib/api-error';
 import { guardApiRequest } from '@/lib/api-auth';
 import { createClient } from '@/lib/supabase/server';
-import { getReloadPack, PACK_ID_TO_BOOST } from '@/lib/reload-packs';
+import { getReloadPack, PACK_ID_TO_BOOST, canBuyPack } from '@/lib/reload-packs';
 import { getReloadPriceId, getReloadPriceIdByPackId } from '@/lib/stripe-price-ids';
 import { isPaidAndActive, resolveProductGatingBypass } from '@/lib/tier-access-server';
 
@@ -43,6 +43,13 @@ export async function POST(request: NextRequest) {
     if (!isPaidAndActive(profile?.subscription_tier, profile?.subscription_status, ownerBypass)) {
       return NextResponse.json(
         { error: 'Active paid subscription required to purchase reload packs' },
+        { status: 403 }
+      );
+    }
+
+    if (!ownerBypass && !canBuyPack(profile?.subscription_tier, pack.id)) {
+      return NextResponse.json(
+        { error: 'This top-up pack is not available on your plan. Upgrade your plan for more credits.' },
         { status: 403 }
       );
     }

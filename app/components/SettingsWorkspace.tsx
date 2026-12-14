@@ -848,7 +848,7 @@ export default function SettingsWorkspace() {
                 )}
               </section>
 
-              {isPaid && <ReloadPacks />}
+              {isPaid && <ReloadPacks tier={tier} />}
 
               <section className="bg-nisk-card border border-nisk rounded-xl p-6">
                 <h2 className="text-lg font-semibold text-white mb-4">Billing History</h2>
