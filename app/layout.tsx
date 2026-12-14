@@ -6,6 +6,7 @@ import DocsQuickPanel from "./components/DocsQuickPanel";
 import GlobalKeyboardShortcuts from "./components/GlobalKeyboardShortcuts";
 import KeyboardShortcutsModal from "./components/KeyboardShortcutsModal";
 import SessionHeartbeat from "./components/SessionHeartbeat";
+import ReferralCapture from "./components/ReferralCapture";
 import SentryErrorBoundary from "./components/SentryErrorBoundary";
 import UmamiAnalytics from "./components/UmamiAnalytics";
 import { ThemeProvider } from "./components/ThemeProvider";
@@ -160,6 +161,7 @@ export default function RootLayout({
           <GlobalKeyboardShortcuts />
           <KeyboardShortcutsModal />
           <SessionHeartbeat />
+          <ReferralCapture />
           <CheckoutHeadGuard />
           <UmamiAnalytics />
           <SentryErrorBoundary>{children}</SentryErrorBoundary>

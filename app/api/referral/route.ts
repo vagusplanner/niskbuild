@@ -2,8 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { apiErrorResponse } from '@/lib/api-error';
 import { guardApiRequest } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase/admin';
+import {
+  getReferralStats,
+  isValidReferralCode,
+  REFERRAL_CLAIM_WINDOW_DAYS,
+  REFERRAL_FRIENDS_PER_REWARD,
+  REFERRAL_HOLD_DAYS,
+} from '@/lib/referrals';
 
-// Get user's referral info
+// Get the user's referral link code and progress
 export async function GET(request: NextRequest) {
   const guard = await guardApiRequest(request);
   if (!guard.ok) return guard.response;
@@ -12,54 +19,79 @@ export async function GET(request: NextRequest) {
     const supabase = createAdminClient();
     const { data: profile } = await supabase
       .from('profiles')
-      .select('referral_code, referral_count, referral_rewards')
+      .select('referral_code')
       .eq('id', guard.user!.id)
       .single();
-    
-    return NextResponse.json(profile);
+
+    const stats = await getReferralStats(supabase, guard.user!.id);
+    return NextResponse.json({
+      referral_code: profile?.referral_code ?? '',
+      ...stats,
+      friendsPerReward: REFERRAL_FRIENDS_PER_REWARD,
+      holdDays: REFERRAL_HOLD_DAYS,
+    });
   } catch (error) {
     return apiErrorResponse(error, 'Failed to fetch referral data');
   }
 }
 
-// Create referral record when someone signs up with code
+/**
+ * Claim a referral for the signed-in (new) user. Only records a *pending* referral —
+ * it only counts once the friend pays for Pro (Stripe webhook) and the hold has passed.
+ */
 export async function POST(request: NextRequest) {
   const guard = await guardApiRequest(request);
   if (!guard.ok) return guard.response;
 
   try {
-    const { referrerCode, referredEmail } = await request.json();
-    const referredUserId = guard.user!.id;
-    const supabase = createAdminClient();
+    const body = await request.json().catch(() => ({}));
+    const referrerCode = (body as { referrerCode?: unknown }).referrerCode;
+    if (!isValidReferralCode(referrerCode)) {
+      return NextResponse.json({ error: 'Invalid referral code' }, { status: 400 });
+    }
 
+    const user = guard.user!;
+    const createdAt = user.created_at ? new Date(user.created_at).getTime() : Date.now();
+    if (Date.now() - createdAt > REFERRAL_CLAIM_WINDOW_DAYS * 24 * 60 * 60 * 1000) {
+      return NextResponse.json(
+        { error: 'Referral links only work for new accounts' },
+        { status: 400 }
+      );
+    }
+
+    const supabase = createAdminClient();
     const { data: referrer } = await supabase
       .from('profiles')
       .select('id')
       .eq('referral_code', referrerCode)
-      .single();
-    
+      .maybeSingle();
+
     if (!referrer) {
       return NextResponse.json({ error: 'Invalid referral code' }, { status: 400 });
     }
-    
-    // Create referral record
-    const { data, error } = await supabase
+    if (referrer.id === user.id) {
+      return NextResponse.json({ error: 'You cannot refer yourself' }, { status: 400 });
+    }
+
+    // One referral per referred account, ever.
+    const { data: existing } = await supabase
       .from('referrals')
-      .insert({
-        referrer_id: referrer.id,
-        referred_email: referredEmail,
-        referred_user_id: referredUserId,
-        status: 'completed',
-        completed_at: new Date().toISOString(),
-      })
-      .select();
-    
+      .select('id')
+      .eq('referred_user_id', user.id)
+      .maybeSingle();
+    if (existing) {
+      return NextResponse.json({ success: true, alreadyClaimed: true });
+    }
+
+    const { error } = await supabase.from('referrals').insert({
+      referrer_id: referrer.id,
+      referred_email: user.email ?? null,
+      referred_user_id: user.id,
+      status: 'pending',
+    });
     if (error) throw error;
-    
-    // Update referrer's count and give reward (1 free month after 3 referrals)
-    await supabase.rpc('increment_referral_count', { user_id: referrer.id });
-    
-    return NextResponse.json({ success: true, referral: data });
+
+    return NextResponse.json({ success: true });
   } catch (error) {
     return apiErrorResponse(error, 'Failed to create referral');
   }
