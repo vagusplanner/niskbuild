@@ -235,7 +235,30 @@ export async function POST(request: NextRequest) {
           };
         })();
 
-        const [codeResult] = await Promise.all([codePromise, narrationPromise]);
+        // Hard deadline below the 300s platform limit: if the model stalls, fail cleanly so the
+        // catch block below refunds the reserved credits (a platform kill skips it entirely).
+        const DEADLINE_MS = 240_000;
+        let deadlineTimer: ReturnType<typeof setTimeout> | undefined;
+        const deadline = new Promise<never>((_, reject) => {
+          deadlineTimer = setTimeout(
+            () =>
+              reject(
+                new Error(
+                  `${selectedModel.label} took too long to respond. Your credits were refunded — please try again or pick a faster model.`
+                )
+              ),
+            DEADLINE_MS
+          );
+        });
+        let codeResult: Awaited<typeof codePromise>;
+        try {
+          [codeResult] = await Promise.race([
+            Promise.all([codePromise, narrationPromise]),
+            deadline,
+          ]);
+        } finally {
+          if (deadlineTimer) clearTimeout(deadlineTimer);
+        }
         let { finalCode, streamedCode, lastError, stopReason } = codeResult;
 
         if (!finalCode.trim()) {
