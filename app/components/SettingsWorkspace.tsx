@@ -75,14 +75,48 @@ const TIMEZONES = [
   'Australia/Sydney',
 ];
 
-const TABS: { id: TabId; label: string; icon: string }[] = [
-  { id: 'profile', label: 'Profile', icon: '👤' },
-  { id: 'billing', label: 'Billing', icon: '💳' },
-  { id: 'team', label: 'Team', icon: '👥' },
-  { id: 'domains', label: 'Domains', icon: '🌐' },
-  { id: 'security', label: 'Security', icon: '🔒' },
-  { id: 'danger', label: 'Danger Zone', icon: '⚠️' },
+type TabIconName = 'user' | 'card' | 'users' | 'globe' | 'lock' | 'alert' | 'git';
+
+const TABS: { id: TabId; label: string; icon: TabIconName }[] = [
+  { id: 'profile', label: 'Profile', icon: 'user' },
+  { id: 'billing', label: 'Billing', icon: 'card' },
+  { id: 'team', label: 'Team', icon: 'users' },
+  { id: 'domains', label: 'Domains', icon: 'globe' },
+  { id: 'security', label: 'Security', icon: 'lock' },
+  { id: 'danger', label: 'Danger Zone', icon: 'alert' },
 ];
+
+/** Thin line icons (follow text colour) so tabs match the copper brand instead of colourful emoji. */
+function TabIcon({ name }: { name: TabIconName }) {
+  const common = {
+    width: 18,
+    height: 18,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.7,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
+    className: 'shrink-0',
+  };
+  switch (name) {
+    case 'user':
+      return (<svg {...common}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>);
+    case 'card':
+      return (<svg {...common}><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19M6.5 15h4" /></svg>);
+    case 'users':
+      return (<svg {...common}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.1" /></svg>);
+    case 'globe':
+      return (<svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" /></svg>);
+    case 'lock':
+      return (<svg {...common}><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>);
+    case 'alert':
+      return (<svg {...common}><path d="M12 3.5 2.8 19.5h18.4L12 3.5Z" /><path d="M12 10v4.5M12 17.4v.1" /></svg>);
+    case 'git':
+      return (<svg {...common}><circle cx="6" cy="6" r="2.2" /><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="9" r="2.2" /><path d="M6 8.2v7.6M18 11.2c0 3-3 4-6.5 4H8.2" /></svg>);
+  }
+}
 
 function creditBarColor(percent: number): string {
   if (percent > 50) return 'bg-[var(--success)]';
@@ -523,7 +557,7 @@ export default function SettingsWorkspace() {
                   : 'text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)] border border-transparent'
               }`}
             >
-              <span>{t.icon}</span>
+              <TabIcon name={t.icon} />
               {t.label}
             </button>
           ))}
@@ -531,9 +565,7 @@ export default function SettingsWorkspace() {
             href="/settings/github"
             className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)] border border-transparent transition-colors"
           >
-            <span className="text-base" aria-hidden="true">
-              🐙
-            </span>
+            <TabIcon name="git" />
             GitHub Sync
           </Link>
         </nav>
@@ -569,7 +601,7 @@ export default function SettingsWorkspace() {
                       type="file"
                       accept="image/png,image/jpeg,image/webp"
                       onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
-                      className="text-sm text-nisk-muted"
+                      className="block w-full text-sm text-nisk-muted file:mr-3 file:cursor-pointer file:rounded-lg file:border file:border-[var(--copper-primary)]/40 file:bg-[var(--surface-elevated)] file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-[var(--foreground)] hover:file:bg-[var(--copper-primary)]/10"
                     />
                   </div>
                   <div>
