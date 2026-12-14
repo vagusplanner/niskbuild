@@ -531,8 +531,7 @@ export default function SettingsWorkspace() {
 
       <div className="mb-8 flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <NiskBuildLogo variant="lockup" size="md" />
-          <h1 className="text-3xl font-bold text-white mt-4">Settings</h1>
+          <h1 className="text-3xl font-bold text-white">Settings</h1>
           <p className="text-nisk-muted text-sm mt-1">
             Manage your account, billing, and security.
           </p>
