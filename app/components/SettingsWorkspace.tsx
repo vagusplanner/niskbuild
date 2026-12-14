@@ -655,22 +655,22 @@ export default function SettingsWorkspace() {
                 <h2 className="text-lg font-semibold text-white mb-2">Appearance</h2>
                 <p className="text-sm text-nisk-muted mb-4 leading-relaxed">
                   NiskBuild uses the <strong className="text-gray-200">Forged Iron</strong> brand palette — warm
-                  copper accents on a dark workshop surface. This keeps the builder, dashboard, and exports visually
-                  consistent.
+                  copper accents with an off-white workspace inside a dark frame. Use the sun/moon button in the top
+                  bar to switch the app between off-white and dark at any time.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="flex items-start gap-3 p-3 rounded-lg border-2 border-[var(--copper-primary)] bg-[var(--copper-primary)]/10 cursor-default">
                     <input type="radio" name="theme" checked readOnly className="mt-1 accent-[var(--copper-primary)]" />
                     <span>
-                      <span className="text-sm font-medium text-gray-200 block">Forged Iron (default)</span>
+                      <span className="text-sm font-medium text-gray-200 block">Forged Iron copper palette</span>
                       <span className="text-xs text-nisk-muted">Copper &amp; ember accents — optimized for long build sessions</span>
                     </span>
                   </label>
                   <label className="flex items-start gap-3 p-3 rounded-lg border border-nisk bg-nisk opacity-60 cursor-not-allowed">
                     <input type="radio" name="theme" disabled className="mt-1" />
                     <span>
-                      <span className="text-sm font-medium text-gray-400 block">Light mode</span>
-                      <span className="text-xs text-nisk-muted">Coming soon</span>
+                      <span className="text-sm font-medium text-gray-400 block">Off-white / dark switch</span>
+                      <span className="text-xs text-nisk-muted">Use the sun/moon button in the top bar</span>
                     </span>
                   </label>
                 </div>
