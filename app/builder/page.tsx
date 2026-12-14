@@ -2437,7 +2437,7 @@ function BuilderContent() {
 
         <button
         onClick={() => setShowWelcome(true)}
-        className="fixed bottom-4 right-4 z-40 w-10 h-10 rounded-full bg-nisk-card border border-nisk text-[var(--primary)] hover:border-[var(--primary)] shadow-lg transition-colors flex items-center justify-center text-sm font-bold"
+        className="hidden md:flex fixed bottom-4 right-20 z-40 w-10 h-10 rounded-full bg-nisk-card border border-nisk text-[var(--primary)] hover:border-[var(--primary)] shadow-lg transition-colors items-center justify-center text-sm font-bold"
         title="Help tour (? for shortcuts)"
         aria-label="Open help tour"
       >

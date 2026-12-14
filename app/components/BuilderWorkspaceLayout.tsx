@@ -366,7 +366,7 @@ function CanvasHeader({
           <button
             type="button"
             onClick={previewConsole.onToggle}
-            className={`relative p-1.5 rounded-lg border transition-colors ${
+            className={`relative shrink-0 p-1.5 rounded-lg border transition-colors ${
               previewConsole.open
                 ? 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--copper-melt)]'
                 : 'bg-[var(--code-bg)] border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)]'
@@ -509,7 +509,7 @@ function ShareThisBuildFab({
     <button
       type="button"
       onClick={onOpen}
-      className="absolute bottom-24 md:bottom-4 right-4 z-[12] px-4 py-2.5 rounded-full bg-gradient-to-r from-[var(--copper-primary)] to-[var(--copper-melt)] text-white text-xs font-semibold shadow-lg hover:opacity-90 transition-opacity"
+      className="hidden md:block absolute bottom-4 right-4 z-[12] px-4 py-2.5 rounded-full bg-gradient-to-r from-[var(--copper-primary)] to-[var(--copper-melt)] text-white text-xs font-semibold shadow-lg hover:opacity-90 transition-opacity"
       aria-label="Share this build to social media"
     >
       Share This Build
