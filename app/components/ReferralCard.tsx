@@ -91,7 +91,8 @@ export default function ReferralCard() {
       <h3 className="text-lg font-semibold text-white mb-2">Refer & Earn</h3>
       <p className="text-nisk-muted text-sm mb-4">
         Get <span className="text-[var(--success)] font-bold">1 free month</span> for every {perReward} friends who
-        upgrade to Pro and stay {holdDays} days.
+        upgrade to Pro and stay {holdDays} days. Your friend gets{' '}
+        <span className="text-[var(--success)] font-bold">10 free credits</span> once they verify their email and phone.
       </p>
 
       <div className="mb-6">

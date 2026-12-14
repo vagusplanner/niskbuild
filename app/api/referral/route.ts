@@ -10,6 +10,7 @@ import {
   REFERRAL_CLAIM_WINDOW_DAYS,
   REFERRAL_FRIENDS_PER_REWARD,
   REFERRAL_HOLD_DAYS,
+  grantFriendSignupBonus,
 } from '@/lib/referrals';
 
 // Get the user's referral link code and progress
@@ -124,7 +125,15 @@ export async function POST(request: NextRequest) {
     });
     if (error) throw error;
 
-    return NextResponse.json({ success: true });
+    // One-time friend bonus once email + phone are verified (re-tried after phone verification).
+    let bonusGranted = false;
+    try {
+      bonusGranted = (await grantFriendSignupBonus(supabase, user.id)).granted;
+    } catch (e) {
+      console.error('[referrals] friend bonus failed:', e);
+    }
+
+    return NextResponse.json({ success: true, bonusGranted });
   } catch (error) {
     return apiErrorResponse(error, 'Failed to create referral');
   }

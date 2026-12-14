@@ -3,6 +3,7 @@ import { guardApiRequest } from '@/lib/api-auth';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { hasPaidTier } from '@/lib/access';
 import { hashPhone, normalizePhone } from '@/lib/phone-hash';
+import { grantFriendSignupBonus } from '@/lib/referrals';
 import { checkVerificationCode, isTwilioVerifyConfigured } from '@/lib/twilio-verify';
 
 const DUPLICATE_MESSAGE =
@@ -66,6 +67,13 @@ export async function POST(request: NextRequest) {
     .from('profiles')
     .update({ phone_verified: true, phone_hash: phoneHash })
     .eq('id', userId);
+
+  // Referred friends get their one-time sign-up bonus once phone + email are verified.
+  try {
+    await grantFriendSignupBonus(supabase, userId);
+  } catch (e) {
+    console.error('[referrals] friend bonus after phone verify failed:', e);
+  }
 
   return NextResponse.json({ success: true, phoneVerified: true });
 }

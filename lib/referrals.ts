@@ -102,3 +102,52 @@ export async function getRedeemedMonths(
   if (error || !data) return 0;
   return data.length;
 }
+
+/** Credits a referred friend receives once, after email AND phone are verified. */
+export const REFERRAL_FRIEND_BONUS_CREDITS = 10;
+
+/**
+ * Grants the friend's one-time sign-up bonus. Safe to call repeatedly (e.g. after the claim and
+ * again after phone verification): an atomic "granted_at is null" update guarantees a single grant.
+ * Needs the `friend_bonus_granted_at` column (supabase/referral-friend-bonus-migration.sql);
+ * without it the update errors and nothing is granted.
+ */
+export async function grantFriendSignupBonus(
+  supabase: SupabaseClient,
+  friendUserId: string
+): Promise<{ granted: boolean; reason?: string }> {
+  const { data: referral } = await supabase
+    .from('referrals')
+    .select('id, status')
+    .eq('referred_user_id', friendUserId)
+    .is('friend_bonus_granted_at', null)
+    .maybeSingle();
+  if (!referral || referral.status === 'cancelled') return { granted: false, reason: 'no_referral' };
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('phone_verified')
+    .eq('id', friendUserId)
+    .maybeSingle();
+  if (profile?.phone_verified !== true) return { granted: false, reason: 'phone_not_verified' };
+
+  const { data: authUser } = await supabase.auth.admin.getUserById(friendUserId);
+  if (!authUser?.user?.email_confirmed_at) return { granted: false, reason: 'email_not_verified' };
+
+  const { data: claimed, error } = await supabase
+    .from('referrals')
+    .update({ friend_bonus_granted_at: new Date().toISOString() })
+    .eq('id', referral.id)
+    .is('friend_bonus_granted_at', null)
+    .select('id');
+  if (error || !claimed?.length) return { granted: false, reason: 'already_granted' };
+
+  const { addCloudCredits } = await import('@/lib/credits');
+  const res = await addCloudCredits(friendUserId, REFERRAL_FRIEND_BONUS_CREDITS);
+  if (!res.ok) {
+    // Roll the marker back so a later call can retry.
+    await supabase.from('referrals').update({ friend_bonus_granted_at: null }).eq('id', referral.id);
+    return { granted: false, reason: 'credit_failed' };
+  }
+  return { granted: true };
+}
