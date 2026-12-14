@@ -48,6 +48,20 @@ export function detectAddPageIntent(prompt: string): AddPageIntent | null {
     return { pageName: KNOWN_PAGE_NAMES[key] ?? knownMatch[1], confidence: 'known' };
   }
 
+  // Named form: "add a second page called Memberships to this site: ..."
+  const namedRe =
+    /\b(?:add|create|make|build)\s+(?:a\s+|an\s+)?(?:new\s+|second\s+|another\s+|extra\s+)*page\s+(?:called|named|titled)\s+["“']?([A-Za-z][A-Za-z0-9 &-]{1,30}?)["”']?(?=\s+(?:to|for|with|that|in|on|and)\b|[:,.;!]|$)/i;
+  const namedMatch = trimmed.match(namedRe);
+  if (namedMatch) {
+    const label = namedMatch[1].trim().replace(/\s+/g, ' ');
+    const key = label.toLowerCase();
+    if (!BLOCKED_PAGE_NAMES.has(key)) {
+      if (KNOWN_PAGE_NAMES[key]) return { pageName: KNOWN_PAGE_NAMES[key], confidence: 'known' };
+      const pageName = label.replace(/\b([a-z])/g, (c) => c.toUpperCase());
+      return { pageName, confidence: 'custom' };
+    }
+  }
+
   // Custom single-word page name only (e.g. "add a careers page") — still requires "page" suffix.
   const customRe =
     /\b(?:add|create)\s+(?:a\s+|an\s+)?(?:new\s+)?([a-z][a-z0-9-]{1,18})\s+page\b/i;

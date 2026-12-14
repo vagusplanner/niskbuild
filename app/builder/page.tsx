@@ -1465,7 +1465,7 @@ function BuilderContent() {
     setIsGenerating(true);
     setStreamingCode('');
     setStreamingSteps([]);
-    setStreamingNarration(derivePromptNarrationFallback(effectivePrompt, narrationContext));
+    setStreamingNarration(derivePromptNarrationFallback(userFacingPrompt, narrationContext));
     setVisualEditHistory([]);
     setSelectedVisualElement(null);
     aiOriginalCodeRef.current = null;
@@ -1496,7 +1496,7 @@ function BuilderContent() {
 
     if (useLocalPath) {
       setStatusMessage('🖥️ Generating via local Ollama...');
-      setStreamingNarration(derivePromptNarrationFallback(effectivePrompt, narrationContext));
+      setStreamingNarration(derivePromptNarrationFallback(userFacingPrompt, narrationContext));
       try {
         const localRes = await fetch('/api/generate', {
           method: 'POST',
@@ -1799,6 +1799,14 @@ function BuilderContent() {
       setStreamingNarration('');
       setStreamingSteps([]);
       setTimeout(() => setStatusMessage(''), 8000);
+      // Credits are charged server-side during the stream, so re-read the balance
+      // (otherwise the badge keeps showing the pre-build number until reload).
+      fetch('/api/billing/summary', { credentials: 'include' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && typeof d.creditsRemaining === 'number') setCloudCreditsRemaining(d.creditsRemaining);
+        })
+        .catch(() => {});
     }
   };
 
