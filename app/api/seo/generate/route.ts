@@ -54,16 +54,37 @@ Generate optimised SEO metadata. Make it compelling and keyword-rich.`;
         { role: 'user', content: userPrompt },
       ],
       temperature: 0.4,
-      max_tokens: 1200,
+      // Reasoning model: hidden "thinking" tokens count against this budget, so keep it generous.
+      max_tokens: 4000,
+      ...({ reasoning_effort: 'low' } as Record<string, unknown>),
     });
 
-    const raw = completion.choices[0]?.message?.content?.trim() || '';
+    const rawFull = completion.choices[0]?.message?.content?.trim() || '';
+    // Reasoning models may wrap output in <think>…</think> and/or ``` fences.
+    const raw = rawFull
+      .replace(/<think>[\s\S]*?<\/think>/gi, '')
+      .replace(/```(?:json)?/gi, '')
+      .trim();
     const jsonMatch = raw.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      return NextResponse.json({ error: 'AI returned invalid SEO data' }, { status: 502 });
+    let parsed: SeoAiSuggestion | null = null;
+    if (jsonMatch) {
+      try {
+        parsed = JSON.parse(jsonMatch[0]) as SeoAiSuggestion;
+      } catch {
+        parsed = null;
+      }
     }
-
-    const parsed = JSON.parse(jsonMatch[0]) as SeoAiSuggestion;
+    if (!parsed) {
+      console.error('[seo/generate] unusable AI output', {
+        finish: completion.choices[0]?.finish_reason,
+        length: rawFull.length,
+        head: rawFull.slice(0, 200),
+      });
+      return NextResponse.json(
+        { error: 'The AI could not produce SEO data this time. Please try again.' },
+        { status: 502 }
+      );
+    }
     const score = computeSeoScore({
       title: parsed.title || '',
       metaDescription: parsed.metaDescription || '',

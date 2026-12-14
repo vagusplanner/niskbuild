@@ -277,7 +277,9 @@ export default function SeoPanel({
           <input
             type="checkbox"
             checked={settings.robotsEnabled}
-            onChange={(e) => patch({ robotsEnabled: e.target.checked })}
+            onChange={(e) =>
+              patch(e.target.checked ? { robotsEnabled: true, noindex: false } : { robotsEnabled: false })
+            }
           />
           Allow search engines (robots.txt)
         </label>
@@ -285,7 +287,9 @@ export default function SeoPanel({
           <input
             type="checkbox"
             checked={settings.noindex}
-            onChange={(e) => patch({ noindex: e.target.checked })}
+            onChange={(e) =>
+              patch(e.target.checked ? { noindex: true, robotsEnabled: false } : { noindex: false, robotsEnabled: true })
+            }
           />
           Noindex — hide from search engines
         </label>
