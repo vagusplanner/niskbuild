@@ -1403,7 +1403,10 @@ function BuilderContent() {
     const isFullAppGen = outputMode === 'full-app';
 
     const pageIntent = !isFullAppGen ? detectAddPageIntent(basePrompt) : null;
-    if (pageIntent && isExportableCode(generatedCode)) {
+    const hasExportableIndex = projectFiles.some(
+      (f) => f.path === 'index.html' && isExportableCode(f.content || '')
+    );
+    if (pageIntent && (isExportableCode(generatedCode) || hasExportableIndex)) {
       const indexHtml =
         projectFiles.find((f) => f.path === 'index.html')?.content?.trim() || generatedCode;
       const added = addProjectPage(projectFiles, indexHtml, pageIntent.pageName);
