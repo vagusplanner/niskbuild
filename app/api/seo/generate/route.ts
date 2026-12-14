@@ -85,6 +85,15 @@ Generate optimised SEO metadata. Make it compelling and keyword-rich.`;
         { status: 502 }
       );
     }
+    // Models sometimes overshoot the limits we ask for.
+    const clamp = (v: unknown, max: number) => {
+      const t = typeof v === 'string' ? v.trim() : '';
+      if (t.length <= max) return t;
+      const cut = t.slice(0, max - 1);
+      return cut.slice(0, cut.lastIndexOf(' ') > max * 0.6 ? cut.lastIndexOf(' ') : max - 1).trimEnd() + '…';
+    };
+    parsed.title = clamp(parsed.title, 60);
+    parsed.metaDescription = clamp(parsed.metaDescription, 160);
     const score = computeSeoScore({
       title: parsed.title || '',
       metaDescription: parsed.metaDescription || '',
