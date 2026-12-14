@@ -5,6 +5,10 @@
 
 begin;
 
+-- 0) Link each referral to the friend's account (table only had referred_email).
+alter table public.referrals
+  add column if not exists referred_user_id uuid references auth.users(id) on delete set null;
+
 -- 1) A friend can only ever be referred once.
 create unique index if not exists referrals_referred_user_id_key
   on public.referrals (referred_user_id)

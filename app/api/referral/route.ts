@@ -117,7 +117,8 @@ export async function POST(request: NextRequest) {
 
     const { error } = await supabase.from('referrals').insert({
       referrer_id: referrer.id,
-      referred_email: user.email ?? null,
+      referred_email: user.email ?? '',
+      referral_code: `${referrerCode}:${user.id}`, // column is UNIQUE per row
       referred_user_id: user.id,
       status: 'pending',
     });
