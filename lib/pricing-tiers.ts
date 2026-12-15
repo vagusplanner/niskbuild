@@ -237,7 +237,11 @@ export const PRICING_FAQ = [
   },
   {
     q: 'Which plans let me bring my own API key?',
-    a: 'Starter and Pro Worker and above. Bring-your-own API keys let you run builds with your own providers. Creator and Basic use NiskBuild cloud credits only.',
+    a: 'Starter and Pro Worker and above. Connect your own OpenAI or Anthropic API key and builds on those models use none of your NiskBuild credits — you pay the provider directly, with no markup from us. As a rough guide a generation costs from a few cents to around 25 cents at provider list prices, depending on the model. DeepSeek, Gemini and Grok models always use NiskBuild credits. Creator and Basic use NiskBuild cloud credits only.',
+  },
+  {
+    q: 'Can NiskBuild build it for me?',
+    a: 'Yes. If you are short on time, send us your brief through the contact form and the NiskBuild team builds it for you on the platform and hands you the code. You still own it. We agree the scope and price with you before any work starts.',
   },
   {
     q: 'How do cloud AI credits work with the model picker?',

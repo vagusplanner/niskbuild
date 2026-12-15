@@ -11,7 +11,7 @@ export default function NiskBuildTermsPage() {
     <Layout>
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-white mb-8">Terms of Service</h1>
-        <p className="text-gray-400 mb-8">Last updated: {new Date().toLocaleDateString()}</p>
+        <p className="text-gray-400 mb-8">Last updated: 15 December 2026</p>
 
         <div className="space-y-8 text-gray-300">
           <section>
@@ -69,7 +69,32 @@ export default function NiskBuildTermsPage() {
               </li>
               <li>Payments processed securely via Stripe</li>
               <li>Cancel anytime — no long-term contracts</li>
-              <li>Refunds handled on a case-by-case basis</li>
+              <li>
+                Refunds are considered case by case. Nothing in these Terms limits any legal rights
+                you have as a consumer.
+              </li>
+              <li>
+                Cloud credits pay for AI generations on NiskBuild&apos;s cloud models. The number of
+                credits per generation depends on the model you choose and is shown in the builder.
+                Credit reload packs, where available on your plan, are one-off purchases.
+              </li>
+              <li>
+                Bring your own API key (Starter, and Pro Worker and above): generations that run on
+                your own OpenAI or Anthropic key do not use NiskBuild credits. You are responsible
+                for keeping your key secure and for all charges your AI provider makes, and the
+                provider&apos;s own terms apply to that use.
+              </li>
+              <li>
+                Refer &amp; Earn: you earn one free month of your plan for every 3 friends you refer
+                who become paying Pro Worker (or higher) customers, after a 30-day hold and up to 12
+                free months a year. A referred friend receives 10 bonus credits after verifying their
+                email and phone number. We may withhold or reverse rewards in cases of abuse,
+                self-referral or refunded payments.
+              </li>
+              <li>
+                &quot;We Do It For You&quot; build services are quoted and agreed separately with
+                you before any work starts.
+              </li>
             </ul>
           </section>
 
@@ -128,10 +153,12 @@ export default function NiskBuildTermsPage() {
           </section>
 
           <section>
-            <h2 className="text-2xl font-semibold text-white mb-4">10. Changes to Terms</h2>
+            <h2 className="text-2xl font-semibold text-white mb-4">10. Changes to Terms and Governing Law</h2>
             <p>
               We may update these Terms from time to time. Continued use of the Service after changes
-              constitutes acceptance of the new Terms.
+              constitutes acceptance of the new Terms. These Terms are governed by the laws of
+              England and Wales, and the courts of England and Wales have jurisdiction, without
+              affecting any mandatory consumer rights you have in your country of residence.
             </p>
           </section>
 

@@ -11,6 +11,7 @@ import ContactForm from '@/app/components/ContactForm';
 import { FOOTER_LINKS } from '@/lib/landing-nav';
 import FollowUsLinks from '@/app/components/FollowUsLinks';
 import { PRICING_FAQ, PRICING_TIERS } from '@/lib/pricing-tiers';
+import { LAUNCH_PROMO, isLaunchPromoOpen } from '@/lib/launch-promo';
 
 const COMPARISON_ROWS = [
   {
@@ -173,16 +174,17 @@ export default function LandingV2Page() {
           <div className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/5 px-4 py-1.5 text-xs md:text-sm font-medium text-[var(--copper-melt)] backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--copper-melt)] animate-pulse" aria-hidden />
-              Own your code. Not a subscription to your own idea.
+              Describe it. Build it. Own it.
             </span>
             <h1 className="mt-7 text-4xl sm:text-5xl lg:text-[4rem] font-bold tracking-tight leading-[1.06] text-[var(--nisk-color)]">
               Describe your app.{' '}
               <span className="text-gradient-forge">Get real code.</span> Keep it forever.
             </h1>
             <p className="mt-6 text-base md:text-lg text-nisk-muted leading-relaxed max-w-2xl mx-auto">
-              NiskBuild&apos;s AI writes working apps from a plain-English prompt — then hands you
-              the actual source code. No lock-in, no black box, no &ldquo;export&rdquo; that
-              doesn&apos;t really export.
+              NiskBuild&apos;s AI writes working websites, web apps, mobile-ready PWAs and games
+              from a plain-English prompt — then hands you the actual source code. Own your code,
+              not a subscription to your own idea. No lock-in, no black box, no
+              &ldquo;export&rdquo; that doesn&apos;t really export.
             </p>
             <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <StartCta isLoggedIn={isLoggedIn} />
@@ -193,6 +195,13 @@ export default function LandingV2Page() {
                 See how it works
               </a>
             </div>
+            {isLaunchPromoOpen() && process.env.NEXT_PUBLIC_LAUNCH_PROMO_ACTIVE === '1' ? (
+              <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full border border-[var(--border)] bg-white/5 px-4 py-2 text-xs md:text-sm text-[var(--copper-melt)]">
+                <strong>Launch offer:</strong> {LAUNCH_PROMO.percentOff}% off your first{' '}
+                {LAUNCH_PROMO.months} months on Starter, Creator and Basic · until{' '}
+                {LAUNCH_PROMO.endLabel} · first {LAUNCH_PROMO.maxRedemptions} only
+              </p>
+            ) : null}
             <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-nisk-muted">
               {['Real source code', 'No lock-in', 'Live preview as it builds'].map((t) => (
                 <li key={t} className="flex items-center gap-2">
@@ -447,13 +456,14 @@ export default function LandingV2Page() {
       <section id="agencies" className="theme-forge py-24 px-4 scroll-mt-28">
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3 text-center">
-            For agencies &amp; platforms
+            For freelancers, agencies &amp; platforms
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-center text-[var(--nisk-color)] max-w-3xl mx-auto">
-            Build a business on top of NiskBuild
+            Build it. Sell it. Own it.
           </h2>
           <p className="text-nisk-muted text-center mb-12 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
-            Running an agency, or want to offer AI app-building under your own brand? White-Label
+            Build client apps in minutes, deliver them under your own name, and keep every line of
+            code. Running an agency, or want to offer AI app-building under your own brand? White-Label
             gives you custom domains and your own branding on every project you ship for clients.
             Scale and Team Enterprise add the infrastructure, collaboration tools, and support for
             growing teams. For organizations that need dedicated infrastructure and custom terms,
@@ -504,6 +514,52 @@ export default function LandingV2Page() {
         </div>
       </section>
 
+      {/* 5c. BRING YOUR OWN KEY */}
+      <section id="bring-your-key" className="py-20 px-4 scroll-mt-28">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3">
+            Bring your own key
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-[var(--nisk-color)]">
+            Bring your key. Pay the provider. Take your code home.
+          </h2>
+          <p className="text-nisk-muted text-sm md:text-base leading-relaxed mb-6">
+            On Starter and Pro Worker and above, connect your own OpenAI or Anthropic API key. Builds
+            that run on your key use none of your NiskBuild credits, and you pay the provider&apos;s
+            own price directly — no markup from us. As a rough guide, one generation costs from a
+            few cents to around 25 cents at provider list prices, depending on the model you pick.
+          </p>
+          <p className="text-nisk-muted text-xs leading-relaxed">
+            Estimates only — your real cost depends on the model, the size of your prompt and the
+            provider&apos;s current prices. DeepSeek, Gemini and Grok models always use NiskBuild
+            credits.
+          </p>
+        </div>
+      </section>
+
+      {/* 5d. WE DO IT FOR YOU */}
+      <section id="done-for-you" className="theme-forge py-24 px-4 scroll-mt-28">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3">
+            We do it for you
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-[var(--nisk-color)]">
+            No time? We&apos;ll build it for you.
+          </h2>
+          <p className="text-nisk-muted text-sm md:text-base leading-relaxed mb-8">
+            Too busy to build it yourself? Send us your brief — what the app should do, who it is
+            for and when you need it. The NiskBuild team builds it on the same platform and hands
+            you the code. You still own it.
+          </p>
+          <a
+            href="#contact"
+            className="btn-primary inline-block px-8 py-3 rounded-xl font-semibold"
+          >
+            Send us your brief →
+          </a>
+        </div>
+      </section>
+
       {/* 6. FAQ — same questions as /landing (PRICING_FAQ) */}
       <section id="faq" className="py-20 px-4 scroll-mt-28">
         <div className="max-w-3xl mx-auto">
@@ -539,13 +595,14 @@ export default function LandingV2Page() {
             Contact
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3 text-center text-[var(--nisk-color)]">
-            Contact us
+            Send us your brief
           </h2>
           <p className="text-nisk-muted text-center mb-8 text-sm">
-            All inquiries go through our team. Pro plans get a full ticket portal in the dashboard.
+            Want something built for you, or have a question? Tell us below. All inquiries go
+            through our team. Pro plans get a full ticket portal in the dashboard.
           </p>
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-6 md:p-8">
-            <ContactForm variant="landing" />
+            <ContactForm variant="landing" defaultCategory="sales" />
           </div>
         </div>
       </section>
