@@ -21,6 +21,7 @@ type AdminUser = {
 
 const COMPED_TIERS = [
   'starter',
+  'key',
   'creator',
   'basic',
   'pro',
@@ -162,6 +163,7 @@ export default function AdminUsersPage() {
     switch (tier) {
       case 'free': return 'bg-gray-500/20 text-gray-400';
       case 'starter': return 'bg-emerald-500/20 text-emerald-300';
+      case 'key': return 'bg-amber-500/20 text-amber-300';
       case 'creator': return 'bg-teal-500/20 text-teal-300';
       case 'basic': return 'bg-slate-500/20 text-slate-300';
       case 'pro': return 'bg-blue-500/20 text-blue-400';

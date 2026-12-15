@@ -72,7 +72,7 @@ const PROOF_CARDS = [
   },
 ] as const;
 
-const TEASER_TIER_KEYS = ['Starter', 'Creator', 'Pro Worker'] as const;
+const TEASER_TIER_KEYS = ['Starter', 'Key', 'Pro Worker'] as const;
 
 /** Decorative stock imagery — copper/iron overlay so photos blend with the brand. */
 function AtmosphereImage({
@@ -524,7 +524,7 @@ export default function LandingV2Page() {
             Bring your key. Pay the provider. Take your code home.
           </h2>
           <p className="text-nisk-muted text-sm md:text-base leading-relaxed mb-6">
-            On Starter and Pro Worker and above, connect your own OpenAI or Anthropic API key. Builds
+            On Starter, Key and Pro Worker and above, connect your own OpenAI or Anthropic API key. Builds
             that run on your key use none of your NiskBuild credits, and you pay the provider&apos;s
             own price directly — no markup from us. As a rough guide, one generation costs from a
             few cents to around 25 cents at provider list prices, depending on the model you pick.

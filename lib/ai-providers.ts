@@ -198,6 +198,7 @@ export function getProviderOrder(tier: string, bypass?: boolean): AIProvider[] {
     case 'sovereign':
       return ['anthropic', 'groq', 'together', ...local];
     case 'starter':
+    case 'key':
     case 'creator':
     case 'basic':
     case 'pro':
@@ -223,6 +224,7 @@ export function getStreamProviderOrder(tier: string, bypass?: boolean): AIProvid
       // Groq streams tokens immediately; Anthropic is quality fallback (also streamable in stream route).
       return ['groq', 'anthropic', 'together', ...local];
     case 'starter':
+    case 'key':
     case 'creator':
     case 'basic':
     case 'pro':
