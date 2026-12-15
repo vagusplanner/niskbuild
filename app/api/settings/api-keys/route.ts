@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
     hasAnthropic: !!profile?.anthropic_api_key,
     useOwnKeys: byocAllowed ? (profile?.use_own_api_keys ?? false) : false,
     byocAllowed,
-    byocMinTier: 'agency',
+    byocMinTier: 'starter',
     openaiPreview: maskKey(profile?.openai_api_key),
     anthropicPreview: maskKey(profile?.anthropic_api_key),
   });

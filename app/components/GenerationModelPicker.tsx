@@ -41,6 +41,32 @@ export default function GenerationModelPicker({
   const menuRef = useRef<HTMLDivElement>(null);
   const selected = getGenerationModel(value);
   const auto = useSyncExternalStore(subscribeAutoModel, getAutoModelEnabled, () => false);
+  // Bring-your-own-key state: models from a provider whose key is saved run on the user's key (0 credits).
+  const [keys, setKeys] = useState<{ on: boolean; openai: boolean; anthropic: boolean }>({
+    on: false,
+    openai: false,
+    anthropic: false,
+  });
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/settings/api-keys', { credentials: 'include' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d) return;
+        setKeys({
+          on: !!d.byocAllowed && !!d.useOwnKeys,
+          openai: !!d.hasOpenAI,
+          anthropic: !!d.hasAnthropic,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const onOwnKey = (m: { provider: string }) =>
+    keys.on &&
+    ((m.provider === 'openai' && keys.openai) || (m.provider === 'anthropic' && keys.anthropic));
 
   const updatePos = () => {
     const btn = rootRef.current;
@@ -184,7 +210,16 @@ export default function GenerationModelPicker({
                     </span>
                   </span>
                   <span className="shrink-0 text-[10px] tabular-nums text-[var(--copper-melt)] pt-0.5">
-                    {model.creditCost} cr
+                    {onOwnKey(model) ? (
+                      <>
+                        0 cr
+                        <span className="block text-[9px] text-[var(--code-comment)]">
+                          your key{model.byokEstUsd ? ` · ~$${model.byokEstUsd.toFixed(2)}` : ''}
+                        </span>
+                      </>
+                    ) : (
+                      `${model.creditCost} cr`
+                    )}
                   </span>
                 </button>
               </li>
@@ -207,12 +242,14 @@ export default function GenerationModelPicker({
         title={
           auto
             ? 'Auto: NiskBuild picks the model for each prompt'
-            : `${selected.label} · ${selected.creditCost} credit${selected.creditCost === 1 ? '' : 's'}`
+            : onOwnKey(selected)
+              ? `${selected.label} · runs on your own key (0 credits)`
+              : `${selected.label} · ${selected.creditCost} credit${selected.creditCost === 1 ? '' : 's'}`
         }
       >
         <span className="truncate">{auto ? '✨ Auto' : selected.shortLabel}</span>
         <span className="text-[var(--copper-melt)] shrink-0 tabular-nums">
-          {auto ? 'smart' : `${selected.creditCost}cr`}
+          {auto ? 'smart' : onOwnKey(selected) ? 'your key' : `${selected.creditCost}cr`}
         </span>
         <span className="text-[var(--code-comment)] shrink-0" aria-hidden>
           ▾

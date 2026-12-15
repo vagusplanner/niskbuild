@@ -28,6 +28,8 @@ export type GenerationModel = {
   /** Exact API model string sent to the provider */
   apiModelId: string;
   creditCost: number;
+  /** Rough provider cost per generation (USD) when run on the user's own key — estimate at list prices. Only OpenAI/Anthropic models can run on a user key. */
+  byokEstUsd?: number;
   /** Minimum tier slug required; null = available to all (incl. Sandbox/Basic) */
   minTier: TierSlug | null;
   blurb: string;
@@ -71,6 +73,7 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
   {
     id: 'claude-haiku-4.5',
+    byokEstUsd: 0.04,
     label: 'Claude Haiku 4.5',
     shortLabel: 'Haiku 4.5',
     provider: 'anthropic',
@@ -81,6 +84,7 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
   {
     id: 'claude-sonnet-5',
+    byokEstUsd: 0.1,
     label: 'Claude Sonnet 5',
     shortLabel: 'Sonnet 5',
     provider: 'anthropic',
@@ -91,6 +95,7 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
   {
     id: 'gpt-5.6-terra',
+    byokEstUsd: 0.1,
     label: 'GPT-5.6 Terra',
     shortLabel: 'GPT Terra',
     provider: 'openai',
@@ -121,6 +126,7 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
   {
     id: 'claude-opus-5',
+    byokEstUsd: 0.25,
     label: 'Claude Opus 5',
     shortLabel: 'Opus 5',
     provider: 'anthropic',
@@ -131,6 +137,7 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
   {
     id: 'gpt-5.6-sol',
+    byokEstUsd: 0.26,
     label: 'GPT-5.6 Sol',
     shortLabel: 'GPT Sol',
     provider: 'openai',
@@ -141,6 +148,7 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
   {
     id: 'gpt-6-astra',
+    byokEstUsd: 0.44,
     label: 'GPT-6 Astra',
     shortLabel: 'GPT Astra',
     provider: 'openai',
