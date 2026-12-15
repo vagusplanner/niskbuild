@@ -459,7 +459,7 @@ export default function LandingV2Page() {
             For freelancers, agencies &amp; platforms
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-center text-[var(--nisk-color)] max-w-3xl mx-auto">
-            Build it. Sell it. Own it.
+            Build it. Own it. Sell it.
           </h2>
           <p className="text-nisk-muted text-center mb-12 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
             Build client apps in minutes, deliver them under your own name, and keep every line of
