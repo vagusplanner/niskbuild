@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import {
   GENERATION_MODELS,
@@ -9,6 +9,11 @@ import {
   getGenerationModel,
   type GenerationModelId,
 } from '@/lib/generation-models';
+import {
+  getAutoModelEnabled,
+  setAutoModelEnabled,
+  subscribeAutoModel,
+} from '@/lib/auto-model';
 
 type Props = {
   value: GenerationModelId;
@@ -35,6 +40,7 @@ export default function GenerationModelPicker({
   const rootRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const selected = getGenerationModel(value);
+  const auto = useSyncExternalStore(subscribeAutoModel, getAutoModelEnabled, () => false);
 
   const updatePos = () => {
     const btn = rootRef.current;
@@ -106,9 +112,40 @@ export default function GenerationModelPicker({
           Model per generation
         </p>
         <ul className="overflow-y-auto py-1" style={{ maxHeight: pos.maxHeight - 36 }}>
+          <li>
+            <button
+              type="button"
+              role="option"
+              aria-selected={auto}
+              className={`w-full text-left px-3 py-2 flex items-start gap-2 transition-colors border-b border-[var(--border)]/50 ${
+                auto
+                  ? 'bg-[var(--copper-primary)]/15 text-[var(--foreground)]'
+                  : 'hover:bg-[var(--code-bg)] text-[var(--foreground)]'
+              }`}
+              onClick={() => {
+                setAutoModelEnabled(true);
+                setOpen(false);
+              }}
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-semibold leading-snug">
+                  ✨ Auto
+                  <span className="ml-1.5 text-[10px] text-[var(--copper-melt)] font-normal">
+                    recommended
+                  </span>
+                </span>
+                <span className="block text-[10px] text-[var(--code-comment)] mt-0.5 leading-snug">
+                  Picks the best model for each prompt, your plan and your remaining credits, and tells you why.
+                </span>
+              </span>
+              <span className="shrink-0 text-[10px] tabular-nums text-[var(--copper-melt)] pt-0.5">
+                1–10 cr
+              </span>
+            </button>
+          </li>
           {GENERATION_MODELS.map((model) => {
             const locked = !canSelectGenerationModel(model, tier, platformOwnerBypass);
-            const active = model.id === selected.id;
+            const active = !auto && model.id === selected.id;
             return (
               <li key={model.id}>
                 <button
@@ -128,6 +165,7 @@ export default function GenerationModelPicker({
                       setOpen(false);
                       return;
                     }
+                    setAutoModelEnabled(false);
                     onChange(model.id);
                     setOpen(false);
                   }}
@@ -166,11 +204,15 @@ export default function GenerationModelPicker({
         className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-nisk bg-nisk text-[10px] text-gray-300 hover:border-[var(--copper-primary)]/50 transition-colors disabled:opacity-50 max-w-[11rem]"
         aria-expanded={open}
         aria-haspopup="listbox"
-        title={`${selected.label} · ${selected.creditCost} credit${selected.creditCost === 1 ? '' : 's'}`}
+        title={
+          auto
+            ? 'Auto: NiskBuild picks the model for each prompt'
+            : `${selected.label} · ${selected.creditCost} credit${selected.creditCost === 1 ? '' : 's'}`
+        }
       >
-        <span className="truncate">{selected.shortLabel}</span>
+        <span className="truncate">{auto ? '✨ Auto' : selected.shortLabel}</span>
         <span className="text-[var(--copper-melt)] shrink-0 tabular-nums">
-          {selected.creditCost}cr
+          {auto ? 'smart' : `${selected.creditCost}cr`}
         </span>
         <span className="text-[var(--code-comment)] shrink-0" aria-hidden>
           ▾

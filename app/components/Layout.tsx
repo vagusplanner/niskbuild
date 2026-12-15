@@ -9,6 +9,8 @@ interface LayoutProps {
   variant?: 'builder' | 'app' | 'marketing';
   showAuth?: boolean;
   showFooter?: boolean;
+  /** Warm off-white public-page theme; builder and dashboard stay dark. */
+  theme?: 'parchment';
 }
 
 export default function Layout({
@@ -16,6 +18,7 @@ export default function Layout({
   variant = 'app',
   showAuth = true,
   showFooter = true,
+  theme,
 }: LayoutProps) {
   const navVariant = variant === 'marketing' ? 'marketing' : 'app';
 
@@ -32,9 +35,9 @@ export default function Layout({
   }
 
   return (
-    <div className="min-h-screen bg-nisk flex flex-col">
+    <div className={`min-h-screen bg-nisk flex flex-col${theme === 'parchment' ? ' theme-parchment' : ''}`}>
       <NavBar variant={navVariant} />
-      <main className="flex-1 pt-14 px-4 pb-8 max-w-[1600px] w-full mx-auto">
+      <main className={`flex-1 ${theme === 'parchment' ? 'pt-28' : 'pt-14'} px-4 pb-8 max-w-[1600px] w-full mx-auto`}>
         {children}
       </main>
       {showFooter && variant !== 'marketing' && <Footer />}

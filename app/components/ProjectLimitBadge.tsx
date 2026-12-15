@@ -7,9 +7,11 @@ import { getProjectLimit, isUnlimitedTier } from '@/lib/project-limits';
 interface ProjectLimitBadgeProps {
   userId: string;
   currentCount: number;
+  /** Platform owner: never show a limit. */
+  platformOwnerBypass?: boolean;
 }
 
-export default function ProjectLimitBadge({ userId, currentCount }: ProjectLimitBadgeProps) {
+export default function ProjectLimitBadge({ userId, currentCount, platformOwnerBypass = false }: ProjectLimitBadgeProps) {
   const [tier, setTier] = useState<string>('free');
   const [limit, setLimit] = useState<number>(1);
 
@@ -29,7 +31,7 @@ export default function ProjectLimitBadge({ userId, currentCount }: ProjectLimit
     fetchTier();
   }, [userId]);
 
-  if (isUnlimitedTier(tier)) {
+  if (platformOwnerBypass || isUnlimitedTier(tier)) {
     return <span className="text-xs text-[var(--success)]">{currentCount} projects · unlimited plan</span>;
   }
 
@@ -40,7 +42,7 @@ export default function ProjectLimitBadge({ userId, currentCount }: ProjectLimit
   return (
     <span
       className={`text-xs ${
-        atLimit ? 'text-[var(--error)]' : isNearLimit ? 'text-yellow-500' : 'text-nisk-muted'
+        atLimit ? 'text-[var(--error)]' : isNearLimit ? 'text-[var(--copper-melt)]' : 'text-nisk-muted'
       }`}
     >
       {currentCount}/{limit} projects · {tier} tier

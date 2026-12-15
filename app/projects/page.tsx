@@ -108,7 +108,7 @@ function ProjectsContent() {
     <div className="max-w-5xl mx-auto">
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--foreground)]">My Projects</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-[var(--foreground)]">My Projects</h1>
           <p className="text-nisk-muted text-sm mt-1">
             Personal projects plus shared team projects you can access.
           </p>
@@ -125,7 +125,7 @@ function ProjectsContent() {
           {loadError}
         </div>
       ) : projects.length === 0 ? (
-        <div className="brick-card-top rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-8 text-center">
+        <div className="rounded-2xl border border-[var(--copper-primary)]/20 bg-gradient-to-b from-[var(--copper-primary)]/10 to-[var(--card-bg)] p-8 text-center">
           <p className="text-sm font-semibold text-[var(--foreground)]">No projects yet</p>
           <p className="text-xs text-nisk-muted mt-2 max-w-md mx-auto">
             Start in the Builder with a plain-English prompt — your saved apps will show up here.
@@ -144,7 +144,7 @@ function ProjectsContent() {
           {projects.map((p) => (
             <div
               key={p.id}
-              className="p-5 rounded-xl border border-nisk bg-nisk-card hover:border-[var(--copper-primary)]/40 card-hover flex flex-col"
+              className="p-5 rounded-2xl border border-[var(--border)] bg-nisk-card hover:border-[var(--copper-primary)]/50 hover:-translate-y-0.5 hover:shadow-lg transition-all flex flex-col"
             >
               <button
                 type="button"
@@ -183,7 +183,7 @@ function ProjectsContent() {
           ))}
           <Link
             href="/marketplace"
-            className="flex items-center justify-center p-5 rounded-xl border-2 border-dashed border-nisk text-nisk-muted hover:border-[var(--copper-primary)]/40 hover:text-[var(--copper-melt)] transition-colors min-h-[120px]"
+            className="flex items-center justify-center p-5 rounded-2xl border-2 border-dashed border-nisk text-nisk-muted hover:border-[var(--copper-primary)]/40 hover:text-[var(--copper-melt)] transition-colors min-h-[120px]"
           >
             Start from marketplace
           </Link>

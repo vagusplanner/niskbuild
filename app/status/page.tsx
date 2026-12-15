@@ -17,7 +17,7 @@ type Snapshot = {
 
 const STATUS_STYLES: Record<PlatformStatusValue, string> = {
   operational: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  degraded: 'bg-amber-500/15 text-amber-200 border-amber-500/30',
+  degraded: 'bg-[var(--copper-primary)]/15 text-[var(--copper-melt)] border-[var(--copper-primary)]/30',
   down: 'bg-red-500/15 text-red-300 border-red-500/30',
 };
 

@@ -366,7 +366,7 @@ function CanvasHeader({
           <button
             type="button"
             onClick={previewConsole.onToggle}
-            className={`relative p-1.5 rounded-lg border transition-colors ${
+            className={`relative shrink-0 p-1.5 rounded-lg border transition-colors ${
               previewConsole.open
                 ? 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--copper-melt)]'
                 : 'bg-[var(--code-bg)] border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)]'
@@ -509,7 +509,7 @@ function ShareThisBuildFab({
     <button
       type="button"
       onClick={onOpen}
-      className="absolute bottom-4 right-4 z-[12] px-4 py-2.5 rounded-full bg-gradient-to-r from-[var(--copper-primary)] to-[var(--copper-melt)] text-white text-xs font-semibold shadow-lg hover:opacity-90 transition-opacity"
+      className="hidden md:block absolute bottom-4 right-4 z-[12] px-4 py-2.5 rounded-full bg-gradient-to-r from-[var(--copper-primary)] to-[var(--copper-melt)] text-white text-xs font-semibold shadow-lg hover:opacity-90 transition-opacity"
       aria-label="Share this build to social media"
     >
       Share This Build
@@ -730,13 +730,13 @@ function ChatPanelContent({
         </div>
         {userId && (
           <div className="mt-1.5">
-            <ProjectLimitBadge userId={userId} currentCount={savedProjectsCount} />
+            <ProjectLimitBadge userId={userId} currentCount={savedProjectsCount} platformOwnerBypass={platformOwnerBypass} />
           </div>
         )}
       </div>
 
       {isSandboxAtLimit && (
-        <p className="shrink-0 px-3 py-1.5 text-[10px] text-yellow-400 border-b border-nisk/50">
+        <p className="shrink-0 px-3 py-1.5 text-[10px] text-[var(--copper-melt)] border-b border-nisk/50">
           Limit {savedProjectsCount}/{projectLimit}.{' '}
           <Link href="/pricing" className="underline">Upgrade</Link>
         </p>
@@ -1363,13 +1363,13 @@ export default function BuilderWorkspaceLayout(props: BuilderWorkspaceLayoutProp
         </div>
 
         {mobileTab === 'chat' && (
-          <aside className="builder-chat-panel w-full flex-1 min-h-0 border-r-0 flex flex-col">
+          <aside className="builder-chat-panel theme-parchment w-full flex-1 min-h-0 border-r-0 flex flex-col">
             {mobileChatPanel}
           </aside>
         )}
 
         {mobileTab === 'preview' && (
-          <main className="builder-preview-panel flex-1 min-h-0">
+          <main className="builder-preview-panel theme-parchment flex-1 min-h-0">
             <CanvasHeader
               canAct={canAct}
               isExporting={isExporting}
@@ -1500,7 +1500,7 @@ export default function BuilderWorkspaceLayout(props: BuilderWorkspaceLayoutProp
       {/* Desktop: three-panel workspace */}
       <div className="hidden md:flex builder-workspace flex-1 min-h-0">
         <aside
-          className={`builder-chat-panel flex flex-col min-h-0 relative transition-[width,min-width] duration-200 ease-out ${
+          className={`builder-chat-panel theme-parchment flex flex-col min-h-0 relative transition-[width,min-width] duration-200 ease-out ${
             sidebarCollapsed ? 'builder-chat-panel--collapsed' : ''
           }`}
         >
@@ -1529,7 +1529,7 @@ export default function BuilderWorkspaceLayout(props: BuilderWorkspaceLayoutProp
           )}
         </aside>
 
-        <main className="builder-preview-panel">
+        <main className="builder-preview-panel theme-parchment">
           <CanvasHeader
             canAct={canAct}
             isExporting={isExporting}

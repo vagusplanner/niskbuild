@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { getSafeSession } from '@/lib/supabaseSession';
 import Layout from '@/app/components/Layout';
-import NiskBuildLogo from '@/app/components/NiskBuildLogo';
 import PricingCards from '@/app/components/PricingCards';
 import ReloadPacks from '@/app/components/ReloadPacks';
 import { PRICING_FAQ, type BillingInterval } from '@/lib/pricing-tiers';
+import { LAUNCH_PROMO, isLaunchPromoOpen } from '@/lib/launch-promo';
 import { redirectToStripe } from '@/lib/checkout-redirect';
 
 function PricingContent() {
@@ -68,12 +68,11 @@ function PricingContent() {
     }
   };
 
+  const promoOn = process.env.NEXT_PUBLIC_LAUNCH_PROMO_ACTIVE === '1' && isLaunchPromoOpen();
+
   return (
-    <Layout>
+    <Layout theme="parchment">
       <div className="max-w-7xl mx-auto">
-        <div className="flex justify-center mb-8">
-          <NiskBuildLogo href="/landing-v2" variant="lockup" size="md" />
-        </div>
 
         {/* Hero */}
         <div className="text-center mb-14 relative">
@@ -92,6 +91,31 @@ function PricingContent() {
           </p>
         </div>
 
+        {promoOn && (
+          <div className="theme-forge forge-grid relative mb-8 overflow-hidden rounded-2xl border border-[rgba(230,176,110,0.45)] px-5 py-6 sm:px-8 text-center shadow-[0_24px_60px_-28px_rgba(214,134,58,0.7)]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(230,176,110,0.5)] bg-[rgba(230,176,110,0.12)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#f0c58a]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#f0c58a]" />
+              Limited launch offer
+            </span>
+            <p className="mt-3 text-2xl sm:text-4xl font-extrabold tracking-tight text-[#f7ecd9]">
+              <span className="text-gradient-forge">{LAUNCH_PROMO.percentOff}% off</span> your first {LAUNCH_PROMO.months} months
+            </p>
+            <p className="mx-auto mt-2 max-w-2xl text-sm sm:text-base text-[#cdbba2]">
+              Starter, Creator and Basic on <b className="text-[#f7ecd9]">monthly billing</b>. Applied automatically at checkout
+              for new customers. Ends {LAUNCH_PROMO.endLabel} or when the first {LAUNCH_PROMO.maxRedemptions} offers are taken.
+            </p>
+            {billingInterval === 'year' && (
+              <button
+                type="button"
+                onClick={() => setBillingInterval('month')}
+                className="mt-4 rounded-full bg-[var(--primary)] px-5 py-2 text-sm font-semibold text-white shadow-lg hover:opacity-90"
+              >
+                Switch to monthly to get {LAUNCH_PROMO.percentOff}% off →
+              </button>
+            )}
+          </div>
+        )}
+
         {(needsUpgrade || isWelcome) && (
           <div className="mb-6 p-4 rounded-xl bg-[var(--primary)]/10 border border-[var(--primary)]/30 text-sm text-center">
             <p className="text-[var(--foreground)] font-medium mb-1">Choose a plan to unlock the full app</p>
@@ -102,7 +126,7 @@ function PricingContent() {
         )}
 
         {canceled && (
-          <div className="mb-8 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm text-center">
+          <div className="mb-8 p-4 rounded-xl bg-[var(--copper-primary)]/10 border border-[var(--copper-primary)]/30 text-[var(--copper-melt)] text-sm text-center">
             Checkout was canceled. Pick a plan below when you&apos;re ready.
           </div>
         )}
@@ -119,6 +143,13 @@ function PricingContent() {
               }`}
             >
               Monthly
+              {promoOn && (
+                <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                  billingInterval === 'month' ? 'bg-white/90 text-[#8a4a12]' : 'bg-[#e6b06e] text-[#3a2412]'
+                }`}>
+                  -{LAUNCH_PROMO.percentOff}%
+                </span>
+              )}
             </button>
             <button
               type="button"
@@ -207,7 +238,7 @@ function PricingContent() {
 export default function PricingPage() {
   return (
     <Suspense fallback={
-      <Layout>
+      <Layout theme="parchment">
         <div className="flex items-center justify-center min-h-[40vh]">
           <div className="w-8 h-8 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin" />
         </div>

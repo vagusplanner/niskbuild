@@ -2,7 +2,7 @@
 
 import Layout from '@/app/components/Layout';
 
-const LAST_UPDATED = 'September 24, 2026';
+const LAST_UPDATED = 'December 15, 2026';
 
 /**
  * NiskBuild platform Privacy Policy — approved draft (exact text).
@@ -103,6 +103,15 @@ export default function NiskBuildPrivacyPage() {
             <ul className="list-disc pl-6 space-y-2">
               <li>Subscription and payment status, linked to your Stripe customer record</li>
               <li>
+                Billing address and, where relevant, tax details you provide at checkout, so Stripe
+                Tax can calculate VAT or other taxes and we can keep the tax records the law
+                requires
+              </li>
+              <li>
+                Refer &amp; Earn data: your referral code, which accounts signed up with it, and the
+                status of any free-month reward
+              </li>
+              <li>
                 Your cloud AI credit balance, and records of credit-reload-pack purchases (processed
                 via Stripe)
               </li>
@@ -137,12 +146,13 @@ export default function NiskBuildPrivacyPage() {
               AI generation providers - which of these receives your prompt depends on which model
               you select for a given generation (or the default, if you don&apos;t choose one):
               DeepSeek (default model), Google (Gemini models), OpenAI (GPT models), Anthropic
-              (Claude models), Groq (used for some generations and as an internal reliability
+              (Claude models), xAI (Grok models), Groq (used for some generations and as an internal reliability
               fallback), Together AI (fallback path).
             </p>
             <p className="mt-4">
               Other services: Supabase (database, authentication, file storage); Stripe (payment
-              processing and subscription/credit billing); Resend (transactional email); Vercel
+              processing, tax calculation via Stripe Tax, and subscription/credit billing); Twilio
+              (sending the SMS verification code to your phone number); Resend (transactional email); Vercel
               (hosting); Sentry (technical error monitoring, to help us catch and fix bugs); Umami
               (privacy-focused product analytics); Google (also used separately for Places import and
               sign-in, where you explicitly connect it).

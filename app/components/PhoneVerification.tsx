@@ -82,7 +82,7 @@ export default function PhoneVerification({ onVerified }: PhoneVerificationProps
   };
 
   return (
-    <div className="bg-nisk-card border border-amber-500/30 rounded-xl p-5 mb-6">
+    <div className="bg-nisk-card border border-[var(--copper-primary)]/30 rounded-xl p-5 mb-6">
       <h3 className="text-white font-semibold mb-1">Verify your phone</h3>
       <p className="text-sm text-nisk-muted mb-4">
         Enter your number to receive a 6-digit SMS code. Required for free Sandbox accounts.

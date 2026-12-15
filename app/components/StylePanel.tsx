@@ -172,7 +172,7 @@ export default function StylePanel({
 
         {showMobileControls && isMobile && (
           <div className="pt-2 border-t border-nisk space-y-4">
-            <p className="text-[10px] uppercase tracking-wider text-purple-400">Mobile overrides</p>
+            <p className="text-[10px] uppercase tracking-wider text-[var(--copper-melt)]">Mobile overrides</p>
 
             <div>
               <label className="text-xs text-nisk-muted block mb-1">
@@ -223,7 +223,7 @@ export default function StylePanel({
                 }
                 className={`w-full p-2 rounded-lg text-sm transition-colors ${
                   styles.mobileDisplay === 'none'
-                    ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40'
+                    ? 'bg-[var(--copper-primary)]/20 text-[var(--copper-melt)] border border-[var(--copper-primary)]/40'
                     : 'bg-nisk border border-nisk text-gray-300 hover:text-white'
                 }`}
               >

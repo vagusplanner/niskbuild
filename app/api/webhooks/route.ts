@@ -6,6 +6,11 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { addCloudCredits } from '@/lib/credits';
 import { getCloudCreditsForTier } from '@/lib/tier-config';
 import {
+  cancelHeldReferralForUser,
+  isQualifyingReferralTier,
+  qualifyReferralForUser,
+} from '@/lib/referrals';
+import {
   canUseOwnApiKeys,
   canUseWhiteLabelBranding,
   isAgencyStudioOrAbove,
@@ -350,7 +355,9 @@ async function processStripeEvent(
         throw new WebhookProcessingError('SE8 checkout missing subscription id');
       }
 
-      const customerEmail = session.customer_email;
+      // customer_email is empty when checkout reused an existing Stripe customer
+      // (existing subscribers), so fall back to the customer details on the session.
+      const customerEmail = session.customer_email || session.customer_details?.email || null;
       const tier = session.metadata?.tier || 'pro';
       const customerId = typeof session.customer === 'string' ? session.customer : session.customer?.id;
       const subscriptionId =
@@ -624,6 +631,14 @@ async function processStripeEvent(
 
     const customer = await stripe.customers.retrieve(customerId);
     if (!customer.deleted && customer.email) {
+      const { data: endedProfile } = await supabase
+        .from('profiles')
+        .select('id')
+        .eq('email', customer.email)
+        .maybeSingle();
+      if (endedProfile?.id) {
+        await cancelHeldReferralForUser(supabase, endedProfile.id).catch(() => {});
+      }
       await requireProfileUpdate(
         supabase
           .from('profiles')
@@ -748,6 +763,13 @@ async function processStripeEvent(
         plan: toVpPlanId(resolvedTier),
         vpSubscriptionId: vpSubId,
       });
+    }
+
+    // Refer & Earn: a real payment on Pro or above qualifies the friend's pending referral.
+    if (profile?.id && (invoice.amount_paid ?? 0) > 0 && isQualifyingReferralTier(resolvedTier)) {
+      await qualifyReferralForUser(supabase, profile.id).catch((err) =>
+        console.error('[referrals] qualify failed:', err)
+      );
     }
 
     console.log(`🔄 Credits refreshed for ${customer.email} on invoice.paid (tier: ${resolvedTier})`);

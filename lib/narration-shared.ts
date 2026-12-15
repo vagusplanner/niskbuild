@@ -21,7 +21,16 @@ export function formatNarrationContext(input: NarrationContextInput): string {
 
 const DOMAIN_PATTERNS: { re: RegExp; label: string; lines: string[] }[] = [
   {
-    re: /medical|clinic|doctor|dental|patient|appointment|healthcare|hospital/i,
+    re: /barber|salon|hair ?(dresser|cut|stylist)|beauty|nail|spa\b|tattoo/i,
+    label: 'salon / barber',
+    lines: [
+      'Designing a bold salon layout with a clear Book now call-to-action',
+      'Adding services with prices and a simple booking form',
+      'Placing opening hours, location and contact details',
+    ],
+  },
+  {
+    re: /medical|clinic|doctor|dental|patient|healthcare|hospital/i,
     label: 'medical / healthcare',
     lines: [
       'Planning a trustworthy medical layout with clear appointment booking',
@@ -30,7 +39,7 @@ const DOMAIN_PATTERNS: { re: RegExp; label: string; lines: string[] }[] = [
     ],
   },
   {
-    re: /restaurant|menu|cafe|food|dining|bakery|bar\b/i,
+    re: /restaurant|cafe|food|dining|bakery|\bbar\b/i,
     label: 'restaurant',
     lines: [
       'Setting up a welcoming restaurant layout with menu highlights',
@@ -122,10 +131,14 @@ export function derivePromptNarrationFallback(
     return 'Understanding your request…\nPlanning the page structure…\nPreparing layout and styles…';
   }
 
-  for (const domain of DOMAIN_PATTERNS) {
-    if (domain.re.test(haystack)) {
-      const lead = `Working on your ${domain.label} request…`;
-      return [lead, ...domain.lines].join('\n');
+  // Match the user's own prompt first; project context (old titles, previous
+  // site kind) is only a fallback so a bakery project can't relabel a barber prompt.
+  for (const source of [prompt, haystack]) {
+    for (const domain of DOMAIN_PATTERNS) {
+      if (domain.re.test(source)) {
+        const lead = `Working on your ${domain.label} request…`;
+        return [lead, ...domain.lines].join('\n');
+      }
     }
   }
 

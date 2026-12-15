@@ -18,19 +18,20 @@ interface PricingCardsProps {
   initialContactTier?: string | null;
 }
 
+const CTA_TEXT = 'text-[#fff7ea]';
+
 function tierButtonClass(tier: PricingTier, variant: 'landing' | 'page') {
   if (variant === 'landing') {
-    if (tier.highlighted) return 'bg-[var(--secondary)] hover:bg-[var(--secondary-hover)] text-white';
-    if (tier.tier === 'pro') return 'bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white';
-    if (!tier.tier) return 'bg-[var(--surface-elevated)] hover:bg-[var(--border)] text-white border border-nisk';
-    return 'bg-[var(--surface-elevated)] hover:border-[var(--primary)] text-white border border-nisk';
+    if (tier.highlighted) return `bg-[var(--copper-dark)] hover:bg-[var(--copper-primary)] ${CTA_TEXT}`;
+    if (tier.tier === 'pro') return `bg-[var(--copper-primary)] hover:bg-[var(--copper-light)] ${CTA_TEXT}`;
+    if (!tier.tier) return 'bg-[var(--surface-elevated)] hover:bg-[var(--border)] text-[var(--foreground)] border border-nisk';
+    return 'bg-[var(--surface-elevated)] hover:border-[var(--primary)] text-[var(--foreground)] border border-nisk';
   }
 
   if (!tier.tier) return 'bg-[var(--surface-elevated)] cursor-default text-nisk-muted border border-nisk';
-  if (tier.highlighted) return 'bg-[var(--secondary)] hover:bg-[var(--secondary-hover)] text-white';
-  if (tier.tier === 'pro') return 'bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white';
-  if (tier.tier === 'scale') return 'bg-[var(--copper-dark)] hover:bg-[var(--copper-primary)] text-white';
-  return 'bg-amber-600 hover:bg-amber-500 text-white';
+  if (tier.highlighted) return `bg-[var(--copper-dark)] hover:bg-[var(--copper-primary)] ${CTA_TEXT} shadow-md`;
+  if (tier.tier === 'scale') return `bg-[var(--copper-dark)] hover:bg-[var(--copper-primary)] ${CTA_TEXT}`;
+  return `bg-[var(--copper-primary)] hover:bg-[var(--copper-light)] ${CTA_TEXT}`;
 }
 
 function displayPrice(tier: PricingTier, interval: BillingInterval) {
@@ -66,12 +67,12 @@ export default function PricingCards({
             key={tier.name}
             className={`relative rounded-2xl p-6 transition-all card-hover flex flex-col ${
               tier.highlighted
-                ? 'bg-gradient-to-b from-[var(--secondary)]/20 to-nisk-card border-2 border-[var(--secondary)] xl:scale-105 shadow-xl z-10'
+                ? 'bg-gradient-to-b from-[var(--copper-primary)]/12 to-nisk-card border-2 border-[var(--copper-primary)] xl:scale-105 shadow-xl z-10'
                 : 'bg-nisk-card border border-nisk hover:border-[var(--primary)]/50'
             }`}
           >
             {tier.highlighted && (
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[var(--secondary)] text-white text-xs px-3 py-1 rounded-full whitespace-nowrap">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[var(--copper-primary)] text-[#fff7ea] text-xs font-semibold tracking-wide px-3 py-1 rounded-full whitespace-nowrap">
                 MOST POPULAR
               </div>
             )}
@@ -84,12 +85,26 @@ export default function PricingCards({
             </p>
 
             <ul className="space-y-2 mb-8 text-sm flex-1">
-              {tier.features.map((feature) => (
-                <li key={feature} className="text-gray-300 flex gap-2">
-                  <span className="text-[var(--success)] shrink-0">✓</span>
-                  {feature}
-                </li>
-              ))}
+              {tier.features.map((feature) => {
+                const missing = feature.startsWith('❌');
+                const text = feature.replace(/^(✅|❌)\s*/, '');
+                return (
+                  <li
+                    key={feature}
+                    className={`flex gap-2 ${missing ? 'text-nisk-muted/70' : 'text-gray-300'}`}
+                  >
+                    <span
+                      className={`shrink-0 ${
+                        missing ? 'text-nisk-muted/60' : 'text-[var(--copper-primary)]'
+                      }`}
+                      aria-hidden
+                    >
+                      {missing ? '✕' : '✓'}
+                    </span>
+                    {text}
+                  </li>
+                );
+              })}
             </ul>
 
             {variant === 'landing' ? (

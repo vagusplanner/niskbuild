@@ -41,6 +41,44 @@ export const PRICING_TIERS: PricingTier[] = [
     tier: null,
   },
   {
+    name: 'Starter',
+    price: '$19.99',
+    period: '/month',
+    annualPrice: '$199',
+    annualPeriod: '/year',
+    description: 'Best for: Students and beginners',
+    features: [
+      '3 projects',
+      '60 cloud credits (default AI model)',
+      '✅ Bring your own API key',
+      'ZIP export with "Built with NiskBuild" badge',
+      '❌ No custom domains',
+      '❌ No team seats',
+    ],
+    buttonText: 'Choose Starter',
+    highlighted: false,
+    tier: 'starter',
+  },
+  {
+    name: 'Creator',
+    price: '$45',
+    period: '/month',
+    annualPrice: '$450',
+    annualPeriod: '/year',
+    description: 'Best for: Side projects and first clients',
+    features: [
+      '4 projects',
+      '120 cloud credits',
+      'Clean ZIP export — no badge',
+      'Spend credits on any model (speed or premium)',
+      '❌ No PWA mobile export',
+      '❌ No bring-your-own API key',
+    ],
+    buttonText: 'Choose Creator',
+    highlighted: false,
+    tier: 'creator',
+  },
+  {
     name: 'Basic',
     price: '$69',
     period: '/month',
@@ -50,7 +88,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       '5 projects',
       '2 sessions',
-      '150 cloud credits',
+      '200 cloud credits',
       'Spend credits on any model (speed or premium)',
       'Clean ZIP export',
       'PWA mobile export',
@@ -194,8 +232,16 @@ export const PRICING_FAQ = [
     a: 'Basic ($69) unlocks clean exports and PWA for solo freelancers. Pro Worker ($129) adds BYOC, Google Places AI, Phaser.js games, and 4× the cloud credits.',
   },
   {
-    q: 'Why is BYOC on Pro Worker and above?',
-    a: 'Bring-your-own API keys let power users run unlimited local/cloud builds with their own providers. Basic stays on NiskBuild cloud credits only.',
+    q: 'How does the launch offer work?',
+    a: '30% off your first 3 months on Starter, Creator and Basic with monthly billing, for new customers only. It ends 31 January 2027 or when the first 200 offers are taken, whichever comes first. Annual plans already include 2 free months, so the offer does not apply to them. After 3 months the normal price applies; cancel anytime.',
+  },
+  {
+    q: 'Which plans let me bring my own API key?',
+    a: 'Starter and Pro Worker and above. Connect your own OpenAI or Anthropic API key and builds on those models use none of your NiskBuild credits — you pay the provider directly, with no markup from us. As a rough guide a generation costs from a few cents to around 25 cents at provider list prices, depending on the model. DeepSeek, Gemini and Grok models always use NiskBuild credits. Creator and Basic use NiskBuild cloud credits only.',
+  },
+  {
+    q: 'Can NiskBuild build it for me?',
+    a: 'Yes. If you are short on time, send us your brief through the contact form and the NiskBuild team builds it for you on the platform and hands you the code. You still own it. We agree the scope and price with you before any work starts.',
   },
   {
     q: 'How do cloud AI credits work with the model picker?',
@@ -203,7 +249,7 @@ export const PRICING_FAQ = [
   },
   {
     q: 'How do reload packs work?',
-    a: 'Top up credits anytime. Packs are priced higher per-credit than your subscription to make upgrading the smarter choice.',
+    a: 'Pro Worker can add a one-off Pro top-up pack to finish a project without upgrading. Agency and above can buy reload packs any time. On Starter, Creator and Basic, the way to get more credits is to move up a plan, which also adds a bigger monthly allowance and more features.',
   },
   {
     q: 'Can I cancel anytime?',

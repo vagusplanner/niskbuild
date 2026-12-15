@@ -11,6 +11,8 @@ function env(...keys: string[]): string | undefined {
 }
 
 type TierPrefix =
+  | 'STARTER'
+  | 'CREATOR'
   | 'BASIC'
   | 'PRO'
   | 'AGENCY'
@@ -21,6 +23,8 @@ type TierPrefix =
 
 /** Maps tier slugs in code to STRIPE_PRICE_IDS key prefixes */
 const TIER_KEY_PREFIX: Record<string, TierPrefix> = {
+  starter: 'STARTER',
+  creator: 'CREATOR',
   basic: 'BASIC',
   pro: 'PRO',
   agency: 'AGENCY',
@@ -34,6 +38,8 @@ export type PriceInterval = 'month' | 'year';
 
 export const STRIPE_PRICE_IDS = {
   // Monthly — reads actual .env keys (WL/ENT/SOV) with spec-name fallbacks
+  STARTER_MONTHLY: env('NEXT_PUBLIC_STRIPE_STARTER_MONTHLY'),
+  CREATOR_MONTHLY: env('NEXT_PUBLIC_STRIPE_CREATOR_MONTHLY'),
   BASIC_MONTHLY: env('NEXT_PUBLIC_STRIPE_BASIC_MONTHLY'),
   PRO_MONTHLY: env(
     'NEXT_PUBLIC_STRIPE_PRO_MONTHLY',
@@ -55,6 +61,8 @@ export const STRIPE_PRICE_IDS = {
   ),
 
   // Annual
+  STARTER_ANNUAL: env('NEXT_PUBLIC_STRIPE_STARTER_ANNUAL'),
+  CREATOR_ANNUAL: env('NEXT_PUBLIC_STRIPE_CREATOR_ANNUAL'),
   BASIC_ANNUAL: env('NEXT_PUBLIC_STRIPE_BASIC_ANNUAL'),
   PRO_ANNUAL: env('NEXT_PUBLIC_STRIPE_PRO_ANNUAL'),
   AGENCY_ANNUAL: env('NEXT_PUBLIC_STRIPE_AGENCY_ANNUAL'),
@@ -77,6 +85,7 @@ export const STRIPE_PRICE_IDS = {
   MID_BOOST: env('NEXT_PUBLIC_STRIPE_MID_BOOST'),
   SPRINT_BOOST: env('NEXT_PUBLIC_STRIPE_SPRINT_BOOST'),
   POWER_BOOST: env('NEXT_PUBLIC_STRIPE_POWER_BOOST'),
+  PRO_TOPUP: env('NEXT_PUBLIC_STRIPE_PRO_TOPUP'),
 
   // Sovereign one-time setup
   SOVEREIGN_SETUP: env(
@@ -85,13 +94,14 @@ export const STRIPE_PRICE_IDS = {
   ),
 } as const;
 
-export type ReloadBoost = 'light' | 'mid' | 'sprint' | 'power';
+export type ReloadBoost = 'light' | 'mid' | 'sprint' | 'power' | 'pro';
 
 const BOOST_TO_KEY: Record<ReloadBoost, keyof typeof STRIPE_PRICE_IDS> = {
   light: 'LIGHT_BOOST',
   mid: 'MID_BOOST',
   sprint: 'SPRINT_BOOST',
   power: 'POWER_BOOST',
+  pro: 'PRO_TOPUP',
 };
 
 export function normalizePriceInterval(value: unknown): PriceInterval {

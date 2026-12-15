@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback, Suspense } from 'react';
 import dynamic from 'next/dynamic';
+import { pickAutoModel, getAutoModelEnabled } from '@/lib/auto-model';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { hasCompletedOnboarding, markOnboardingComplete } from '@/lib/auth';
 import { getSafeSession } from '@/lib/supabaseSession';
@@ -314,7 +315,7 @@ function BuilderContent() {
               setPlatformOwnerBypass(data.platformOwnerBypass);
             }
             const savedLocal = localStorage.getItem('niskbuild_use_local_ollama') === 'true';
-            const sandbox = isSandboxTier(data.tier);
+            const sandbox = data.platformOwnerBypass !== true && isSandboxTier(data.tier);
             setUseLocalOllama(
               sandbox || (savedLocal && canUseLocalOllama(data.tier))
             );
@@ -331,7 +332,11 @@ function BuilderContent() {
         if (data?.tier) {
           setSubscriptionTier(data.tier);
           setSubscriptionStatus(data.status ?? 'inactive');
-          setProjectLimit(data.projectLimit ?? getProjectLimit(data.tier));
+          setProjectLimit(
+            data.platformOwnerBypass === true
+              ? 9999
+              : (data.projectLimit ?? getProjectLimit(data.tier))
+          );
           if (typeof data.platformOwnerBypass === 'boolean') {
             setPlatformOwnerBypass(data.platformOwnerBypass);
           }
@@ -1369,6 +1374,19 @@ function BuilderContent() {
       return;
     }
 
+    // Auto mode: choose the model from the prompt, plan and remaining credits.
+    let effectiveModelId = generationModelId;
+    if (getAutoModelEnabled() && !useLocalOllama) {
+      const pick = pickAutoModel(basePrompt, {
+        fullApp: outputMode === 'full-app',
+        tier: subscriptionTier,
+        bypass: platformOwnerBypass,
+        creditsRemaining: cloudCreditsRemaining,
+      });
+      effectiveModelId = pick.id;
+      setActivityLog((prev) => [...prev.slice(-48), pick.reason]);
+    }
+
     const placesContext = buildGooglePlacesPrompt(projectContext?.business);
     // User-visible / persisted prompt only — never the AI multi-page wrapper.
     const userFacingPrompt = extractUserPromptFromScoped(
@@ -1385,7 +1403,10 @@ function BuilderContent() {
     const isFullAppGen = outputMode === 'full-app';
 
     const pageIntent = !isFullAppGen ? detectAddPageIntent(basePrompt) : null;
-    if (pageIntent && isExportableCode(generatedCode)) {
+    const hasExportableIndex = projectFiles.some(
+      (f) => f.path === 'index.html' && isExportableCode(f.content || '')
+    );
+    if (pageIntent && (isExportableCode(generatedCode) || hasExportableIndex)) {
       const indexHtml =
         projectFiles.find((f) => f.path === 'index.html')?.content?.trim() || generatedCode;
       const added = addProjectPage(projectFiles, indexHtml, pageIntent.pageName);
@@ -1447,7 +1468,7 @@ function BuilderContent() {
     setIsGenerating(true);
     setStreamingCode('');
     setStreamingSteps([]);
-    setStreamingNarration(derivePromptNarrationFallback(effectivePrompt, narrationContext));
+    setStreamingNarration(derivePromptNarrationFallback(userFacingPrompt, narrationContext));
     setVisualEditHistory([]);
     setSelectedVisualElement(null);
     aiOriginalCodeRef.current = null;
@@ -1463,7 +1484,7 @@ function BuilderContent() {
     let lastProgressSource: LiveProgressSource = 'none';
 
     const session = await getSafeSession();
-    const sandbox = isSandboxTier(subscriptionTier);
+    const sandbox = !platformOwnerBypass && isSandboxTier(subscriptionTier);
     const onProductionHost =
       typeof window !== 'undefined' &&
       !['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -1478,7 +1499,7 @@ function BuilderContent() {
 
     if (useLocalPath) {
       setStatusMessage('🖥️ Generating via local Ollama...');
-      setStreamingNarration(derivePromptNarrationFallback(effectivePrompt, narrationContext));
+      setStreamingNarration(derivePromptNarrationFallback(userFacingPrompt, narrationContext));
       try {
         const localRes = await fetch('/api/generate', {
           method: 'POST',
@@ -1631,7 +1652,7 @@ function BuilderContent() {
         },
         {
           narrationContext,
-          modelId: generationModelId,
+          modelId: effectiveModelId,
           outputMode: isFullAppGen ? 'full-app' : 'simple',
         }
       );
@@ -1656,7 +1677,7 @@ function BuilderContent() {
       setStreamingNarration('');
       setStreamingSteps([]);
 
-      const selectedModelMeta = getGenerationModel(generationModelId);
+      const selectedModelMeta = getGenerationModel(effectiveModelId);
 
       if (error) {
         if (!code.trim()) {
@@ -1771,8 +1792,8 @@ function BuilderContent() {
         prompt: userFacingPrompt,
         outcome: 'failed',
         outcome_detail: 'Network error',
-        model_id: generationModelId,
-        model_label: getGenerationModel(generationModelId).shortLabel,
+        model_id: effectiveModelId,
+        model_label: getGenerationModel(effectiveModelId).shortLabel,
         credits_used: 0,
       });
     } finally {
@@ -1781,6 +1802,14 @@ function BuilderContent() {
       setStreamingNarration('');
       setStreamingSteps([]);
       setTimeout(() => setStatusMessage(''), 8000);
+      // Credits are charged server-side during the stream, so re-read the balance
+      // (otherwise the badge keeps showing the pre-build number until reload).
+      fetch('/api/billing/summary', { credentials: 'include' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d && typeof d.creditsRemaining === 'number') setCloudCreditsRemaining(d.creditsRemaining);
+        })
+        .catch(() => {});
     }
   };
 
@@ -2145,7 +2174,7 @@ function BuilderContent() {
       return;
     }
 
-    const sandbox = isSandboxTier(subscriptionTier);
+    const sandbox = !platformOwnerBypass && isSandboxTier(subscriptionTier);
     const limit = projectLimit || getProjectLimit(subscriptionTier);
     if (sandbox && savedProjects.length >= limit) {
       const upgrade = confirm(
@@ -2408,7 +2437,7 @@ function BuilderContent() {
 
         <button
         onClick={() => setShowWelcome(true)}
-        className="fixed bottom-4 right-4 z-40 w-10 h-10 rounded-full bg-nisk-card border border-nisk text-[var(--primary)] hover:border-[var(--primary)] shadow-lg transition-colors flex items-center justify-center text-sm font-bold"
+        className="hidden md:flex fixed bottom-4 right-20 z-40 w-10 h-10 rounded-full bg-nisk-card border border-nisk text-[var(--primary)] hover:border-[var(--primary)] shadow-lg transition-colors items-center justify-center text-sm font-bold"
         title="Help tour (? for shortcuts)"
         aria-label="Open help tour"
       >
@@ -2423,9 +2452,9 @@ function BuilderContent() {
         />
 
         <div className="flex-1 min-w-0 flex flex-col min-h-0 relative">
-        {isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit && (
-          <div className="shrink-0 bg-yellow-500/10 border-b border-yellow-500/30 p-3 text-center">
-            <p className="text-yellow-400 text-sm">
+        {!platformOwnerBypass && isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit && (
+          <div className="shrink-0 bg-[var(--copper-primary)]/10 border-b border-[var(--copper-primary)]/30 p-3 text-center">
+            <p className="text-[var(--copper-melt)] text-sm">
               Free tier limit: {savedProjects.length}/{projectLimit} project.{' '}
               <a href="/pricing" className="text-[var(--primary)] hover:underline ml-1">
                 Upgrade to Pro →
@@ -2594,7 +2623,7 @@ function BuilderContent() {
             if (subscriptionTier === 'pro') setShowProOllamaBanner(true);
             else router.push('/pricing');
           }}
-          isSandboxAtLimit={isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit}
+          isSandboxAtLimit={!platformOwnerBypass && isSandboxTier(subscriptionTier) && savedProjects.length >= projectLimit}
           canImportGooglePlaces={canGooglePlaces}
           canUseCompetitorIntel={canCompetitorIntel}
           canUseSocialProof={canSocialProof}

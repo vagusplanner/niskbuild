@@ -48,6 +48,8 @@ export type CompareRow = {
  */
 export const TIER_COMPARE_TAGLINES: Record<string, string> = {
   Sandbox: 'Try it free — no card, just a quick phone verification.',
+  Starter: 'Students and beginners — BYOK, 3 projects, badge on exports',
+  Creator: 'Side projects and first clients — clean exports at a lower price',
   Basic: 'Solo freelancers who need clean exports and PWA',
   'Pro Worker': 'Power users — BYOC, Places AI, games, and 4× credits',
   'Agency Studio': 'Studios shipping client work with native export and ticket support',
@@ -89,7 +91,8 @@ function formatTeamSeats(tierKey: string | null): CompareCell {
 
 function formatZip(tierKey: string | null): string {
   if (isSandboxTier(tierKey)) return 'Locked';
-  return canExportCleanZip(tierKey, ACTIVE) ? 'Clean ZIP' : '—';
+  if (canExportCleanZip(tierKey, ACTIVE)) return 'Clean ZIP';
+  return isPaidAndActive(tierKey, ACTIVE) ? 'ZIP + badge' : '—';
 }
 
 /** Support that is actually enforced: ticket portal (Pro+) or contact form. */

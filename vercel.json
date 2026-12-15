@@ -1,4 +1,7 @@
 {
+  "regions": [
+    "lhr1"
+  ],
   "functions": {
     "app/api/builder/[id]/deploy/route.ts": {
       "maxDuration": 300

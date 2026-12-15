@@ -202,7 +202,7 @@ export default function VersionHistoryPanel({
           <div>
             <h2 className="text-sm font-semibold text-white">Version History</h2>
             <p className="text-[10px] text-nisk-muted mt-0.5">
-              {projectId ? `${versions.length} saved version${versions.length !== 1 ? 's' : ''}` : 'Save project first'}
+              {projectId ? (loading ? 'Loading versions…' : `${versions.length} saved version${versions.length !== 1 ? 's' : ''}`) : 'Save project first'}
             </p>
           </div>
           <button

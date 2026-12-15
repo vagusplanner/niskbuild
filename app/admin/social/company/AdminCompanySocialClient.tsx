@@ -329,7 +329,7 @@ export default function AdminCompanySocialClient() {
       </div>
 
       {data.needsReminder && data.reminderMessage && (
-        <div className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+        <div className="mb-5 rounded-xl border border-[var(--copper-primary)]/40 bg-[var(--copper-primary)]/10 px-4 py-3 text-sm text-[var(--copper-melt)]">
           {data.reminderMessage}
         </div>
       )}
@@ -342,7 +342,7 @@ export default function AdminCompanySocialClient() {
       )}
 
       {pausedChannels.length > 0 && (
-        <div className="mb-5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-100">
+        <div className="mb-5 rounded-xl border border-[var(--copper-primary)]/40 bg-[var(--copper-primary)]/10 px-4 py-3 text-sm text-[var(--copper-melt)]">
           Queue paused in Buffer for:{' '}
           {pausedChannels.map((c) => c.displayName || c.name).join(', ')}. &quot;Add to queue&quot;
           will be blocked until you resume those queues — Publish now / Schedule still work.
@@ -393,7 +393,7 @@ export default function AdminCompanySocialClient() {
                   {c.displayName || c.name}{' '}
                   <span className="text-nisk-muted text-xs">({c.service})</span>
                   {c.isQueuePaused ? (
-                    <span className="ml-2 text-[10px] uppercase tracking-wide text-amber-300">
+                    <span className="ml-2 text-[10px] uppercase tracking-wide text-[var(--copper-melt)]">
                       queue paused
                     </span>
                   ) : null}
@@ -521,7 +521,7 @@ export default function AdminCompanySocialClient() {
                             </button>
                           </>
                         ) : (
-                          <span className="text-xs text-amber-200/90">No media yet</span>
+                          <span className="text-xs text-[var(--copper-melt)]">No media yet</span>
                         )}
                       </div>
                       {media.url && media.kind === 'image' ? (
@@ -533,7 +533,7 @@ export default function AdminCompanySocialClient() {
                         />
                       ) : null}
                       {igHint ? (
-                        <p className="text-xs text-amber-200">{igHint}</p>
+                        <p className="text-xs text-[var(--copper-melt)]">{igHint}</p>
                       ) : (
                         <p className="text-xs text-[var(--success)]">Ready for Buffer</p>
                       )}

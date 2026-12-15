@@ -1,6 +1,8 @@
 /** Canonical tier order (lowest → highest). Slug `free` = Sandbox. */
 export const TIER_ORDER = [
   'free',
+  'starter',
+  'creator',
   'basic',
   'pro',
   'agency',

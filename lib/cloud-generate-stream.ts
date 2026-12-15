@@ -1,7 +1,7 @@
 /** Client helper — read SSE from /api/cloud-generate/stream (narration + code) */
 
-export const CLOUD_GENERATE_STREAM_TIMEOUT_MS = 120_000;
-export const CLOUD_GENERATE_FULL_APP_TIMEOUT_MS = 180_000;
+export const CLOUD_GENERATE_STREAM_TIMEOUT_MS = 250_000;
+export const CLOUD_GENERATE_FULL_APP_TIMEOUT_MS = 250_000;
 
 export type CloudGenerateStreamCallbacks = {
   onNarration?: (accumulated: string, delta: string) => void;

@@ -5,10 +5,11 @@
 
 import { tierAtLeast, type TierSlug } from '@/lib/tier-rank';
 
-export type GenerationProvider = 'deepseek' | 'google' | 'anthropic' | 'openai';
+export type GenerationProvider = 'deepseek' | 'google' | 'anthropic' | 'openai' | 'xai';
 
 export type GenerationModelId =
   | 'deepseek-flash'
+  | 'grok-4.3'
   | 'gemini-3-flash'
   | 'claude-haiku-4.5'
   | 'claude-sonnet-5'
@@ -16,6 +17,7 @@ export type GenerationModelId =
   | 'gemini-3.1-pro'
   | 'claude-opus-5'
   | 'gpt-5.6-sol'
+  | 'grok-4.7'
   | 'gpt-6-astra';
 
 export type GenerationModel = {
@@ -46,6 +48,16 @@ export const GENERATION_MODELS: GenerationModel[] = [
     creditCost: 1,
     minTier: null,
     blurb: 'Default — fast coding baseline',
+  },
+  {
+    id: 'grok-4.3',
+    label: 'Grok 4.3',
+    shortLabel: 'Grok 4.3',
+    provider: 'xai',
+    apiModelId: 'grok-4.3',
+    creditCost: 2,
+    minTier: null,
+    blurb: 'xAI value reasoning model',
   },
   {
     id: 'gemini-3-flash',
@@ -96,6 +108,16 @@ export const GENERATION_MODELS: GenerationModel[] = [
     creditCost: 10,
     minTier: null,
     blurb: 'Google pro reasoning',
+  },
+  {
+    id: 'grok-4.7',
+    label: 'Grok 4.7',
+    shortLabel: 'Grok 4.7',
+    provider: 'xai',
+    apiModelId: 'grok-4.7',
+    creditCost: 5,
+    minTier: null,
+    blurb: 'xAI flagship — strong all-rounder',
   },
   {
     id: 'claude-opus-5',

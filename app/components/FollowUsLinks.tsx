@@ -30,10 +30,22 @@ function SocialIcon({ network, className }: { network: SocialNetwork; className?
         </svg>
       );
     case 'x':
-      // Kept for when href is set in lib/social-links.ts — not rendered while inactive.
+      // Shown only once href is set in lib/social-links.ts.
       return (
         <svg {...common}>
           <path d="M17.6 4h2.3l-5 5.7L21 20h-5.5l-3.6-4.7L7.2 20H4.9l5.4-6.1L3.4 4h5.6l3.2 4.3L17.6 4Zm-.8 14.4h1.3L7.7 5.5H6.3l10.5 12.9Z" />
+        </svg>
+      );
+    case 'tiktok':
+      return (
+        <svg {...common}>
+          <path d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v2.8a6.7 6.7 0 0 1-3.8-1.2v6.1a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v2.9a2.8 2.8 0 1 0 1.9 2.6V3h2.7Z" />
+        </svg>
+      );
+    case 'youtube':
+      return (
+        <svg {...common}>
+          <path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" />
         </svg>
       );
     default:
@@ -72,9 +84,9 @@ export default function FollowUsLinks({ className = '', compact = false }: Follo
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${link.label} (opens in a new tab)`}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--iron-mid)]/40 text-[var(--copper-melt)] transition-colors hover:border-[var(--copper-primary)]/45 hover:bg-[var(--copper-primary)]/10 hover:text-[var(--copper-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper-primary)]"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--iron-mid)]/40 text-[var(--copper-melt)] transition-colors hover:border-[var(--copper-primary)]/45 hover:bg-[var(--copper-primary)]/10 hover:text-[var(--copper-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper-primary)]"
             >
-              <SocialIcon network={link.id} className="h-4 w-4" />
+              <SocialIcon network={link.id} className="h-[18px] w-[18px]" />
             </a>
           </li>
         ))}

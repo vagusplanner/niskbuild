@@ -17,7 +17,7 @@ export default function SeoScoreBadge({ score }: { score: number | null | undefi
     color === 'green'
       ? 'border-[var(--success)]/50 text-[var(--success)] bg-[var(--success)]/10'
       : color === 'amber'
-        ? 'border-amber-400/50 text-amber-400 bg-amber-400/10'
+        ? 'border-[var(--copper-primary)]/50 text-[var(--copper-melt)] bg-[var(--copper-light)]/10'
         : 'border-[var(--error)]/50 text-[var(--error)] bg-[var(--error)]/10';
 
   return (

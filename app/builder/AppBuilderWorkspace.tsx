@@ -527,7 +527,7 @@ function AppBuilderWorkspaceInner({ appId, loginNextPath }: AppBuilderWorkspaceP
 
             <div className="shrink-0 flex-1 min-h-0 flex flex-col">
               {!canUseCloud && !useLocalOllama && (
-                <p className="px-4 pt-3 text-xs text-amber-600">
+                <p className="px-4 pt-3 text-xs text-[var(--copper-melt)]">
                   Cloud AI requires Pro.{' '}
                   <Link href="/pricing" className="underline">
                     Upgrade
@@ -628,7 +628,7 @@ function AppBuilderWorkspaceInner({ appId, loginNextPath }: AppBuilderWorkspaceP
           {previewReady && (
             <>
               {vpPreviewOffline && (
-                <div className="shrink-0 px-4 py-2 bg-amber-500/15 border-b border-amber-500/30 text-xs text-amber-200">
+                <div className="shrink-0 px-4 py-2 bg-[var(--copper-primary)]/15 border-b border-[var(--copper-primary)]/30 text-xs text-[var(--copper-melt)]">
                   Preview iframe points to <code className="font-mono">{previewUrlBase}</code> — not
                   reachable in production. Set <code className="font-mono">NEXT_PUBLIC_VAGUS_PLANNER_URL</code>{' '}
                   or use <strong>Deploy</strong> to publish your customized build.

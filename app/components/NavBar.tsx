@@ -9,7 +9,7 @@ import { openCommandPalette } from '@/lib/command-palette-events';
 import { openDocsPanel } from '@/lib/docs-panel-events';
 import { modKey } from '@/lib/keyboard';
 import NiskBuildLogo from './NiskBuildLogo';
-import LogoNavMenu from './LogoNavMenu';
+import NavMoreMenu from './NavMoreMenu';
 import UserAccountMenu from './UserAccountMenu';
 import ThemeToggle from './ThemeToggle';
 import { PRIMARY_NAV, type NavItem } from '@/lib/nav-config';
@@ -235,6 +235,13 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
   };
 
   const linkClass = (href: string) => {
+    if (floating) {
+      const flBase =
+        'px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors text-[var(--muted)] hover:text-white hover:bg-white/10';
+      return mounted && !href.includes('#') && isNavActive(href)
+        ? 'px-3.5 py-1.5 text-sm font-medium rounded-full bg-white/12 text-white'
+        : flBase;
+    }
     const base =
       'px-3 py-2 text-sm font-semibold transition-all border-2 border-transparent text-nisk-muted hover:text-[var(--copper-melt)] hover:border-[var(--copper-primary)]/40 hover:bg-[var(--surface)]';
     if (!mounted) return base;
@@ -254,23 +261,31 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
   };
 
   const isBuilder = variant === 'builder';
+  /** Public pages get the floating glass pill; signed-in app pages keep the classic bar. */
+  const floating = !isBuilder;
 
   return (
     <header
-      className={`z-50 shrink-0 glass-nav forge-plate brick-header-strip ${
-        isBuilder ? 'relative h-12' : 'fixed top-0 left-0 right-0 h-16'
-      }`}
+      className={
+        floating
+          ? 'fixed top-3 inset-x-0 z-50 px-3 sm:px-4 pointer-events-none'
+          : isBuilder
+            ? 'z-50 shrink-0 relative h-12 border-b border-[var(--copper-primary)]/25 bg-[linear-gradient(180deg,#1d1710,#15100b)] shadow-[0_1px_0_rgba(212,154,92,0.08)]'
+            : `z-50 shrink-0 glass-nav forge-plate brick-header-strip fixed top-0 left-0 right-0 h-16`
+      }
     >
-      <div className="h-full max-w-[1800px] mx-auto px-4 flex items-center justify-between gap-4">
-        {user ? (
-          <LogoNavMenu
-            href={homeHref}
-            overflowNav={overflowNav}
-            isNavActive={isNavActive}
-          />
-        ) : (
-          <NiskBuildLogo href="/landing-v2" variant="lockup" size="sm" />
-        )}
+      <div
+        className={
+          floating
+            ? 'pointer-events-auto nav-pill mx-auto max-w-6xl h-14 rounded-2xl px-3 sm:px-4 flex items-center justify-between gap-4'
+            : 'h-full max-w-[1800px] mx-auto px-4 flex items-center justify-between gap-4'
+        }
+      >
+        <NiskBuildLogo
+          href={user ? homeHref : '/landing-v2'}
+          variant="lockup"
+          size="sm"
+        />
 
         {!isBuilder && (
           <nav
@@ -282,6 +297,10 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
                 {item.label}
               </Link>
             ))}
+
+            {user && variant !== 'marketing' && (
+              <NavMoreMenu items={overflowNav} isNavActive={isNavActive} />
+            )}
 
             {isPlatformOwnerNav && variant !== 'marketing' && (
               <div className="relative ml-1 z-[60]">
@@ -329,10 +348,13 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
 
         {isBuilder && (
           <div className="hidden md:flex items-center gap-2 text-xs text-nisk-muted">
-            <span className="px-2.5 py-1 rounded-full bg-[var(--surface)] border border-nisk font-medium text-[var(--foreground)]">
+            <span className="px-2.5 py-1 rounded-full bg-[var(--copper-primary)]/15 border border-[var(--copper-primary)]/35 font-semibold text-[#e8c9a0]">
               Builder
             </span>
-            <span className="text-nisk-muted">⌘S save · ⌘B inspector · F fullscreen</span>
+            {user && !navRestricted && (
+              <NavMoreMenu items={overflowNav} isNavActive={isNavActive} />
+            )}
+            <span className="hidden xl:inline text-[#a89880]">⌘S save · ⌘B inspector · F fullscreen</span>
           </div>
         )}
 
@@ -397,9 +419,9 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
               )}
             </>
           )}
-          <ThemeToggle compact />
+          {!isBuilder && <ThemeToggle compact />}
           {variant === 'marketing' && !user && (
-            <Link href="/login" className="btn-ghost hidden sm:inline-flex text-sm">
+            <Link href="/login" className="nav-ghost hidden sm:inline-flex text-sm px-3 py-2">
               Sign In
             </Link>
           )}
@@ -413,11 +435,11 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
               restricted={navRestricted}
             />
           ) : variant === 'marketing' ? (
-            <Link href="/login" className="btn-primary text-sm px-4 py-2">
+            <Link href="/login" className="nav-cta text-sm px-4 py-2">
               Get Started
             </Link>
           ) : (
-            <Link href="/login" className="btn-primary text-sm px-4 py-2">
+            <Link href="/login" className="nav-cta text-sm px-4 py-2">
               Sign In
             </Link>
           )}
@@ -436,7 +458,13 @@ export default function NavBar({ variant = 'app' }: NavBarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[var(--border)] glass-nav px-4 py-3 flex flex-col gap-0.5">
+        <div
+          className={
+            floating
+              ? 'lg:hidden pointer-events-auto nav-pill mx-auto max-w-6xl mt-2 rounded-2xl px-3 py-3 flex flex-col gap-0.5'
+              : 'lg:hidden border-t border-[var(--border)] glass-nav px-4 py-3 flex flex-col gap-0.5'
+          }
+        >
           {navRestricted && user && variant !== 'marketing' && (
             <p className="px-3 py-2 mb-2 text-xs text-nisk-muted border-b border-[var(--border)]">
               Verify your phone or complete checkout to unlock the full app.

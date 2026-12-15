@@ -94,13 +94,13 @@ export default function AcceptInvitePage() {
           <p className="text-sm text-red-300">This invite link is invalid or no longer exists.</p>
         )}
         {!loading && preview?.status === 'expired' && (
-          <p className="text-sm text-amber-200">
+          <p className="text-sm text-[var(--copper-melt)]">
             This invite{preview.orgName ? ` for ${preview.orgName}` : ''} has expired. Ask your
             team admin to send a new one.
           </p>
         )}
         {!loading && preview?.status === 'revoked' && (
-          <p className="text-sm text-amber-200">
+          <p className="text-sm text-[var(--copper-melt)]">
             This invite{preview.orgName ? ` for ${preview.orgName}` : ''} was revoked.
           </p>
         )}
@@ -152,7 +152,7 @@ export default function AcceptInvitePage() {
             )}
 
             {signedIn && !emailMatches && (
-              <div className="space-y-2 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-amber-100">
+              <div className="space-y-2 rounded-lg border border-[var(--copper-primary)]/30 bg-[var(--copper-primary)]/10 p-3 text-[var(--copper-melt)]">
                 <p>
                   You are signed in as <span className="font-mono">{sessionEmail}</span>, but this
                   invite is for <span className="font-mono">{preview.email}</span>.

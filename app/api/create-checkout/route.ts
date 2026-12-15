@@ -4,7 +4,7 @@ import { captureApiException } from '@/lib/api-error';
 import { guardApiRequest } from '@/lib/api-auth';
 import { getAuthenticatedProfile } from '@/lib/server-profile';
 import { createClient } from '@/lib/supabase/server';
-import { getReloadPack } from '@/lib/reload-packs';
+import { getReloadPack, canBuyPack } from '@/lib/reload-packs';
 import { isPaidAndActive, resolveProductGatingBypass } from '@/lib/tier-access-server';
 import { checkoutBlockedForComplimentaryAccess } from '@/lib/checkout-access-block';
 import {
@@ -16,15 +16,17 @@ import {
   type ReloadBoost,
 } from '@/lib/stripe-price-ids';
 import { PACK_ID_TO_BOOST } from '@/lib/reload-packs';
+import { launchPromoApplies } from '@/lib/launch-promo';
 
 const BOOST_TO_PACK_ID: Record<ReloadBoost, string> = {
   light: 'boost_100',
   mid: 'boost_250',
   sprint: 'boost_500',
   power: 'boost_1000',
+  pro: 'pro_topup',
 };
 
-const VALID_BOOSTS = new Set<ReloadBoost>(['light', 'mid', 'sprint', 'power']);
+const VALID_BOOSTS = new Set<ReloadBoost>(['light', 'mid', 'sprint', 'power', 'pro']);
 
 function resolveBoostType(boostType?: unknown, packId?: unknown): ReloadBoost | null {
   if (typeof packId === 'string' && PACK_ID_TO_BOOST[packId]) {
@@ -126,6 +128,13 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      if (!ownerBypass && !canBuyPack(subProfile?.subscription_tier, pack.id)) {
+        return NextResponse.json(
+          { error: 'This top-up pack is not available on your plan. Upgrade your plan for more credits.' },
+          { status: 403 }
+        );
+      }
+
       const credits = pack?.credits ?? 0;
       const lineItem: Stripe.Checkout.SessionCreateParams.LineItem = priceId
         ? { price: priceId, quantity: 1 }
@@ -201,6 +210,31 @@ export async function POST(request: NextRequest) {
     };
 
     const discountPercent = profile?.admin_discount_percent ?? 0;
+
+    // Launch offer: Stripe coupon (30% off, 3 months, max 200 uses, redeem-by 31 Jan 2027).
+    // Never stacks with an admin support discount, never on annual, first-time customers only.
+    const launchCouponId = process.env.LAUNCH_PROMO_COUPON_ID?.trim();
+    if (
+      launchCouponId &&
+      launchPromoApplies({
+        tier,
+        interval,
+        hasPriorCustomer: Boolean(profile?.stripe_customer_id?.trim()),
+        hasAdminDiscount: discountPercent > 0,
+      })
+    ) {
+      sessionParams.discounts = [{ coupon: launchCouponId }];
+    }
+
+    // VAT: switch on only after Stripe Tax is set up and prices are tax-exclusive.
+    if (process.env.STRIPE_AUTOMATIC_TAX === '1') {
+      sessionParams.automatic_tax = { enabled: true };
+      sessionParams.billing_address_collection = 'required';
+      if (sessionParams.customer) {
+        sessionParams.customer_update = { address: 'auto', name: 'auto' };
+      }
+    }
+
     if (discountPercent > 0 && discountPercent <= 100) {
       const coupon = await stripe.coupons.create({
         percent_off: discountPercent,

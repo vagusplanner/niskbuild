@@ -174,46 +174,6 @@ export default function PromptBar({
   const toolbar = (
     <div className="flex items-center gap-2 flex-wrap px-3 py-2 border-t border-[var(--border)]/60 bg-[var(--surface)]/50 relative z-[1] shrink-0">
       {attachMenu}
-      {isCursor && onGenerationModelChange && !useLocalOllama && (
-        <GenerationModelPicker
-          value={generationModelId}
-          onChange={onGenerationModelChange}
-          tier={subscriptionTier}
-          platformOwnerBypass={platformOwnerBypass}
-          disabled={isGenerating}
-          onUpgrade={onProviderUpgrade}
-        />
-      )}
-      {isCursor &&
-        typeof cloudCreditsRemaining === 'number' &&
-        (cloudCreditsRemaining > 0 || cloudCreditsAllowance > 0) && (
-          <span
-            className="text-[10px] tabular-nums text-[var(--copper-melt)] px-1.5 py-0.5 rounded-md border border-[var(--border)]/80 bg-[var(--code-bg)]"
-            title="Cloud credits remaining"
-          >
-            {formatCreditsRemainingLabel(cloudCreditsRemaining, cloudCreditsAllowance)}
-          </span>
-        )}
-      {isCursor && onUseLocalOllamaChange && onProviderUpgrade && (
-        <AiProviderSelector
-          tier={subscriptionTier}
-          status={subscriptionStatus}
-          useLocalOllama={useLocalOllama}
-          onUseLocalOllamaChange={onUseLocalOllamaChange}
-          onUpgrade={onProviderUpgrade}
-        />
-      )}
-      {onPlanModeChange && (
-        <label className="flex items-center gap-1.5 cursor-pointer">
-          <input
-            type="checkbox"
-            checked={planMode}
-            onChange={(e) => onPlanModeChange(e.target.checked)}
-            className="rounded border-nisk scale-90 accent-[var(--copper-primary)]"
-          />
-          <span className="text-xs text-nisk-muted">Plan</span>
-        </label>
-      )}
       {onOutputModeChange && (
         <div
           className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--code-bg)] p-0.5"
@@ -251,6 +211,56 @@ export default function PromptBar({
           </button>
         </div>
       )}
+      {isCursor && onGenerationModelChange && !useLocalOllama && (
+        <GenerationModelPicker
+          value={generationModelId}
+          onChange={onGenerationModelChange}
+          tier={subscriptionTier}
+          platformOwnerBypass={platformOwnerBypass}
+          disabled={isGenerating}
+          onUpgrade={onProviderUpgrade}
+        />
+      )}
+      {isCursor && platformOwnerBypass && (
+        <span
+          className="text-[10px] px-1.5 py-0.5 rounded-md border border-[var(--copper-primary)]/40 bg-[var(--copper-primary)]/10 text-[var(--copper-melt)]"
+          title="Platform owner: no credit limit"
+        >
+          Unlimited
+        </span>
+      )}
+      {isCursor &&
+        !platformOwnerBypass &&
+        typeof cloudCreditsRemaining === 'number' &&
+        (cloudCreditsRemaining > 0 || cloudCreditsAllowance > 0) && (
+          <span
+            className="text-[10px] tabular-nums text-[var(--copper-melt)] px-1.5 py-0.5 rounded-md border border-[var(--border)]/80 bg-[var(--code-bg)]"
+            title="Cloud credits remaining"
+          >
+            {formatCreditsRemainingLabel(cloudCreditsRemaining, cloudCreditsAllowance)}
+          </span>
+        )}
+      {isCursor && onUseLocalOllamaChange && onProviderUpgrade && (
+        <AiProviderSelector
+          tier={subscriptionTier}
+          status={subscriptionStatus}
+          useLocalOllama={useLocalOllama}
+          onUseLocalOllamaChange={onUseLocalOllamaChange}
+          onUpgrade={onProviderUpgrade}
+          platformOwnerBypass={platformOwnerBypass}
+        />
+      )}
+      {onPlanModeChange && (
+        <label className="flex items-center gap-1.5 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={planMode}
+            onChange={(e) => onPlanModeChange(e.target.checked)}
+            className="rounded border-nisk scale-90 accent-[var(--copper-primary)]"
+          />
+          <span className="text-xs text-nisk-muted">Plan</span>
+        </label>
+      )}
       {onPromptAutosaveChange && (
         <label
           className="flex items-center gap-1.5 cursor-pointer"
@@ -262,7 +272,7 @@ export default function PromptBar({
             onChange={(e) => onPromptAutosaveChange(e.target.checked)}
             className="rounded border-nisk scale-90 accent-[var(--copper-primary)]"
           />
-          <span className="text-xs text-nisk-muted">Save prompt draft</span>
+          <span className="text-xs text-nisk-muted">Save draft</span>
         </label>
       )}
       <button

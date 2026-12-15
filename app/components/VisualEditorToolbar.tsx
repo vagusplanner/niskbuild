@@ -63,7 +63,7 @@ export default function VisualEditorToolbar({
             onClick={onToggleMobilePreview}
             className={`px-3 py-1.5 rounded-lg text-xs transition-colors ${
               mobilePreview
-                ? 'bg-purple-600/90 text-white'
+                ? 'bg-[var(--copper-primary)] text-white'
                 : 'bg-nisk border border-nisk text-gray-300 hover:text-white'
             }`}
           >

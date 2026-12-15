@@ -122,7 +122,7 @@ export default function AdminRevenueClient() {
       ]}
     >
       {!data.stripeConnected && (
-        <p className="mb-4 text-sm text-amber-400/90 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">
+        <p className="mb-4 text-sm text-[var(--copper-melt)] bg-[var(--copper-primary)]/10 border border-[var(--copper-primary)]/30 rounded-lg px-3 py-2">
           STRIPE_SECRET_KEY not set — MRR uses tier estimates. Add Stripe key for live subscription data.
         </p>
       )}

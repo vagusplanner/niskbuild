@@ -131,6 +131,8 @@ function mapBusinessTypeToKind(businessType?: string): string | undefined {
 
 function detectSiteKind(text: string): string | undefined {
   const t = text.toLowerCase();
+  // Salon / barber first: their copy (appointments, bookings, services) must not read as medical.
+  if (/barber|salon|hair ?(cut|dresser|stylist)|beauty|nail bar|tattoo/.test(t)) return 'booking';
   if (/medical|clinic|doctor|dental|patient|healthcare|hospital|physician/.test(t)) return 'medical';
   if (/restaurant|menu|cafe|food|dining|bakery/.test(t)) return 'restaurant';
   if (/shop|store|cart|ecommerce|product|checkout|retail/.test(t)) return 'ecommerce';
@@ -210,6 +212,15 @@ export function buildContextualSuggestions(ctx: SuggestionContext, max = 4): str
 
   suggestions.push(
     `Improve the ${label} page — keep the same design system and navigation`
+  );
+  suggestions.push(
+    `Make the ${label} page mobile-first: larger tap targets, readable type, no horizontal scroll`
+  );
+  suggestions.push(
+    'Add SEO basics: page titles, meta descriptions, Open Graph image and a sitemap'
+  );
+  suggestions.push(
+    'Add trust signals: testimonials, logos, guarantees and a clear call-to-action above the fold'
   );
 
   if (subjectName && siteKind) {

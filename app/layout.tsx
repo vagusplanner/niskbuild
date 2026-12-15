@@ -6,10 +6,11 @@ import DocsQuickPanel from "./components/DocsQuickPanel";
 import GlobalKeyboardShortcuts from "./components/GlobalKeyboardShortcuts";
 import KeyboardShortcutsModal from "./components/KeyboardShortcutsModal";
 import SessionHeartbeat from "./components/SessionHeartbeat";
+import ReferralCapture from "./components/ReferralCapture";
 import SentryErrorBoundary from "./components/SentryErrorBoundary";
 import UmamiAnalytics from "./components/UmamiAnalytics";
 import { ThemeProvider } from "./components/ThemeProvider";
-import { THEME_STORAGE_KEY } from "@/lib/theme";
+import { PARCHMENT_PATH_PREFIXES, THEME_STORAGE_KEY } from "@/lib/theme";
 import { BRAND_COLORS } from "@/lib/brand-colors";
 import { isSuperEduc8Request } from "@/lib/supereduc8-request";
 import { getSuperEduc8Origin } from "@/lib/supereduc8-host";
@@ -149,7 +150,7 @@ export default function RootLayout({
             NiskBuild /favicon.ico here — it overrides SuperEduc8 on shared hosts. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.setAttribute('data-theme','light');document.documentElement.style.colorScheme='light';localStorage.setItem(${JSON.stringify(THEME_STORAGE_KEY)},'light');}catch(e){}})();`,
+            __html: `(function(){try{document.documentElement.setAttribute('data-theme','light');document.documentElement.style.colorScheme='light';localStorage.setItem(${JSON.stringify(THEME_STORAGE_KEY)},'light');var p=location.pathname,pp=${JSON.stringify(PARCHMENT_PATH_PREFIXES)};var ok=pp.some(function(x){return p===x||p.indexOf(x+'/')===0;});if(ok&&localStorage.getItem('nb:appearance')!=='dark'){document.documentElement.setAttribute('data-appearance','parchment');}}catch(e){}})();`,
           }}
         />
       </head>
@@ -160,6 +161,7 @@ export default function RootLayout({
           <GlobalKeyboardShortcuts />
           <KeyboardShortcutsModal />
           <SessionHeartbeat />
+          <ReferralCapture />
           <CheckoutHeadGuard />
           <UmamiAnalytics />
           <SentryErrorBoundary>{children}</SentryErrorBoundary>

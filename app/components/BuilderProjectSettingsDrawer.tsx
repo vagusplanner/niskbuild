@@ -225,7 +225,7 @@ export default function BuilderProjectSettingsDrawer({
                 </pre>
               ) : (
                 <p className="text-sm text-nisk-muted text-center mt-8">
-                  Generate an app to see its blueprint structure here.
+                  No blueprint for this project yet. One is created when you generate a brand-new app (it is skipped for page edits and failed builds).
                 </p>
               )}
             </div>

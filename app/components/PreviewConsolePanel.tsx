@@ -20,7 +20,7 @@ const FILTERS: { id: FilterLevel; label: string }[] = [
 
 function levelClass(level: PreviewConsoleLevel): string {
   if (level === 'error') return 'text-red-400';
-  if (level === 'warn') return 'text-amber-400';
+  if (level === 'warn') return 'text-[var(--copper-melt)]';
   return 'text-nisk-muted';
 }
 

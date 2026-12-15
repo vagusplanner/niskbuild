@@ -222,7 +222,7 @@ function DashboardContent() {
   return (
     <div className="max-w-5xl mx-auto py-8">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[var(--foreground)]">Dashboard</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--foreground)]">Dashboard</h1>
         <p className="text-nisk-muted text-sm mt-1">{user.email}</p>
         {checkoutBanner && (
           <p
@@ -230,7 +230,7 @@ function DashboardContent() {
               checkoutBanner.kind === 'success'
                 ? 'text-[var(--success)] bg-[var(--success)]/10 border-[var(--success)]/30'
                 : checkoutBanner.kind === 'pending'
-                  ? 'text-amber-200 bg-amber-500/10 border-amber-500/30'
+                  ? 'text-[var(--copper-melt)] bg-[var(--copper-primary)]/10 border-[var(--copper-primary)]/30'
                   : 'text-nisk-muted bg-[var(--surface)] border-[var(--border)]'
             }`}
           >
@@ -243,7 +243,7 @@ function DashboardContent() {
               ssoBanner.kind === 'success'
                 ? 'text-[var(--success)] bg-[var(--success)]/10 border-[var(--success)]/30'
                 : ssoBanner.kind === 'warn'
-                  ? 'text-amber-200 bg-amber-500/10 border-amber-500/30'
+                  ? 'text-[var(--copper-melt)] bg-[var(--copper-primary)]/10 border-[var(--copper-primary)]/30'
                   : 'text-nisk-muted bg-[var(--surface)] border-[var(--border)]'
             }`}
           >
@@ -253,7 +253,7 @@ function DashboardContent() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
-        <div className="brick-card-top rounded-xl border border-[var(--border)] bg-[var(--code-bg)] p-4">
+        <div className="rounded-2xl border border-[var(--copper-primary)]/20 bg-gradient-to-b from-[var(--copper-primary)]/10 to-[var(--code-bg)] p-4 shadow-sm">
           <p className="text-[10px] uppercase tracking-wider text-nisk-muted">AI generations</p>
           <p className="text-xl font-bold text-[var(--code-keyword)] mt-1">
             {generationsUsed}
@@ -263,16 +263,16 @@ function DashboardContent() {
           </p>
           <p className="text-[10px] text-nisk-muted mt-1">This billing period</p>
         </div>
-        <div className="brick-card-top rounded-xl border border-[var(--border)] bg-[var(--code-bg)] p-4">
+        <div className="rounded-2xl border border-[var(--copper-primary)]/20 bg-gradient-to-b from-[var(--copper-primary)]/10 to-[var(--code-bg)] p-4 shadow-sm">
           <p className="text-[10px] uppercase tracking-wider text-nisk-muted">Active projects</p>
           <p className="text-xl font-bold text-[var(--foreground)] mt-1">{projects.length}</p>
         </div>
-        <div className="brick-card-top rounded-xl border border-[var(--border)] bg-[var(--code-bg)] p-4">
+        <div className="rounded-2xl border border-[var(--copper-primary)]/20 bg-gradient-to-b from-[var(--copper-primary)]/10 to-[var(--code-bg)] p-4 shadow-sm">
           <p className="text-[10px] uppercase tracking-wider text-nisk-muted">Deployed</p>
           <p className="text-xl font-bold text-[var(--foreground)] mt-1">{deployedCount}</p>
           <p className="text-[10px] text-nisk-muted mt-1">Live preview links</p>
         </div>
-        <div className="brick-card-top rounded-xl border border-[var(--border)] bg-[var(--code-bg)] p-4">
+        <div className="rounded-2xl border border-[var(--copper-primary)]/20 bg-gradient-to-b from-[var(--copper-primary)]/10 to-[var(--code-bg)] p-4 shadow-sm">
           <p className="text-[10px] uppercase tracking-wider text-nisk-muted">Plan resets</p>
           <p className="text-xl font-bold text-[var(--copper-melt)] mt-1">
             {billing?.daysUntilReset != null ? `${billing.daysUntilReset}d` : '—'}
@@ -317,7 +317,7 @@ function DashboardContent() {
                 key={project.id}
                 href="/builder"
                 onClick={() => localStorage.setItem('niskbuild_load_project_id', project.id)}
-                className="group brick-card-top rounded-xl border border-[var(--border)] bg-[var(--card-bg)] p-4 hover:border-[var(--copper-primary)]/40 transition-all"
+                className="group rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-4 hover:border-[var(--copper-primary)]/50 hover:-translate-y-0.5 hover:shadow-lg transition-all"
               >
                 <div className="flex items-start gap-3">
                   <span className="text-2xl">{projectIcon(project.title)}</span>

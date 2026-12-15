@@ -61,7 +61,7 @@ export function LocalOllamaLockedCard({ tier }: { tier: string }) {
             href="/pricing"
             className="text-[var(--accent-cyan)] hover:underline font-medium text-sm"
           >
-            Upgrade to Agency →
+            See plans →
           </Link>
         </div>
       </div>
@@ -82,7 +82,7 @@ export function BuilderOllamaLockedHint({ onUpgradeClick }: { onUpgradeClick: ()
         <span className="text-[10px] shrink-0 mt-0.5">🔒</span>
         <span className="text-[10px] leading-snug text-gray-400">
           Connect Local Ollama
-          <span className="block text-nisk-muted mt-0.5">Agency plan required</span>
+          <span className="block text-nisk-muted mt-0.5">Pro Worker plan or above required</span>
         </span>
       </button>
     </div>

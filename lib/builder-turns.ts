@@ -53,7 +53,7 @@ export function outcomeToneClass(outcome: BuilderTurnOutcome): string {
     case 'edited':
       return 'text-[var(--copper-melt)]';
     case 'interrupted':
-      return 'text-amber-400';
+      return 'text-[var(--copper-melt)]';
     case 'failed':
       return 'text-[var(--error)]';
   }

@@ -70,6 +70,46 @@
   --brick-pattern-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='28' viewBox='0 0 64 28'%3E%3Crect width='30' height='11' x='1' y='1' rx='1' fill='%239a6530'/%3E%3Crect width='30' height='11' x='33' y='1' rx='1' fill='%238a5528'/%3E%3Crect width='30' height='2' x='1' y='1' fill='%23d49a5c' opacity='.38'/%3E%3Crect width='30' height='2' x='33' y='1' fill='%23d49a5c' opacity='.28'/%3E%3Crect width='64' height='2' x='0' y='12' fill='%2312100e' opacity='.52'/%3E%3Crect width='30' height='11' x='17' y='15' rx='1' fill='%239a6530'/%3E%3Crect width='30' height='11' x='49' y='15' rx='1' fill='%238a5528'/%3E%3Crect width='14' height='11' x='-15' y='15' rx='1' fill='%238a5528'/%3E%3Crect width='30' height='2' x='17' y='15' fill='%23d49a5c' opacity='.32'/%3E%3C/svg%3E");
 }
 
+/* Parchment: warm off-white public-page theme (landing, pricing). Copper brand accents kept.
+   Apply by adding class "theme-parchment" to a page wrapper; builder and dashboard stay dark. */
+.theme-parchment,
+html[data-appearance="parchment"] {
+  --background: #f7f2ea;
+  --background-gradient: linear-gradient(160deg, #fbf8f2 0%, #f7f2ea 50%, #f1e9dc 100%);
+  --foreground: #2b2118;
+  --nisk-color: #2b2118;
+  --primary: #9a5a1e;
+  --primary-hover: #7e4817;
+  --secondary: #efe6d8;
+  --secondary-hover: #e6dac7;
+  --tagline-color: #9a5a1e;
+  --tagline: #9a5a1e;
+  --border: rgba(143, 90, 40, 0.24);
+  --card-bg: #fffdf9;
+  --surface: #fffdf9;
+  --surface-elevated: #ffffff;
+  --glass-bg: rgba(255, 253, 249, 0.92);
+  --nav-bg: rgba(251, 248, 242, 0.96);
+  --overlay: rgba(43, 33, 24, 0.45);
+  --muted: #6f6253;
+  --placeholder: #8a7d6e;
+  --dot-grid: rgba(143, 90, 40, 0.07);
+  --scrollbar-track: #efe6d8;
+  --scrollbar-thumb: #cdbba3;
+  --selection-fg: #2b2118;
+  --iron-dark: #eadfce;
+  --iron-mid: #f6efe3;
+  --iron-light: #efe6d8;
+  --iron-surface: #e6dac7;
+  --copper-melt: #9a5a1e;
+  --copper-light: #9a5a1e;
+  background-color: var(--background);
+  color: var(--foreground);
+  --code-bg: #f3ebdd;
+  --bg-base: #f7f2ea;
+  --foreground: #2b2118;
+}
+
 body {
   background-color: var(--background);
   background-image:
@@ -496,13 +536,16 @@ pre, code {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
+  padding: 0.5rem 0 0.75rem;
+  scroll-padding-bottom: 1rem;
 }
 
 .builder-prompt-dock {
   flex-shrink: 0;
   /* Activity + chips live above the dock now — modest floor so Generate stays visible */
-  min-height: 148px;
+  min-height: 160px;
   max-height: none;
+  padding-top: 0.25rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -541,6 +584,10 @@ pre, code {
   color: var(--foreground) !important;
 }
 .hover\:text-white:hover {
+  color: var(--foreground) !important;
+}
+.text-gray-100,
+.text-gray-200 {
   color: var(--foreground) !important;
 }
 .text-gray-300,
@@ -633,4 +680,177 @@ pre, code {
   [data-builder-shell] .builder-prompt-dock {
     padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* ==========================================================================
+   Public-site "forge" design layer (landing, pricing nav).
+   Keeps the copper/iron brand palette; adds dark contrast bands, a floating
+   glass nav pill and glow accents. Builder and dashboard are not affected.
+   ========================================================================== */
+
+/* Dark band inside a light (parchment) page: re-applies the iron palette. */
+.theme-forge {
+  --background: #14100c;
+  --foreground: #f1e7d3;
+  --nisk-color: #f4ead8;
+  --muted: #b3a590;
+  --primary: #e0a766;
+  --primary-hover: #c98d4c;
+  --secondary: rgba(255, 255, 255, 0.07);
+  --secondary-hover: rgba(255, 255, 255, 0.13);
+  --border: rgba(212, 154, 92, 0.24);
+  --card-bg: rgba(255, 255, 255, 0.045);
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-elevated: rgba(255, 255, 255, 0.1);
+  --iron-dark: #1a1511;
+  --iron-mid: #231c16;
+  --iron-light: #2c241c;
+  --iron-surface: #352b22;
+  --copper-melt: #e6b06e;
+  --copper-light: #f0c288;
+  --copper-glow: rgba(212, 140, 60, 0.22);
+  --placeholder: #8f8068;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(196, 122, 52, 0.28), transparent 60%),
+    linear-gradient(180deg, #17120d 0%, #110d09 100%);
+  color: var(--foreground);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Fine engineering grid, faded toward the edges. */
+.forge-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(212, 154, 92, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 154, 92, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 25%, transparent 78%);
+}
+
+.text-gradient-forge {
+  background: linear-gradient(95deg, #ffd9a0 0%, #e8a458 40%, #ffcf8f 75%, #f0b574 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Floating glass navigation pill (public pages). Always dark for contrast. */
+.nav-pill {
+  --nisk-color: #f4ead8;
+  --foreground: #f4ead8;
+  --muted: #c2b49f;
+  --border: rgba(212, 154, 92, 0.26);
+  --surface: rgba(255, 255, 255, 0.07);
+  --surface-elevated: rgba(255, 255, 255, 0.12);
+  --card-bg: #1e1914;
+  --copper-melt: #ebb677;
+  --primary: #ebb677;
+  background: linear-gradient(180deg, rgba(34, 27, 20, 0.97), rgba(20, 15, 11, 0.96));
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(212, 154, 92, 0.3);
+  box-shadow:
+    0 14px 44px -14px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #f4ead8;
+}
+
+/* Glow card used on dark bands. */
+.forge-card {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(212, 154, 92, 0.22);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.forge-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(230, 176, 110, 0.55);
+  box-shadow: 0 30px 70px -26px rgba(196, 122, 52, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-card, .forge-card:hover { transition: none; transform: none; }
+}
+
+/* Calm nav buttons inside the dark pill: tinted copper, no glossy gradient. */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #f4dfc0 !important;
+  background: rgba(184, 115, 51, 0.22);
+  border: 1px solid rgba(212, 154, 92, 0.45);
+  transition: background 0.2s, border-color 0.2s;
+}
+.nav-cta:hover {
+  background: rgba(184, 115, 51, 0.38);
+  border-color: rgba(235, 182, 119, 0.7);
+}
+.nav-ghost {
+  border-radius: 0.75rem;
+  color: #d8c8ae;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-ghost:hover {
+  color: #f4ead8;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Off-white app mode: same tokens as the pricing page. */
+html[data-appearance="parchment"] body {
+  background-color: #f7f2ea;
+  color: #2b2118;
+}
+html[data-appearance="parchment"] .nav-pill,
+html[data-appearance="parchment"] .theme-forge {
+  /* keep the dark glass pill and dark bands exactly like the landing page */
+  color-scheme: dark;
+}
+
+/* Builder two-tone: dark rail/header/chat, off-white preview column (same tokens as pricing). */
+[data-builder-shell] .builder-preview-panel.theme-parchment,
+[data-builder-shell] .builder-chat-panel.theme-parchment {
+  --background: #f7f2ea;
+  --background-gradient: linear-gradient(160deg, #fbf8f2 0%, #f7f2ea 50%, #f1e9dc 100%);
+  --foreground: #2b2118;
+  --card-bg: #fffdf9;
+  --surface: #fffdf9;
+  --surface-elevated: #ffffff;
+  --glass-bg: rgba(255, 253, 249, 0.92);
+  --border: rgba(143, 90, 40, 0.24);
+  --muted: #6f6253;
+  --copper-melt: #9a5a1e;
+  --copper-light: #9a5a1e;
+  --iron-surface: #ece2d2;
+}
+[data-builder-shell] .builder-preview-panel.theme-parchment .builder-preview-canvas {
+  background-color: #efe6d8;
+  background-image: radial-gradient(circle at 1px 1px, rgba(143, 90, 40, 0.14) 1px, transparent 0);
+}
+[data-builder-shell] .builder-preview-panel.theme-parchment .builder-canvas-header {
+  background: linear-gradient(180deg, #fffdf9 0%, #f6efe3 100%);
+  box-shadow: 0 1px 0 rgba(143, 90, 40, 0.18);
+}
+
+/* Chat column: off-white card with a soft warm dock so the dark frame stays only on the bars/rail. */
+[data-builder-shell] .builder-chat-panel.theme-parchment {
+  background-color: #fffdf9;
+  box-shadow: 2px 0 18px rgba(143, 90, 40, 0.1);
+}
+[data-builder-shell] .builder-chat-panel.theme-parchment .builder-prompt-dock {
+  background: linear-gradient(180deg, #fffdf9 0%, #f6efe3 100%);
+  box-shadow: 0 -4px 20px rgba(143, 90, 40, 0.08);
+}
+[data-builder-shell] .builder-chat-panel.theme-parchment textarea {
+  background-color: #ffffff;
+  color: #2b2118;
 }

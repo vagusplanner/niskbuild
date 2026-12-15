@@ -181,7 +181,7 @@ export default function CustomDomainSettingsPanel() {
           only becomes Active once both the traffic DNS record and Vercel readiness are confirmed.
         </p>
         {!meta?.vercelConfigured && (
-          <p className="text-xs text-amber-200/90 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+          <p className="text-xs text-[var(--copper-melt)] rounded-lg border border-[var(--copper-primary)]/30 bg-[var(--copper-primary)]/10 px-3 py-2">
             Automatic Vercel SSL attach is not configured on this deployment yet. After ownership
             verifies, a platform admin may still need to add the domain in the Vercel project for
             certificates.

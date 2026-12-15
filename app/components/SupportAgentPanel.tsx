@@ -99,7 +99,7 @@ export default function SupportAgentPanel() {
           >
             <p className="whitespace-pre-wrap">{m.content}</p>
             {m.pendingAdmin && (
-              <p className="text-[10px] text-amber-400/90 mt-2 font-medium">
+              <p className="text-[10px] text-[var(--copper-melt)] mt-2 font-medium">
                 ⏳ Awaiting admin confirmation
                 {m.ticketId ? ` · ticket ${m.ticketId.slice(0, 8)}` : ''}
               </p>

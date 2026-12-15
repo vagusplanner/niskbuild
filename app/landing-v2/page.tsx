@@ -11,6 +11,7 @@ import ContactForm from '@/app/components/ContactForm';
 import { FOOTER_LINKS } from '@/lib/landing-nav';
 import FollowUsLinks from '@/app/components/FollowUsLinks';
 import { PRICING_FAQ, PRICING_TIERS } from '@/lib/pricing-tiers';
+import { LAUNCH_PROMO, isLaunchPromoOpen } from '@/lib/launch-promo';
 
 const COMPARISON_ROWS = [
   {
@@ -54,24 +55,24 @@ const PROOF_CARDS = [
   {
     prompt: 'medical/dental clinic',
     label: 'Clinical',
-    src: '/images/proof/medical-clinic.png',
+    src: '/images/proof/dental-clinic.jpg',
     accent: '#2d6a5a',
   },
   {
     prompt: 'a vintage/retro shop',
     label: 'Retail',
-    src: '/images/proof/vintage-shop.png',
+    src: '/images/proof/vintage-shop.jpg',
     accent: '#964B00',
   },
   {
     prompt: 'SaaS analytics dashboard',
     label: 'Product',
-    src: '/images/proof/saas-dashboard.png',
+    src: '/images/proof/analytics-dashboard.jpg',
     accent: '#2F80ED',
   },
 ] as const;
 
-const TEASER_TIER_KEYS = ['Sandbox', 'Basic', 'Pro Worker'] as const;
+const TEASER_TIER_KEYS = ['Starter', 'Creator', 'Pro Worker'] as const;
 
 /** Decorative stock imagery — copper/iron overlay so photos blend with the brand. */
 function AtmosphereImage({
@@ -146,60 +147,71 @@ export default function LandingV2Page() {
   ).filter((t): t is (typeof PRICING_TIERS)[number] => !!t);
 
   return (
-    <div className="min-h-screen bg-nisk text-[var(--foreground)]">
+    <div className="theme-parchment min-h-screen bg-nisk text-[var(--foreground)]">
       <AppTopNav variant="marketing" />
 
       {/* 1. HERO */}
-      <section className="relative pt-16 md:pt-20 pb-20 px-4 overflow-hidden">
+      <section className="theme-forge forge-grid relative pt-32 md:pt-40 pb-20 md:pb-28 px-4 overflow-hidden">
         <AtmosphereImage
           src="/images/landing/hero-circuit-glow.jpg"
           alt=""
           priority
-          sizes="(max-width: 768px) 100vw, 42vw"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[16rem] sm:h-[20rem] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[42%]"
-          imageClassName="object-[center_18%] md:object-center"
+          sizes="100vw"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.16]"
+          imageClassName="object-center grayscale sepia"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[16rem] sm:h-[20rem] md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[42%]"
-          style={{
-            background:
-              'linear-gradient(to bottom, transparent 35%, var(--bg-base) 96%), linear-gradient(to right, var(--bg-base) 0%, transparent 38%)',
-          }}
+          className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[28rem] w-[46rem] max-w-[140vw] -translate-x-1/2 rounded-full blur-3xl"
+          style={{ background: 'radial-gradient(closest-side, rgba(214,134,58,0.38), transparent)' }}
         />
         <div
-          className="pointer-events-none absolute inset-0 opacity-[0.35]"
-          style={{
-            background:
-              'radial-gradient(ellipse 70% 50% at 70% 0%, var(--copper-glow), transparent 55%)',
-          }}
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40"
+          style={{ background: 'linear-gradient(to bottom, transparent, #110d09)' }}
         />
         <div className="max-w-6xl mx-auto relative z-10">
-          <div className="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-14 items-center">
-            <div>
-              <p className="text-xs md:text-sm font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-4">
-                Own your code. Not a subscription to your own idea.
-              </p>
-              <h1 className="text-4xl md:text-5xl lg:text-[3.25rem] font-bold tracking-tight leading-[1.12] mb-5 text-[var(--nisk-color)]">
-                Describe your app.{' '}
-                <span className="text-gradient-brand">Get real code.</span>{' '}
-                Keep it forever.
-              </h1>
-              <p className="text-base md:text-lg text-nisk-muted leading-relaxed mb-8 max-w-xl">
-                NiskBuild&apos;s AI writes working apps from a plain-English prompt — then hands you
-                the actual source code. No lock-in, no black box, no &ldquo;export&rdquo; that
-                doesn&apos;t really export.
-              </p>
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <StartCta isLoggedIn={isLoggedIn} />
-                <a
-                  href="#how-it-works"
-                  className="btn-secondary px-8 py-3 rounded-xl font-medium text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper-primary)]"
-                >
-                  See how it works
-                </a>
-              </div>
+          <div className="mx-auto max-w-3xl text-center mb-12 md:mb-16">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/5 px-4 py-1.5 text-xs md:text-sm font-medium text-[var(--copper-melt)] backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--copper-melt)] animate-pulse" aria-hidden />
+              Describe it. Build it. Own it.
+            </span>
+            <h1 className="mt-7 text-4xl sm:text-5xl lg:text-[4rem] font-bold tracking-tight leading-[1.06] text-[var(--nisk-color)]">
+              Describe your app.{' '}
+              <span className="text-gradient-forge">Get real code.</span> Keep it forever.
+            </h1>
+            <p className="mt-6 text-base md:text-lg text-nisk-muted leading-relaxed max-w-2xl mx-auto">
+              NiskBuild&apos;s AI writes working websites, web apps, mobile-ready PWAs and games
+              from a plain-English prompt — then hands you the actual source code. Own your code,
+              not a subscription to your own idea. No lock-in, no black box, no
+              &ldquo;export&rdquo; that doesn&apos;t really export.
+            </p>
+            <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <StartCta isLoggedIn={isLoggedIn} />
+              <a
+                href="#how-it-works"
+                className="btn-secondary px-8 py-3 rounded-xl font-medium text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper-primary)]"
+              >
+                See how it works
+              </a>
             </div>
+            {isLaunchPromoOpen() && process.env.NEXT_PUBLIC_LAUNCH_PROMO_ACTIVE === '1' ? (
+              <p className="mt-6 inline-flex flex-wrap items-center justify-center gap-x-2 rounded-full border border-[var(--border)] bg-white/5 px-4 py-2 text-xs md:text-sm text-[var(--copper-melt)]">
+                <strong>Launch offer:</strong> {LAUNCH_PROMO.percentOff}% off your first{' '}
+                {LAUNCH_PROMO.months} months on Starter, Creator and Basic · until{' '}
+                {LAUNCH_PROMO.endLabel} · first {LAUNCH_PROMO.maxRedemptions} only
+              </p>
+            ) : null}
+            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs md:text-sm text-nisk-muted">
+              {['Real source code', 'No lock-in', 'Live preview as it builds'].map((t) => (
+                <li key={t} className="flex items-center gap-2">
+                  <span className="text-[var(--copper-melt)]" aria-hidden>✓</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="max-w-4xl mx-auto">
             <LandingV2HeroDemo />
           </div>
         </div>
@@ -263,52 +275,36 @@ export default function LandingV2Page() {
       </section>
 
       {/* 3. HOW IT WORKS */}
-      <section id="how-it-works" className="py-20 px-4 scroll-mt-28">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3">
-            From idea to app
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-8 text-[var(--nisk-color)] max-w-2xl">
-            Four steps. No code required — unless you want it.
-          </h2>
-          <AtmosphereImage
-            src="/images/landing/features-circuit-board.jpg"
-            alt=""
-            sizes="(max-width: 768px) 100vw, 64rem"
-            className="relative mb-12 aspect-[16/7] sm:aspect-[16/6] w-full rounded-2xl border border-[var(--border)] shadow-[0_16px_40px_-18px_var(--copper-glow)]"
-            imageClassName="object-center"
-          />
+      <section id="how-it-works" className="py-24 px-4 scroll-mt-28">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--copper-melt)] mb-3">
+              From idea to app
+            </p>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--nisk-color)] leading-[1.1]">
+              Four steps. No code required — unless you want it.
+            </h2>
+          </div>
 
-          <ol className="space-y-0">
-            {HOW_STEPS.map((step, i) => (
+          <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+            {HOW_STEPS.map((step) => (
               <li
                 key={step.n}
-                className="grid md:grid-cols-[4rem_1fr] gap-4 md:gap-8 py-6 border-t border-[var(--border)] last:border-b"
+                className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-6 pt-7 shadow-[0_18px_40px_-26px_rgba(60,40,20,0.45)] transition-transform duration-200 hover:-translate-y-1"
               >
-                <div className="flex md:flex-col items-baseline md:items-start gap-3 md:gap-1">
-                  <span
-                    className="text-3xl md:text-4xl font-bold tabular-nums leading-none"
-                    style={{
-                      background: 'var(--build-gradient)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                    }}
-                  >
-                    {step.n}
-                  </span>
-                  {i < HOW_STEPS.length - 1 && (
-                    <span className="hidden md:block w-px h-8 ml-3 bg-[var(--border)]" aria-hidden />
-                  )}
-                </div>
-                <div>
-                  <h3 className="text-lg md:text-xl font-semibold mb-2 text-[var(--nisk-color)]">
-                    {step.title}
-                  </h3>
-                  <p className="text-nisk-muted text-sm md:text-base leading-relaxed max-w-2xl">
-                    {step.body}
-                  </p>
-                </div>
+                <span
+                  className="absolute inset-x-0 top-0 h-[3px]"
+                  style={{ background: 'var(--build-gradient)' }}
+                  aria-hidden
+                />
+                <span
+                  className="mb-5 grid h-10 w-10 place-items-center rounded-xl text-base font-bold text-white shadow-[0_8px_20px_-8px_rgba(154,90,30,0.8)]"
+                  style={{ background: 'var(--build-gradient)' }}
+                >
+                  {step.n}
+                </span>
+                <h3 className="text-lg font-semibold mb-2 text-[var(--nisk-color)]">{step.title}</h3>
+                <p className="text-nisk-muted text-sm leading-relaxed">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -316,52 +312,75 @@ export default function LandingV2Page() {
       </section>
 
       {/* 4. PROOF */}
-      <section id="proof" className="py-20 px-4 bg-nisk-surface scroll-mt-28">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3">
-            See what it builds
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-10 text-[var(--nisk-color)] max-w-2xl">
-            Three prompts. Three completely different apps.
-          </h2>
+      <section id="proof" className="theme-forge forge-grid py-24 px-4 scroll-mt-28 overflow-hidden">
+        <div className="max-w-6xl mx-auto relative z-10">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--copper-melt)] mb-3">
+              See what it builds
+            </p>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--nisk-color)] leading-[1.1]">
+              Three prompts. <span className="text-gradient-forge">Three completely different apps.</span>
+            </h2>
+          </div>
 
-          <div className="grid md:grid-cols-3 gap-5">
-            {PROOF_CARDS.map((card) => (
+          <div className="grid md:grid-cols-3 gap-6 md:gap-7">
+            {PROOF_CARDS.map((card, i) => (
               <article
                 key={card.prompt}
-                className="rounded-2xl border border-[var(--border)] overflow-hidden bg-[var(--card-bg)] flex flex-col"
+                className="forge-card p-3 md:p-3.5 flex flex-col"
+                style={{ ['--proof-accent' as string]: card.accent }}
               >
-                <div className="aspect-[16/10] relative bg-[var(--iron-mid)]">
-                  <Image
-                    src={card.src}
-                    alt={`NiskBuild preview for prompt: ${card.prompt}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-top"
-                    priority={false}
-                  />
-                </div>
-                <div className="p-4 md:p-5 flex-1 flex flex-col">
-                  <p className="text-[10px] uppercase tracking-wider text-[var(--muted)] mb-2 font-semibold">
-                    Prompt
-                  </p>
-                  <p
-                    className="text-sm font-medium leading-snug"
-                    style={{ color: 'var(--nisk-color)' }}
-                  >
-                    &ldquo;{card.prompt}&rdquo;
-                  </p>
-                  <div
-                    className="mt-4 h-1 w-10 rounded-full"
-                    style={{ backgroundColor: card.accent }}
+                {/* prompt bubble */}
+                <div className="flex items-start gap-3 rounded-xl border border-[var(--border)] bg-black/30 px-3.5 py-3 mb-3">
+                  <span
+                    className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md text-[11px] font-bold text-[#1a1511]"
+                    style={{ background: 'var(--build-gradient)' }}
                     aria-hidden
-                  />
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--copper-melt)] font-semibold mb-0.5">
+                      Prompt
+                    </p>
+                    <p className="font-mono text-[13px] leading-snug text-[var(--nisk-color)]">
+                      &ldquo;{card.prompt}&rdquo;
+                    </p>
+                  </div>
+                </div>
+
+                {/* browser frame */}
+                <div className="rounded-xl overflow-hidden border border-white/10 bg-[#0e0b08] flex-1 flex flex-col">
+                  <div className="flex items-center gap-1.5 px-3 py-2 border-b border-white/10 bg-white/[0.04]">
+                    <span className="h-2 w-2 rounded-full bg-[#ff6b5f]/80" aria-hidden />
+                    <span className="h-2 w-2 rounded-full bg-[#ffbd4a]/80" aria-hidden />
+                    <span className="h-2 w-2 rounded-full bg-[#2fd36b]/80" aria-hidden />
+                    <span className="ml-2 flex-1 truncate rounded-md bg-black/30 px-2 py-0.5 text-[10px] font-mono text-[var(--muted)]">
+                      live preview
+                    </span>
+                    <span
+                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold text-[#1a1511]"
+                      style={{ background: card.accent === '#964B00' ? '#e0a766' : card.accent === '#2d6a5a' ? '#7fd1b8' : '#8fbaff' }}
+                    >
+                      {card.label}
+                    </span>
+                  </div>
+                  <div className="aspect-[16/10] relative bg-[var(--iron-mid)]">
+                    <Image
+                      src={card.src}
+                      alt={`NiskBuild preview for prompt: ${card.prompt}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover object-top"
+                      priority={false}
+                    />
+                  </div>
                 </div>
               </article>
             ))}
           </div>
 
-          <p className="mt-8 text-center text-nisk-muted text-sm md:text-base">
+          <p className="mt-12 text-center text-nisk-muted text-sm md:text-base">
             No two NiskBuild apps look the same — because no two ideas are the same.
           </p>
         </div>
@@ -386,10 +405,10 @@ export default function LandingV2Page() {
             {teaserTiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`rounded-2xl border p-5 md:p-6 flex flex-col ${
+                className={`rounded-2xl border p-5 md:p-6 flex flex-col transition-transform duration-200 hover:-translate-y-1 ${
                   tier.highlighted
-                    ? 'border-[var(--copper-primary)] bg-[var(--copper-glow)] shadow-[0_12px_40px_-16px_var(--copper-glow)]'
-                    : 'border-[var(--border)] bg-[var(--card-bg)]'
+                    ? 'theme-forge border-[var(--copper-primary)] shadow-[0_28px_70px_-26px_rgba(196,122,52,0.65)] md:-translate-y-2 hover:md:-translate-y-3'
+                    : 'border-[var(--border)] bg-[var(--card-bg)] shadow-[0_12px_30px_-20px_rgba(60,40,20,0.35)]'
                 }`}
               >
                 <h3 className="text-lg font-semibold text-[var(--nisk-color)] mb-1">{tier.name}</h3>
@@ -434,16 +453,17 @@ export default function LandingV2Page() {
       </section>
 
       {/* 5b. AGENCIES & PLATFORMS */}
-      <section id="agencies" className="py-20 px-4 bg-nisk-surface scroll-mt-28">
+      <section id="agencies" className="theme-forge py-24 px-4 scroll-mt-28">
         <div className="max-w-5xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3 text-center">
-            For agencies &amp; platforms
+            For freelancers, agencies &amp; platforms
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-center text-[var(--nisk-color)] max-w-3xl mx-auto">
-            Build a business on top of NiskBuild
+            Build it. Sell it. Own it.
           </h2>
           <p className="text-nisk-muted text-center mb-12 max-w-3xl mx-auto text-sm md:text-base leading-relaxed">
-            Running an agency, or want to offer AI app-building under your own brand? White-Label
+            Build client apps in minutes, deliver them under your own name, and keep every line of
+            code. Running an agency, or want to offer AI app-building under your own brand? White-Label
             gives you custom domains and your own branding on every project you ship for clients.
             Scale and Team Enterprise add the infrastructure, collaboration tools, and support for
             growing teams. For organizations that need dedicated infrastructure and custom terms,
@@ -451,7 +471,7 @@ export default function LandingV2Page() {
           </p>
 
           <div className="grid md:grid-cols-3 gap-4 md:gap-5 mb-10">
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 md:p-6 flex flex-col">
+            <div className="forge-card p-6 flex flex-col">
               <h3 className="text-lg font-semibold text-[var(--nisk-color)] mb-1">White-Label</h3>
               <p className="mb-3">
                 <span className="text-2xl font-bold text-[var(--nisk-color)]">$1,199</span>
@@ -461,7 +481,7 @@ export default function LandingV2Page() {
                 Your brand, your domains, powered by NiskBuild underneath.
               </p>
             </div>
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 md:p-6 flex flex-col">
+            <div className="forge-card p-6 flex flex-col">
               <h3 className="text-lg font-semibold text-[var(--nisk-color)] mb-1">Team Enterprise</h3>
               <p className="mb-3">
                 <span className="text-2xl font-bold text-[var(--nisk-color)]">$1,999</span>
@@ -471,7 +491,7 @@ export default function LandingV2Page() {
                 Built for growing teams who need more seats, more support, and more control.
               </p>
             </div>
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-5 md:p-6 flex flex-col">
+            <div className="forge-card p-6 flex flex-col">
               <h3 className="text-lg font-semibold text-[var(--nisk-color)] mb-1">Sovereign</h3>
               <p className="mb-3">
                 <span className="text-2xl font-bold text-[var(--nisk-color)]">Custom</span>
@@ -491,6 +511,52 @@ export default function LandingV2Page() {
               See the full plan comparison →
             </Link>
           </p>
+        </div>
+      </section>
+
+      {/* 5c. BRING YOUR OWN KEY */}
+      <section id="bring-your-key" className="py-20 px-4 scroll-mt-28">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3">
+            Bring your own key
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-[var(--nisk-color)]">
+            Bring your key. Pay the provider. Take your code home.
+          </h2>
+          <p className="text-nisk-muted text-sm md:text-base leading-relaxed mb-6">
+            On Starter and Pro Worker and above, connect your own OpenAI or Anthropic API key. Builds
+            that run on your key use none of your NiskBuild credits, and you pay the provider&apos;s
+            own price directly — no markup from us. As a rough guide, one generation costs from a
+            few cents to around 25 cents at provider list prices, depending on the model you pick.
+          </p>
+          <p className="text-nisk-muted text-xs leading-relaxed">
+            Estimates only — your real cost depends on the model, the size of your prompt and the
+            provider&apos;s current prices. DeepSeek, Gemini and Grok models always use NiskBuild
+            credits.
+          </p>
+        </div>
+      </section>
+
+      {/* 5d. WE DO IT FOR YOU */}
+      <section id="done-for-you" className="theme-forge py-24 px-4 scroll-mt-28">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--copper-melt)] mb-3">
+            We do it for you
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-5 text-[var(--nisk-color)]">
+            No time? We&apos;ll build it for you.
+          </h2>
+          <p className="text-nisk-muted text-sm md:text-base leading-relaxed mb-8">
+            Too busy to build it yourself? Send us your brief — what the app should do, who it is
+            for and when you need it. The NiskBuild team builds it on the same platform and hands
+            you the code. You still own it.
+          </p>
+          <a
+            href="#contact"
+            className="btn-primary inline-block px-8 py-3 rounded-xl font-semibold"
+          >
+            Send us your brief →
+          </a>
         </div>
       </section>
 
@@ -529,55 +595,58 @@ export default function LandingV2Page() {
             Contact
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3 text-center text-[var(--nisk-color)]">
-            Contact us
+            Send us your brief
           </h2>
           <p className="text-nisk-muted text-center mb-8 text-sm">
-            All inquiries go through our team. Pro plans get a full ticket portal in the dashboard.
+            Want something built for you, or have a question? Tell us below. All inquiries go
+            through our team. Pro plans get a full ticket portal in the dashboard.
           </p>
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] p-6 md:p-8">
-            <ContactForm variant="landing" />
+            <ContactForm variant="landing" defaultCategory="sales" />
           </div>
         </div>
       </section>
 
       {/* 8. FINAL CTA */}
-      <section className="py-20 px-4">
-        <div className="max-w-2xl mx-auto text-center">
+      <section className="theme-forge forge-grid py-24 px-4 overflow-hidden">
+        <div className="max-w-2xl mx-auto text-center relative z-10">
           <div
             className="h-[3px] w-16 mx-auto mb-8 rounded-full"
             style={{ background: 'var(--build-gradient)' }}
             aria-hidden
           />
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-[var(--nisk-color)]">
-            Build your first app in the next five minutes.
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-5 text-[var(--nisk-color)] leading-[1.1]">
+            Build your first app in the{' '}
+            <span className="text-gradient-forge">next five minutes.</span>
           </h2>
-          <p className="text-nisk-muted text-base md:text-lg mb-8 leading-relaxed">
+          <p className="text-nisk-muted text-base md:text-lg mb-9 leading-relaxed">
             No credit card. No commitment. Just describe what you want, and see what NiskBuild
             builds.
           </p>
           <StartCta isLoggedIn={isLoggedIn} label="Start free" />
-          <p className="mt-5 text-xs md:text-sm text-nisk-muted">
+          <p className="mt-6 text-xs md:text-sm text-nisk-muted">
             Your code is always yours — even if you stop using NiskBuild.
           </p>
         </div>
       </section>
 
-      <footer className="py-10 px-4 border-t border-[var(--border)]">
+      <footer className="theme-forge py-12 px-4 border-t border-[var(--border)]">
         <div className="max-w-6xl mx-auto text-center">
           <NiskBuildLogo variant="lockup" size="lg" href="/landing-v2" />
-          <div className="flex justify-center flex-wrap gap-5 text-sm text-nisk-muted mt-5 mb-4">
+          <div className="flex justify-center flex-wrap gap-x-6 gap-y-2 text-sm text-nisk-muted mt-6 mb-5">
             {FOOTER_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="hover:text-[var(--primary)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper-primary)] rounded"
+                className="hover:text-[var(--copper-melt)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--copper-primary)] rounded"
               >
                 {link.label}
               </Link>
             ))}
           </div>
-          <FollowUsLinks className="mb-4" />
+          <FollowUsLinks className="mb-5" />
           <p className="text-nisk-muted text-xs">© 2026 NiskBuild. All rights reserved.</p>
+          <p className="text-nisk-muted text-xs mt-1">Built by NiskBuild</p>
         </div>
       </footer>
     </div>

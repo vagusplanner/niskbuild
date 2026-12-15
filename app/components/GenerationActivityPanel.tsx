@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export type GenerationActivityStep = {
   id: string;
@@ -34,6 +34,16 @@ export default function GenerationActivityPanel({
   embedded = false,
 }: GenerationActivityPanelProps) {
   const bottomRef = useRef<HTMLDivElement>(null);
+  const [elapsed, setElapsed] = useState(0);
+
+  // Elapsed timer so a slow reasoning model never looks frozen.
+  useEffect(() => {
+    if (!isGenerating) return;
+    const startedAt = Date.now();
+    setElapsed(0);
+    const t = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 1000);
+    return () => window.clearInterval(t);
+  }, [isGenerating]);
   const hasContent =
     activityLog.length > 0 ||
     streamingSteps.length > 0 ||
@@ -61,18 +71,39 @@ export default function GenerationActivityPanel({
     <div
       className={
         embedded
-          ? 'max-h-28 shrink-0 overflow-y-auto border-b border-[var(--border)]/60 px-3 py-2 space-y-2'
+          ? 'max-h-[42vh] min-h-[6.5rem] shrink-0 overflow-y-auto border-b border-[var(--border)]/60 px-4 py-3 space-y-2.5'
           : 'mx-3 mt-2 mb-2 rounded-xl border border-[var(--border)]/70 bg-[var(--code-bg)]/80 px-3 py-2 space-y-2'
       }
     >
+      <div className="sticky top-0 z-[1] -mx-4 -mt-3 mb-1 flex items-center gap-2 border-b border-[var(--border)]/50 bg-[var(--code-bg)]/95 px-4 py-2 backdrop-blur">
+        <span
+          className={`h-2 w-2 rounded-full ${
+            isGenerating ? 'animate-pulse bg-[var(--copper-melt)]' : 'bg-[var(--success)]'
+          }`}
+          aria-hidden
+        />
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--copper-melt)]">
+          {isGenerating ? (planMode ? 'Planning your app' : 'Building your app') : 'Activity'}
+        </span>
+        {isGenerating && (
+          <span className="ml-auto text-[11px] tabular-nums text-[var(--code-comment)]">
+            {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, '0')}
+          </span>
+        )}
+      </div>
       {activityLog.map((line, i) => (
         <p
           key={`${i}-${line.slice(0, 24)}`}
-          className={`text-[11px] text-[var(--code-comment)] leading-relaxed font-mono whitespace-pre-wrap break-words ${
-            line.includes('❌') ? 'max-h-24 overflow-y-auto' : ''
+          className={`flex gap-2 text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
+            line.includes('❌')
+              ? 'max-h-28 overflow-y-auto text-[var(--error)]'
+              : line.startsWith('Auto picked')
+                ? 'text-[var(--copper-melt)]'
+                : 'text-[var(--foreground)]/75'
           }`}
         >
-          {line}
+          <span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-[var(--copper-primary)]/70" aria-hidden />
+          <span className="min-w-0">{line}</span>
         </p>
       ))}
       {streamingSteps.length > 0 && (
@@ -129,7 +160,7 @@ export default function GenerationActivityPanel({
         </div>
       )}
       {showCodeStream && streamingCode && (
-        <pre className="font-mono text-xs text-[var(--code-tag)] whitespace-pre-wrap break-all leading-relaxed max-h-24 overflow-y-auto">
+        <pre className="font-mono text-xs text-[var(--code-tag)] whitespace-pre-wrap break-all leading-relaxed max-h-40 overflow-y-auto rounded-lg bg-black/25 p-2">
           {streamingCode.slice(-1200)}
           <span
             className="inline-block w-2 h-[1.1em] bg-[var(--copper-melt)] animate-pulse align-middle ml-0.5"

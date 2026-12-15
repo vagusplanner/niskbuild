@@ -75,18 +75,52 @@ const TIMEZONES = [
   'Australia/Sydney',
 ];
 
-const TABS: { id: TabId; label: string; icon: string }[] = [
-  { id: 'profile', label: 'Profile', icon: '👤' },
-  { id: 'billing', label: 'Billing', icon: '💳' },
-  { id: 'team', label: 'Team', icon: '👥' },
-  { id: 'domains', label: 'Domains', icon: '🌐' },
-  { id: 'security', label: 'Security', icon: '🔒' },
-  { id: 'danger', label: 'Danger Zone', icon: '⚠️' },
+type TabIconName = 'user' | 'card' | 'users' | 'globe' | 'lock' | 'alert' | 'git';
+
+const TABS: { id: TabId; label: string; icon: TabIconName }[] = [
+  { id: 'profile', label: 'Profile', icon: 'user' },
+  { id: 'billing', label: 'Billing', icon: 'card' },
+  { id: 'team', label: 'Team', icon: 'users' },
+  { id: 'domains', label: 'Domains', icon: 'globe' },
+  { id: 'security', label: 'Security', icon: 'lock' },
+  { id: 'danger', label: 'Danger Zone', icon: 'alert' },
 ];
+
+/** Thin line icons (follow text colour) so tabs match the copper brand instead of colourful emoji. */
+function TabIcon({ name }: { name: TabIconName }) {
+  const common = {
+    width: 18,
+    height: 18,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.7,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
+    className: 'shrink-0',
+  };
+  switch (name) {
+    case 'user':
+      return (<svg {...common}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>);
+    case 'card':
+      return (<svg {...common}><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 10h19M6.5 15h4" /></svg>);
+    case 'users':
+      return (<svg {...common}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.1" /></svg>);
+    case 'globe':
+      return (<svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" /></svg>);
+    case 'lock':
+      return (<svg {...common}><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>);
+    case 'alert':
+      return (<svg {...common}><path d="M12 3.5 2.8 19.5h18.4L12 3.5Z" /><path d="M12 10v4.5M12 17.4v.1" /></svg>);
+    case 'git':
+      return (<svg {...common}><circle cx="6" cy="6" r="2.2" /><circle cx="6" cy="18" r="2.2" /><circle cx="18" cy="9" r="2.2" /><path d="M6 8.2v7.6M18 11.2c0 3-3 4-6.5 4H8.2" /></svg>);
+  }
+}
 
 function creditBarColor(percent: number): string {
   if (percent > 50) return 'bg-[var(--success)]';
-  if (percent > 20) return 'bg-amber-400';
+  if (percent > 20) return 'bg-[var(--copper-light)]';
   return 'bg-[var(--error)]';
 }
 
@@ -160,6 +194,7 @@ export default function SettingsWorkspace() {
 
   useEffect(() => {
     const load = async () => {
+      try {
       const session = await getSafeSession();
       if (!session?.user) {
         setLoading(false);
@@ -173,10 +208,12 @@ export default function SettingsWorkspace() {
         fetch('/api/billing/history', { credentials: 'include' }),
         fetch('/api/settings/privacy', { credentials: 'include' }).then((r) => r.json()),
         fetch('/api/settings/api-keys', { credentials: 'include' }).then((r) => r.json()),
-        supabase
-          .from('projects')
-          .select('*', { count: 'exact', head: true })
-          .eq('user_id', session.user.id),
+        Promise.resolve(
+          supabase
+            .from('projects')
+            .select('*', { count: 'exact', head: true })
+            .eq('user_id', session.user.id)
+        ).catch(() => ({ count: 0 })),
       ]);
 
       const histData = histRes.ok ? await histRes.json() : null;
@@ -211,7 +248,12 @@ export default function SettingsWorkspace() {
       setOpenaiPreview(keysRes.openaiPreview || '');
       setAnthropicPreview(keysRes.anthropicPreview || '');
       setProjectCount(countRes.count ?? 0);
-      setLoading(false);
+      } catch (err) {
+        console.error('[settings] load failed', err);
+        showToast("Couldn't load some settings. Try refreshing the page.", 'error');
+      } finally {
+        setLoading(false);
+      }
     };
     load();
   }, [supabase]);
@@ -497,8 +539,7 @@ export default function SettingsWorkspace() {
 
       <div className="mb-8 flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <NiskBuildLogo variant="lockup" size="md" />
-          <h1 className="text-3xl font-bold text-white mt-4">Settings</h1>
+          <h1 className="text-3xl font-bold text-white">Settings</h1>
           <p className="text-nisk-muted text-sm mt-1">
             Manage your account, billing, and security.
           </p>
@@ -523,7 +564,7 @@ export default function SettingsWorkspace() {
                   : 'text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)] border border-transparent'
               }`}
             >
-              <span>{t.icon}</span>
+              <TabIcon name={t.icon} />
               {t.label}
             </button>
           ))}
@@ -531,9 +572,7 @@ export default function SettingsWorkspace() {
             href="/settings/github"
             className="w-full flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm text-nisk-muted hover:text-[var(--foreground)] hover:bg-[var(--surface-elevated)] border border-transparent transition-colors"
           >
-            <span className="text-base" aria-hidden="true">
-              🐙
-            </span>
+            <TabIcon name="git" />
             GitHub Sync
           </Link>
         </nav>
@@ -569,7 +608,7 @@ export default function SettingsWorkspace() {
                       type="file"
                       accept="image/png,image/jpeg,image/webp"
                       onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
-                      className="text-sm text-nisk-muted"
+                      className="block w-full text-sm text-nisk-muted file:mr-3 file:cursor-pointer file:rounded-lg file:border file:border-[var(--copper-primary)]/40 file:bg-[var(--surface-elevated)] file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-[var(--foreground)] hover:file:bg-[var(--copper-primary)]/10"
                     />
                   </div>
                   <div>
@@ -616,22 +655,22 @@ export default function SettingsWorkspace() {
                 <h2 className="text-lg font-semibold text-white mb-2">Appearance</h2>
                 <p className="text-sm text-nisk-muted mb-4 leading-relaxed">
                   NiskBuild uses the <strong className="text-gray-200">Forged Iron</strong> brand palette — warm
-                  copper accents on a dark workshop surface. This keeps the builder, dashboard, and exports visually
-                  consistent.
+                  copper accents with an off-white workspace inside a dark frame. Use the sun/moon button in the top
+                  bar to switch the app between off-white and dark at any time.
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="flex items-start gap-3 p-3 rounded-lg border-2 border-[var(--copper-primary)] bg-[var(--copper-primary)]/10 cursor-default">
                     <input type="radio" name="theme" checked readOnly className="mt-1 accent-[var(--copper-primary)]" />
                     <span>
-                      <span className="text-sm font-medium text-gray-200 block">Forged Iron (default)</span>
+                      <span className="text-sm font-medium text-gray-200 block">Forged Iron copper palette</span>
                       <span className="text-xs text-nisk-muted">Copper &amp; ember accents — optimized for long build sessions</span>
                     </span>
                   </label>
                   <label className="flex items-start gap-3 p-3 rounded-lg border border-nisk bg-nisk opacity-60 cursor-not-allowed">
                     <input type="radio" name="theme" disabled className="mt-1" />
                     <span>
-                      <span className="text-sm font-medium text-gray-400 block">Light mode</span>
-                      <span className="text-xs text-nisk-muted">Coming soon</span>
+                      <span className="text-sm font-medium text-gray-400 block">Off-white / dark switch</span>
+                      <span className="text-xs text-nisk-muted">Use the sun/moon button in the top bar</span>
                     </span>
                   </label>
                 </div>
@@ -763,7 +802,7 @@ export default function SettingsWorkspace() {
                     <p className="text-2xl font-bold text-white">{billing.tierLabel}</p>
                     <p className="text-sm text-nisk-muted capitalize">Status: {billing.status}</p>
                     {billing.isCancelled && billing.cancelAt && (
-                      <p className="text-sm text-amber-400 mt-1">
+                      <p className="text-sm text-[var(--copper-melt)] mt-1">
                         Cancelled — access until {new Date(billing.cancelAt).toLocaleDateString()}
                       </p>
                     )}
@@ -810,13 +849,13 @@ export default function SettingsWorkspace() {
                   </div>
                 )}
                 {billing.reloadCreditsExpiresAt && (
-                  <p className="text-xs text-amber-400/90 mt-3">
+                  <p className="text-xs text-[var(--copper-melt)] mt-3">
                     Reload credits expire: {new Date(billing.reloadCreditsExpiresAt).toLocaleDateString()}
                   </p>
                 )}
               </section>
 
-              {isPaid && <ReloadPacks />}
+              {isPaid && <ReloadPacks tier={tier} />}
 
               <section className="bg-nisk-card border border-nisk rounded-xl p-6">
                 <h2 className="text-lg font-semibold text-white mb-4">Billing History</h2>
@@ -960,8 +999,8 @@ export default function SettingsWorkspace() {
                 )}
 
                 {!orgDeleteLoading && orgDeleteBlockers.length > 0 && (
-                  <div className="space-y-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4">
-                    <p className="text-sm text-amber-100 font-medium">
+                  <div className="space-y-4 rounded-xl border border-[var(--copper-primary)]/40 bg-[var(--copper-primary)]/10 p-4">
+                    <p className="text-sm text-[var(--copper-melt)] font-medium">
                       You own {orgDeleteBlockers.length === 1 ? 'an organization' : 'organizations'}{' '}
                       with other members. Choose one path before account deletion can proceed:
                     </p>
@@ -1039,11 +1078,11 @@ export default function SettingsWorkspace() {
                       </div>
                     ))}
 
-                    <div className="space-y-3 border-t border-amber-500/30 pt-4">
+                    <div className="space-y-3 border-t border-[var(--copper-primary)]/30 pt-4">
                       <p className="text-xs font-medium text-red-200">
                         3. Delete account and entire organization(s)
                       </p>
-                      <p className="text-[11px] text-amber-100/90 leading-relaxed">
+                      <p className="text-[11px] text-[var(--copper-melt)] leading-relaxed">
                         This permanently deletes your owned organization
                         {orgDeleteBlockers.length === 1 ? '' : 's'} and all members&apos; org-scoped
                         projects (prompts and code in those orgs). Members lose team access. This is
