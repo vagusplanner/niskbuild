@@ -206,7 +206,11 @@ export default function GenerationModelPicker({
                       )}
                     </span>
                     <span className="block text-[10px] text-[var(--code-comment)] mt-0.5 leading-snug">
-                      {locked ? 'Upgrade to Pro Worker to unlock' : model.blurb}
+                      {locked
+                        ? 'Upgrade to Pro Worker to unlock'
+                        : keys.on && !model.byokEstUsd
+                          ? `${model.blurb} · always uses credits`
+                          : model.blurb}
                     </span>
                   </span>
                   <span className="shrink-0 text-[10px] tabular-nums text-[var(--copper-melt)] pt-0.5">

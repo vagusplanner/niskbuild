@@ -40,7 +40,7 @@ export const PREMIUM_MODEL_CREDIT_THRESHOLD = 20;
 
 export const DEFAULT_GENERATION_MODEL_ID: GenerationModelId = 'deepseek-flash';
 
-export const GENERATION_MODELS: GenerationModel[] = [
+const GENERATION_MODELS_RAW: GenerationModel[] = [
   {
     id: 'deepseek-flash',
     label: 'DeepSeek V4.1 Flash',
@@ -84,7 +84,7 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
   {
     id: 'claude-sonnet-5',
-    byokEstUsd: 0.1,
+    byokEstUsd: 0.09,
     label: 'Claude Sonnet 5',
     shortLabel: 'Sonnet 5',
     provider: 'anthropic',
@@ -159,8 +159,13 @@ export const GENERATION_MODELS: GenerationModel[] = [
   },
 ];
 
+/** Picker order: cheapest first (stable for equal cost). */
+export const GENERATION_MODELS: GenerationModel[] = [...GENERATION_MODELS_RAW].sort(
+  (a, b) => a.creditCost - b.creditCost
+);
+
 const BY_ID = Object.fromEntries(
-  GENERATION_MODELS.map((m) => [m.id, m])
+  GENERATION_MODELS_RAW.map((m) => [m.id, m])
 ) as Record<GenerationModelId, GenerationModel>;
 
 export function getGenerationModel(
