@@ -7,8 +7,9 @@ export { PAID_TIERS, TIER_ORDER, tierAtLeast };
 export const CLOUD_CREDITS_BY_TIER: Record<string, number> = {
   free: 5,
   starter: 60,
-  creator: 120,
-  basic: 200,
+  key: 60,
+  creator: 140,
+  basic: 220,
   pro: 600,
   agency: 2500,
   scale: 10000,
@@ -17,9 +18,10 @@ export const CLOUD_CREDITS_BY_TIER: Record<string, number> = {
   sovereign: 50000,
 };
 
-/** BYOC (bring your own API keys) — Starter and Pro Worker and above */
+/** BYOC (bring your own API keys) — Starter, Key and Pro Worker and above */
 export const BYOC_TIERS = [
   'starter',
+  'key',
   'pro',
   'agency',
   'scale',
@@ -29,7 +31,7 @@ export const BYOC_TIERS = [
 ] as const;
 
 /** Local Ollama engine in builder — Pro Worker and above */
-export const LOCAL_OLLAMA_TIERS = BYOC_TIERS.filter((t) => t !== 'starter');
+export const LOCAL_OLLAMA_TIERS = BYOC_TIERS.filter((t) => t !== 'starter' && t !== 'key');
 
 export const LOCAL_OLLAMA_LOCKED_MESSAGE =
   'Local AI engine is available on Pro Worker plan and above. Upgrade to connect your own Ollama.';
@@ -45,6 +47,7 @@ export const SESSION_LIMITS: Record<string, number> = {
   free: 1,
   sandbox: 1,
   starter: 1,
+  key: 1,
   creator: 1,
   basic: 2,
   pro: 5,
@@ -59,6 +62,7 @@ export const SESSION_LIMITS: Record<string, number> = {
 export const TEAM_SEATS_BY_TIER: Record<string, number> = {
   free: 0,
   starter: 0,
+  key: 0,
   creator: 0,
   basic: 0,
   pro: 0,
@@ -149,8 +153,8 @@ export function canExportCleanZip(
   tier: string | null | undefined,
   status: string | null | undefined
 ): boolean {
-  // Starter exports carry the "Built with NiskBuild" badge (watermark path); Creator and above are clean.
-  return isPaidAndActive(tier, status) && tierAtLeast(tier, 'creator');
+  // Starter exports carry the "Built with NiskBuild" badge (watermark path); Key, Creator and above are clean.
+  return isPaidAndActive(tier, status) && (tier === 'key' || tierAtLeast(tier, 'creator'));
 }
 
 /** PWA export — Basic plan and above */
@@ -340,6 +344,7 @@ export function tierDisplayName(tier: string): string {
   const names: Record<string, string> = {
     free: 'Sandbox',
     starter: 'Starter',
+    key: 'Key',
     creator: 'Creator',
     basic: 'Basic',
     pro: 'Pro Worker',

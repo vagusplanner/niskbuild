@@ -2,6 +2,7 @@
 export const TIER_ORDER = [
   'free',
   'starter',
+  'key',
   'creator',
   'basic',
   'pro',

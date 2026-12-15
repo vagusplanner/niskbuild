@@ -49,9 +49,10 @@ export type CompareRow = {
 export const TIER_COMPARE_TAGLINES: Record<string, string> = {
   Sandbox: 'Try it free — no card, just a quick phone verification.',
   Starter: 'Students and beginners — BYOK, 3 projects, badge on exports',
-  Creator: 'Side projects and first clients — clean exports at a lower price',
+  Key: 'Bring your own OpenAI or Anthropic key — clean exports, 60 credits for everything else',
+  Creator: 'No keys to manage — 140 credits on every model, clean exports',
   Basic: 'Solo freelancers who need clean exports and PWA',
-  'Pro Worker': 'Power users — BYOC, Places AI, games, and 4× credits',
+  'Pro Worker': 'Power users — BYOC, Places AI, games, and nearly 3× credits',
   'Agency Studio': 'Studios shipping client work with native export and ticket support',
   'Scale Team': 'Growing teams that need volume, credits, and seats',
   'White-Label': 'Resellers — custom domains, white-label rebrand, and high credits',

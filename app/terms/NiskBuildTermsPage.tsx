@@ -11,7 +11,7 @@ export default function NiskBuildTermsPage() {
     <Layout>
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-white mb-8">Terms of Service</h1>
-        <p className="text-gray-400 mb-8">Last updated: 15 December 2026</p>
+        <p className="text-gray-400 mb-8">Last updated: 16 December 2026</p>
 
         <div className="space-y-8 text-gray-300">
           <section>
@@ -46,8 +46,9 @@ export default function NiskBuildTermsPage() {
             <ul className="list-disc pl-6 space-y-2">
               <li>Sandbox ($0/month): 1 project, preview-only exports</li>
               <li>Starter ($19.99/month): Beginners — 60 cloud credits, bring your own API key, exports include a &quot;Built with NiskBuild&quot; badge</li>
-              <li>Creator ($45/month): Side projects — 120 cloud credits, clean ZIP export, no PWA or BYOC</li>
-              <li>Basic ($69/month): Solo freelancers — 200 cloud credits, clean ZIP + PWA, no BYOC</li>
+              <li>Key ($24.99/month): Builders who bring their own AI key — 60 cloud credits, bring your own OpenAI or Anthropic API key, clean ZIP export, fair use of about 300 builds a month on your own key, no PWA export</li>
+              <li>Creator ($45/month): Side projects — 140 cloud credits, clean ZIP export, no PWA or BYOC</li>
+              <li>Basic ($69/month): Solo freelancers — 220 cloud credits, clean ZIP + PWA, no BYOC</li>
               <li>Launch offer: 30% off the first 3 months of monthly Starter, Creator or Basic for new customers, until 31 January 2027 or the first 200 uses. Prices exclude VAT and other applicable taxes, which are added at checkout where required.</li>
               <li>Pro Worker ($129/month): Power users — BYOC, Google Places AI, Phaser.js games</li>
               <li>Agency Studio ($299/month): Studios — preview links, team seats, client workflow</li>
@@ -79,7 +80,7 @@ export default function NiskBuildTermsPage() {
                 Credit reload packs, where available on your plan, are one-off purchases.
               </li>
               <li>
-                Bring your own API key (Starter, and Pro Worker and above): generations that run on
+                Bring your own API key (Starter, Key, and Pro Worker and above): generations that run on
                 your own OpenAI or Anthropic key do not use NiskBuild credits. You are responsible
                 for keeping your key secure and for all charges your AI provider makes, and the
                 provider&apos;s own terms apply to that use.

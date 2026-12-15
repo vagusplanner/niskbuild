@@ -60,6 +60,26 @@ export const PRICING_TIERS: PricingTier[] = [
     tier: 'starter',
   },
   {
+    name: 'Key',
+    price: '$24.99',
+    period: '/month',
+    annualPrice: '$249',
+    annualPeriod: '/year',
+    description: 'Best for: Builders who bring their own AI key',
+    features: [
+      '3 projects',
+      '60 cloud credits (default AI model)',
+      '✅ Bring your own OpenAI or Anthropic key — those builds use 0 credits',
+      'Clean ZIP export — no badge',
+      'Fair use: up to about 300 builds a month on your own key',
+      '❌ No PWA mobile export',
+      '❌ No Google Places AI or Phaser.js games',
+    ],
+    buttonText: 'Choose Key',
+    highlighted: false,
+    tier: 'key',
+  },
+  {
     name: 'Creator',
     price: '$45',
     period: '/month',
@@ -68,11 +88,11 @@ export const PRICING_TIERS: PricingTier[] = [
     description: 'Best for: Side projects and first clients',
     features: [
       '4 projects',
-      '120 cloud credits',
+      '140 cloud credits',
       'Clean ZIP export — no badge',
       'Spend credits on any model (speed or premium)',
       '❌ No PWA mobile export',
-      '❌ No bring-your-own API key',
+      '❌ No bring-your-own API key — credits cover every model, no keys to manage',
     ],
     buttonText: 'Choose Creator',
     highlighted: false,
@@ -88,7 +108,7 @@ export const PRICING_TIERS: PricingTier[] = [
     features: [
       '5 projects',
       '2 sessions',
-      '200 cloud credits',
+      '220 cloud credits',
       'Spend credits on any model (speed or premium)',
       'Clean ZIP export',
       'PWA mobile export',
@@ -229,7 +249,7 @@ export const PRICING_FAQ = [
   },
   {
     q: 'What is the difference between Basic and Pro Worker?',
-    a: 'Basic ($69) unlocks clean exports and PWA for solo freelancers. Pro Worker ($129) adds BYOC, Google Places AI, Phaser.js games, and 4× the cloud credits.',
+    a: 'Basic ($69) adds PWA export, 2 sessions and 220 credits for solo freelancers. Pro Worker ($129) adds BYOC, Google Places AI, Phaser.js games, and nearly 3× the cloud credits.',
   },
   {
     q: 'How does the launch offer work?',
@@ -237,7 +257,7 @@ export const PRICING_FAQ = [
   },
   {
     q: 'Which plans let me bring my own API key?',
-    a: 'Starter and Pro Worker and above. Connect your own OpenAI or Anthropic API key and builds on those models use none of your NiskBuild credits — you pay the provider directly, with no markup from us. As a rough guide a generation costs from a few cents to around 25 cents at provider list prices, depending on the model. DeepSeek, Gemini and Grok models always use NiskBuild credits. Creator and Basic use NiskBuild cloud credits only.',
+    a: 'Starter, Key, and Pro Worker and above. Connect your own OpenAI or Anthropic API key and builds on those models use none of your NiskBuild credits — you pay the provider directly, with no markup from us. As a rough guide a generation costs from a few cents to around 25 cents at provider list prices, depending on the model. DeepSeek, Gemini and Grok models always use NiskBuild credits. Creator and Basic use NiskBuild cloud credits only.',
   },
   {
     q: 'Can NiskBuild build it for me?',
