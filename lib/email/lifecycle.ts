@@ -306,7 +306,7 @@ export async function sendUpgradeConfirmedEmail(
     to: email,
     templateKey: `${EMAIL_TEMPLATE.UPGRADE_CONFIRMED}_${tier}`,
     subject: `Welcome to ${tierDisplayName(tier)}`,
-    html: T.upgradeConfirmedHtml(tierDisplayName(tier)),
+    html: T.upgradeConfirmedHtml(tierDisplayName(tier), tier),
   });
 }
 
