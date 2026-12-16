@@ -149,6 +149,19 @@ export async function registerSession(
     .single();
 
   if (error) {
+    // Two heartbeats can arrive together; the second insert hits the unique key.
+    // The session already exists, so treat it as registered instead of failing.
+    if (error.code === '23505') {
+      const { data: raced } = await supabase
+        .from('active_sessions')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('session_token', tokenHash)
+        .maybeSingle();
+      if (raced?.id) {
+        return { ok: true, sessionId: raced.id };
+      }
+    }
     console.error('Session insert error:', error.message);
     return { ok: false, error: 'Failed to register session' };
   }
