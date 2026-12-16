@@ -1,11 +1,31 @@
 import { appUrl, vpAppUrl } from '@/lib/email/app-url';
 import { npsScoreUrl } from '@/lib/nps-link';
+import { CLOUD_CREDITS_BY_TIER } from '@/lib/tier-config';
 
+// NiskBuild brand shell: Forged Iron frame (#1a1612) around an off-white (#f5ebe0) panel,
+// copper (#b87333) accents. Vagus Planner emails use vpShell below and are not affected.
 function shell(title: string, body: string): string {
+  const content = body
+    .replaceAll('color:#94a3b8', 'color:#4a433c')
+    .replaceAll('color:#4F6EF7', 'color:#b87333')
+    .replaceAll('border:1px solid #4F6EF7', 'border:1px solid #b87333');
   return `
-    <div style="font-family:system-ui,sans-serif;max-width:520px;color:#e2e8f0;background:#0B0F19;padding:32px;border-radius:12px;">
-      <h2 style="color:#fff;margin:0 0 12px;">${title}</h2>
-      ${body}
+    <div style="background:#1a1612;padding:24px 12px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;">
+      <div style="max-width:560px;margin:0 auto;">
+        <div style="padding:4px 8px 16px;">
+          <a href="${appUrl('/')}" style="text-decoration:none;">
+            <img src="${appUrl('/logo-icon.png')}" width="28" height="28" alt="" style="vertical-align:middle;border:0;" />
+            <span style="vertical-align:middle;margin-left:8px;font-size:18px;font-weight:800;color:#e8dcc8;letter-spacing:0.01em;">Nisk<span style="color:#d49a5c;">Build</span></span>
+          </a>
+        </div>
+        <div style="background:#f5ebe0;color:#1a1612;padding:28px;border-radius:12px;border-top:3px solid #b87333;">
+          <h2 style="color:#1a1612;margin:0 0 12px;font-size:22px;line-height:1.3;">${title}</h2>
+          ${content}
+        </div>
+        <p style="color:#8a7d6e;font-size:12px;text-align:center;margin:16px 0 0;">
+          Built by NiskBuild &middot; <a href="${appUrl('/')}" style="color:#d49a5c;text-decoration:none;">niskbuild.com</a>
+        </p>
+      </div>
     </div>
   `;
 }
@@ -26,8 +46,8 @@ function vpShell(title: string, body: string): string {
 
 function cta(href: string, label: string, primary = true): string {
   const style = primary
-    ? 'display:inline-block;background:linear-gradient(135deg,#4F6EF7,#7C3AED);color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;'
-    : 'display:inline-block;border:1px solid #4F6EF7;color:#4F6EF7;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;';
+    ? 'display:inline-block;background:#b87333;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;'
+    : 'display:inline-block;border:1px solid #b87333;color:#8f5a28;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;';
   return `<a href="${href}" style="${style}">${label}</a>`;
 }
 
@@ -217,11 +237,39 @@ export function paymentFailedHtml(): string {
   );
 }
 
-export function upgradeConfirmedHtml(planName: string): string {
+const UPGRADE_PERKS: Record<string, string[]> = {
+  starter: ['Bring your own OpenAI or Anthropic key — those builds use 0 credits', '3 projects', 'ZIP export with the NiskBuild badge'],
+  key: [
+    'Bring your own OpenAI or Anthropic key — those builds use 0 credits',
+    'Clean ZIP export, no badge',
+    '3 projects, fair use up to about 300 builds a month on your own key',
+  ],
+  creator: ['Spend credits on any model, no keys to manage', 'Clean ZIP export, no badge', '4 projects'],
+  basic: ['Mobile-ready PWA export', '2 live sessions', 'Clean ZIP export, no badge', '5 projects'],
+};
+
+export function upgradeConfirmedHtml(planName: string, tier?: string): string {
+  const credits = tier ? CLOUD_CREDITS_BY_TIER[tier] : undefined;
+  const perks = tier ? UPGRADE_PERKS[tier] : undefined;
+  const perkList = perks
+    ? `<ul style="color:#4a433c;line-height:1.7;padding-left:20px;margin:12px 0;">${perks.map((x) => `<li>${x}</li>`).join('')}</ul>`
+    : '';
+  const creditLine = credits
+    ? `<p style="color:#4a433c;line-height:1.6;margin:0 0 8px;"><strong style="color:#1a1612;">${credits.toLocaleString('en-US')} cloud credits</strong> are ready on your account every month.</p>`
+    : '';
+  const keyTip =
+    tier === 'key' || tier === 'starter'
+      ? `<p style="color:#4a433c;line-height:1.6;margin:12px 0 0;">Next step: add your own key in <a href="${appUrl('/dashboard/settings')}" style="color:#8f5a28;font-weight:600;">Settings &rarr; API Keys</a>, then pick a model in the builder to build on your own key.</p>`
+      : '';
   return shell(
-    `Welcome to ${planName}`,
-    `<p style="color:#94a3b8;line-height:1.6;">Your upgrade is active. Explore exports, cloud credits, and everything your plan unlocks.</p>
-     <p style="margin:24px 0;">${cta(appUrl('/dashboard'), 'Explore features')}</p>`
+    `Welcome to the ${planName} plan`,
+    `<p style="color:#4a433c;line-height:1.6;margin:0 0 12px;">Thanks for upgrading — your <strong style="color:#1a1612;">${planName}</strong> plan is active.</p>
+     ${creditLine}
+     ${perkList}
+     ${keyTip}
+     <p style="margin:24px 0 8px;">${cta(appUrl('/builder'), 'Start building')}</p>
+     <p style="margin:0;"><a href="${appUrl('/dashboard/settings?tab=billing')}" style="color:#8f5a28;font-size:14px;">Manage billing and receipts</a></p>
+     <p style="color:#8a7d6e;font-size:12px;line-height:1.5;margin:20px 0 0;">Your Stripe receipt is sent separately. Questions? Just reply to this email.</p>`
   );
 }
 
