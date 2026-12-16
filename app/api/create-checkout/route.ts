@@ -41,11 +41,30 @@ function resolveBoostType(boostType?: unknown, packId?: unknown): ReloadBoost | 
 const stripeSecret = process.env.STRIPE_SECRET_KEY?.trim();
 const stripe = stripeSecret ? new Stripe(stripeSecret) : null;
 
+// A saved customer id can be stale (for example created in Stripe test mode before go-live,
+// or deleted in the dashboard). Reusing it makes Checkout fail with "No such customer",
+// so confirm it exists in the current Stripe account and otherwise fall back to the email.
+async function resolveStripeCustomerId(
+  client: Stripe,
+  profile: { stripe_customer_id?: string | null } | null
+): Promise<string | null> {
+  const customerId = profile?.stripe_customer_id?.trim();
+  if (!customerId) return null;
+  try {
+    const customer = await client.customers.retrieve(customerId);
+    return customer.deleted ? null : customerId;
+  } catch (error) {
+    if (error instanceof Stripe.errors.StripeError && error.code === 'resource_missing') {
+      return null;
+    }
+    throw error;
+  }
+}
+
 function stripeCustomerFields(
-  profile: { stripe_customer_id?: string | null } | null,
+  customerId: string | null,
   email: string
 ): Pick<Stripe.Checkout.SessionCreateParams, 'customer' | 'customer_email'> {
-  const customerId = profile?.stripe_customer_id?.trim();
   if (customerId) {
     return { customer: customerId };
   }
@@ -88,6 +107,7 @@ export async function POST(request: NextRequest) {
     }
 
     const ownerBypass = await resolveProductGatingBypass(userId);
+    const customerId = await resolveStripeCustomerId(stripe, profile);
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
     // ── Subscription checkout (Steps 2 & 5) ──────────────────────────────
@@ -153,7 +173,7 @@ export async function POST(request: NextRequest) {
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
         payment_method_types: ['card'],
-        ...stripeCustomerFields(profile, email),
+        ...stripeCustomerFields(customerId, email),
         line_items: [lineItem],
         success_url: `${appUrl}/dashboard/settings?reload=success&credits=${credits}`,
         cancel_url: `${appUrl}/pricing?reload_canceled=true`,
@@ -194,7 +214,7 @@ export async function POST(request: NextRequest) {
     const sessionParams: Stripe.Checkout.SessionCreateParams = {
       mode: 'subscription',
       payment_method_types: ['card'],
-      ...stripeCustomerFields(profile, email),
+      ...stripeCustomerFields(customerId, email),
       subscription_data: {
         metadata: { tier, userId, interval },
       },
@@ -219,7 +239,7 @@ export async function POST(request: NextRequest) {
       launchPromoApplies({
         tier,
         interval,
-        hasPriorCustomer: Boolean(profile?.stripe_customer_id?.trim()),
+        hasPriorCustomer: Boolean(customerId),
         hasAdminDiscount: discountPercent > 0,
       })
     ) {
